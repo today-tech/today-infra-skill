@@ -24,6 +24,17 @@
 
 可用 `OPENCODE_SKILLS_DIR` 覆盖目标目录。卸载：`./install.sh --uninstall`。
 
+## 使用
+
+安装后直接向 agent 描述任务，skill 会按需加载 `references/` 中对应主题。例如：
+
+- “用 TODAY Infrastructure 写一个返回 JSON 的 REST 接口”
+- “给这个项目加上声明式事务”
+- “用 MockMvc 给控制器写一个测试”
+- “这个 starter 应该选哪个”
+
+skill 不会一次性加载全部 reference，而是按任务路由到具体文件。
+
 ## 内容怎么来的
 
 `references/` 由脚本从 **`today-infrastructure` 仓库的 `infra-docs` asciidoc 原文**抽取生成，而不是手工摘抄：
