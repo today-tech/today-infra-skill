@@ -1,5 +1,7 @@
 # TODAY Infrastructure · 应用开发 Skill
 
+简体中文 | [English](README.en.md)
+
 一个 OpenCode skill：教 AI 编码代理**如何用 TODAY Infrastructure 写应用**。
 
 面向公开：只包含框架使用者需要的内容（建工程、控制器、依赖注入、事务、JDBC、测试、Gradle 插件），不包含仓库内部的维护约定。
