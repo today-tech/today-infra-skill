@@ -4,7 +4,7 @@
 > 只保留 `infra-docs` 未覆盖的内容（README、CONTRIBUTING、infra-samples 等）；
 > 文档正文的权威来源仍是 `infra-docs`，本文件用于补齐“项目怎么跑起来”这类信息。
 
-条目 10 个（跳过：已在 infra-docs 覆盖 75、输出/占位 0、无代码 0）。
+条目 10 个（跳过：已在 infra-docs 覆盖 77、输出/占位 0、无代码 0）。
 
 ## `CONTRIBUTING.md`
 
@@ -28,7 +28,7 @@ cd today-infrastructure
 
 ### Reproduce JVM performance test with wrk
 
-Commands to clone the today-blog project, start the application in JVM mode, and run low-concurrency and high-concurrency wrk tests. Requires database setup, initialization data, and wrk installed.
+Commands to clone the today-blog example, start the application in JVM mode, and run low-concurrency and high-concurrency load tests. Requires database setup, wrk installation, and a working API endpoint.
 
 ```bash
 # 克隆示例项目
@@ -45,27 +45,9 @@ wrk -t2 -c10 -d30s --latency 'http://127.0.0.1:8080/api/articles?size=1'
 wrk -t20 -c5000 -d1m --latency 'http://127.0.0.1:8080/api/articles?size=1'
 ```
 
-### Install TODAY Infrastructure Skill
+### 创建最小 HTTP 接口应用
 
-Clones the today-infra-skill repository and runs the install script. After installation, the skill is located at ~/.config/opencode/skills/infra-app-dev for use with OpenCode.
-
-```bash
-git clone https://github.com/today-tech/today-infra-skill
-cd today-infra-skill
-./install.sh
-```
-
-### Run application with Gradle
-
-Start the application on port 8080 using the Gradle wrapper. Requires the infra.application plugin. Use gradlew.bat on Windows or run DemoApplication.main() in the IDE with the program argument.
-
-```bash
-./gradlew infraRun --args='--server.port=8080'
-```
-
-### Minimal HTTP application with @InfraApplication
-
-Create a minimal HTTP interface in src/main/java/example/DemoApplication.java. Uses @InfraApplication, @RestController, @GET, and Application.run. Requires JDK 17+ and the infra-starter-webmvc and infra-starter-netty-server dependencies.
+在 src/main/java/example/DemoApplication.java 中添加此代码，使用 infra-starter-webmvc 和 infra-starter-netty-server，运行环境为 JDK 17+。@InfraApplication 启用组件扫描和自动配置，@RestController 声明控制器，@GET("/hello") 映射 GET 请求，Application.run 启动应用。
 
 ```java
 package example;
@@ -90,17 +72,27 @@ public class DemoApplication {
 }
 ```
 
-### Curl index endpoint
+### Install TODAY Infrastructure Skill
 
-After the service starts, verify the default Netty sample responds with HTTP 200 and 'Hello' at /index.
+Clones the today-infra-skill repository and runs the install script. After installation, the skill is located at ~/.config/opencode/skills/infra-app-dev for use with OpenCode.
 
 ```bash
-curl http://localhost:8080/index
+git clone https://github.com/today-tech/today-infra-skill
+cd today-infra-skill
+./install.sh
 ```
 
-### Clone and run infra-samples with Gradle
+### 启动应用服务
 
-Quick start command to clone the repository and run the sample application on port 8080. Requires Git and JDK; Gradle downloads dependencies on first run. Use gradlew.bat on Windows.
+在应用工程根目录执行，需要已配置 Gradle Wrapper 和 infra.application 插件。Windows 下使用 gradlew.bat 替代 ./gradlew。也可以在 IDE 中直接运行 DemoApplication.main() 并设置程序参数。
+
+```bash
+./gradlew infraRun --args='--server.port=8080'
+```
+
+### 克隆并运行 infra-samples 示例
+
+首次体验直接运行示例，无需手动创建工程。需要 Git 和 JDK，首次运行时 Gradle 会下载依赖。Windows 下使用 gradlew.bat 替代 ./gradlew。
 
 ```bash
 git clone https://github.com/today-tech/today-infrastructure.git
@@ -108,25 +100,30 @@ cd today-infrastructure/infra-samples
 ./gradlew infraRun --args='--server.port=8080'
 ```
 
-### Submodule build.gradle applying infra.application
+### settings.gradle 配置 Gradle 插件
 
-After configuring the plugin via either method, apply the 'infra.application' plugin in submodules. Includes repositories and starter dependencies for Netty and WebMVC.
+一般项目可在 settings.gradle 中通过 buildscript 配置插件，使用 cn.infra-tech:infra-gradle-plugin 和 $infraVersion。此配置在 IDEA 中没有代码提示，与 buildSrc 方式二选一。
 
 ```groovy
-apply plugin: "java"
-apply plugin: 'infra.application'
+buildscript {
+  repositories {
+    mavenLocal()
+    maven { url = "https://central.sonatype.com/repository/maven-snapshots/" }
+    mavenCentral()
+  }
 
-repositories {
-  mavenLocal()
-  maven { url "https://central.sonatype.com/repository/maven-snapshots/" }
-  maven { url "https://maven.aliyun.com/repository/public" }
-  mavenCentral()
+  dependencies {
+    classpath "cn.infra-tech:infra-gradle-plugin:$infraVersion"
+  }
 }
+```
 
-dependencies {
-  implementation 'cn.taketoday:infra-starter-netty-server'
-  implementation 'cn.taketoday:infra-starter-webmvc'
-}
+### 验证 hello 接口
+
+服务启动后，在另一个终端执行 curl 请求，预期响应为 Hello, TODAY!。也可以直接在浏览器访问。
+
+```bash
+curl http://localhost:8080/hello
 ```
 
 ## `infra-samples/hello-cli/README.md`

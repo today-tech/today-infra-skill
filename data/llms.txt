@@ -2,7 +2,7 @@
 
 Source: https://github.com/today-tech/today-infrastructure/blob/master/README.md
 
-Commands to clone the today-blog project, start the application in JVM mode, and run low-concurrency and high-concurrency wrk tests. Requires database setup, initialization data, and wrk installed.
+Commands to clone the today-blog example, start the application in JVM mode, and run low-concurrency and high-concurrency load tests. Requires database setup, wrk installation, and a working API endpoint.
 
 ```bash
 # 克隆示例项目
@@ -21,63 +21,11 @@ wrk -t20 -c5000 -d1m --latency 'http://127.0.0.1:8080/api/articles?size=1'
 
 --------------------------------
 
-### Install TODAY Infrastructure Skill
+### 创建最小 HTTP 接口应用
 
 Source: https://github.com/today-tech/today-infrastructure/blob/master/README.md
 
-Clones the today-infra-skill repository and runs the install script. After installation, the skill is located at ~/.config/opencode/skills/infra-app-dev for use with OpenCode.
-
-```bash
-git clone https://github.com/today-tech/today-infra-skill
-cd today-infra-skill
-./install.sh
-```
-
---------------------------------
-
-### Example Properties for Constructor Binding
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/external-config.adoc
-
-Example configuration that creates an enabled service with nested security object: username 'admin', password null, roles default to USER.
-
-```properties
-my.service.enabled=true
-my.service.security.username=admin
-```
-
---------------------------------
-
-### Build and Run Executable JAR
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/non-web-applications.adoc
-
-Builds an executable JAR with the application plugin and runs it with a command-line argument. The example passes --cli.greeting=你好 Alice.
-
-```shell
-./gradlew infraJar
-java -jar build/libs/hello-cli-0.0.1-SNAPSHOT.jar --cli.greeting=你好 Alice
-```
-
---------------------------------
-
-### Run application with Gradle
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/README.md
-
-Start the application on port 8080 using the Gradle wrapper. Requires the infra.application plugin. Use gradlew.bat on Windows or run DemoApplication.main() in the IDE with the program argument.
-
-```bash
-./gradlew infraRun --args='--server.port=8080'
-```
-
---------------------------------
-
-### Minimal HTTP application with @InfraApplication
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/README.md
-
-Create a minimal HTTP interface in src/main/java/example/DemoApplication.java. Uses @InfraApplication, @RestController, @GET, and Application.run. Requires JDK 17+ and the infra-starter-webmvc and infra-starter-netty-server dependencies.
+在 src/main/java/example/DemoApplication.java 中添加此代码，使用 infra-starter-webmvc 和 infra-starter-netty-server，运行环境为 JDK 17+。@InfraApplication 启用组件扫描和自动配置，@RestController 声明控制器，@GET("/hello") 映射 GET 请求，Application.run 启动应用。
 
 ```java
 package example;
@@ -104,18 +52,73 @@ public class DemoApplication {
 
 --------------------------------
 
-### Provide custom launch script
+### Install TODAY Infrastructure Skill
 
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/packaging.adoc
+Source: https://github.com/today-tech/today-infrastructure/blob/master/README.md
 
-Replace the default launch script with a custom one by setting the `script` property to a file. The example uses `src/custom.script`.
+Clones the today-infra-skill repository and runs the install script. After installation, the skill is located at ~/.config/opencode/skills/infra-app-dev for use with OpenCode.
 
-```groovy
-tasks.named("infraJar") {
-  launchScript {
-    script = file('src/custom.script')
+```bash
+git clone https://github.com/today-tech/today-infra-skill
+cd today-infra-skill
+./install.sh
+```
+
+--------------------------------
+
+### Create DemoApplication.java with @InfraApplication and @GET
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/tutorial/pages/first-application/index.adoc
+
+Main application class for the first application. Uses @InfraApplication (combining @Configuration, @EnableAutoConfiguration, @ComponentScan) and @RestController. @GET("/") maps GET / to hello(), returning "Hello World!" directly in the HTTP response body.
+
+```java
+package demo;
+
+import infra.app.Application;
+import infra.app.InfraApplication;
+import infra.web.annotation.GET;
+import infra.web.annotation.RestController;
+
+@InfraApplication
+@RestController
+public class DemoApplication {
+
+  public static void main(String[] args) {
+    Application.run(DemoApplication.class, args);
   }
+
+  @GET("/")
+  public String hello() {
+    return "Hello World!";
+  }
+
 }
+```
+
+--------------------------------
+
+### Example Properties for Constructor Binding
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/external-config.adoc
+
+Example configuration that creates an enabled service with nested security object: username 'admin', password null, roles default to USER.
+
+```properties
+my.service.enabled=true
+my.service.security.username=admin
+```
+
+--------------------------------
+
+### Run with Maven using mvn infra:run
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/tutorial/pages/first-application/index.adoc
+
+Starts the application from the project directory using the Maven goal infra:run.
+
+```shell
+mvn infra:run
 ```
 
 --------------------------------
@@ -136,38 +139,26 @@ ms     %     Task name
 
 --------------------------------
 
+### Run with Gradle using gradle infraRun
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/tutorial/pages/first-application/index.adoc
+
+Starts the application from the project directory using the Gradle task infraRun.
+
+```shell
+gradle infraRun
+```
+
+--------------------------------
+
 ### 设置项目属性：./gradlew infraRun -Pexample=custom
 
 Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/running.adoc
 
-使用 -P 选项在命令行设置项目属性。示例将 example 项目属性设置为 custom，随后 infraRun 会将其用作 com.example.property 系统属性的值。
+在命令行中使用 -P 选项设置项目属性。示例将 example 属性设为 custom，infraRun 会将其用作 com.example.property 系统属性的值。
 
 ```bash
 ./gradlew infraRun -Pexample=custom
-```
-
---------------------------------
-
-### Set contextPath and servletPath for full request URI
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-performing-requests.adoc
-
-When testing with a full request URI, set contextPath and servletPath so request mapping works. The example uses get("/app/main/hotels/{id}").contextPath("/app").servletPath("/main").
-
-```java
-	mockMvc.perform(get("/app/main/hotels/{id}").contextPath("/app").servletPath("/main"))
-```
-
---------------------------------
-
-### Specify query parameters with URI template
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-performing-requests.adoc
-
-Specify query parameters in URI template style. The example uses get("/hotels?thing={thing}", "somewhere"). Note that query parameters provided via URI template are decoded.
-
-```java
-	mockMvc.perform(get("/hotels?thing={thing}", "somewhere"));
 ```
 
 --------------------------------
@@ -191,34 +182,6 @@ public class Boot {
 
 --------------------------------
 
-### Customize launch script properties
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/packaging.adoc
-
-Customize the default launch script's properties via the `properties` attribute. The example sets the log filename to `example-app.log`.
-
-```groovy
-tasks.named("infraJar") {
-  launchScript {
-    properties 'logFilename': 'example-app.log'
-  }
-}
-```
-
---------------------------------
-
-### Curl index endpoint
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/README.md
-
-After the service starts, verify the default Netty sample responds with HTTP 200 and 'Hello' at /index.
-
-```bash
-curl http://localhost:8080/index
-```
-
---------------------------------
-
 ### Output of MessageSource example
 
 Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/context-introduction.adoc
@@ -227,32 +190,6 @@ Shows the exact output produced by the preceding Java example when run with the 
 
 ```text
 Ebagum lad, the 'userDao' argument is required, I say, required.
-```
-
---------------------------------
-
-### Query List Output Example
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/core.adoc
-
-Example output of the queryForList method, showing a list of maps with column names as keys.
-
-```text
-[{name=Bob, id=1}, {name=Mary, id=2}]
-```
-
---------------------------------
-
-### Clone and run infra-samples with Gradle
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/README.md
-
-Quick start command to clone the repository and run the sample application on port 8080. Requires Git and JDK; Gradle downloads dependencies on first run. Use gradlew.bat on Windows.
-
-```bash
-git clone https://github.com/today-tech/today-infrastructure.git
-cd today-infrastructure/infra-samples
-./gradlew infraRun --args='--server.port=8080'
 ```
 
 --------------------------------
@@ -266,38 +203,6 @@ Java example showing how to use @ConfigurationPropertiesScan on a configuration 
 ```java
 import infra.context.annotation.Configuration;
 import infra.context.properties.ConfigurationPropertiesScan;
-```
-
---------------------------------
-
-### 创建 DemoApplication.java
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/tutorial/pages/first-application/index.adoc
-
-创建 `src/main/java/demo/DemoApplication.java` 文件，包含一个简单的 REST 控制器，返回 "Hello World!"。使用 `@InfraApplication` 和 `@RestController` 注解。
-
-```java
-package demo;
-
-import infra.app.Application;
-import infra.app.InfraApplication;
-import infra.web.annotation.RestController;
-import infra.web.annotation.GET;
-
-@RestController
-@InfraApplication
-public class DemoApplication {
-
-  public static void main(String[] args) {
-    Application.run(DemoApplication.class, args);
-  }
-
-  @GET
-  public String hello() {
-    return "Hello World!";
-  }
-
-}
 ```
 
 --------------------------------
@@ -318,92 +223,6 @@ public class BookingController {
     // ...
   }
 }
-```
-
---------------------------------
-
-### 使用 java -jar 运行应用
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/tutorial/pages/first-application/index.adoc
-
-运行构建生成的 JAR 文件，启动后显示应用横幅和版本信息，并输出启动日志，最终提示 Started MyApplication，启动耗时约 0.999 秒。
-
-```text
-$ java -jar build/libs/xxx-0.0.1-SNAPSHOT.jar
-
- ______  ____    ___    ___  __  __        ____   _  __   ____   ___    ___
-/_  __/ / __ \  / _ \  / _ | \ \/ /       /  _/  / |/ /  / __/  / _ \  / _ |
- / /   / /_/ / / // / / __ |  \  /       _/ /   /    /  / _/   / , _/ / __ |
-/_/    \____/ /____/ /_/ |_|  /_/       /___/  /_/|_/  /_/    /_/|_| /_/ |_| (v{infra-version})
-
-....... . . .
-....... . . . 启动日志
-....... . . .
-........ Started MyApplication in 0.999 seconds (process running for 1.253)
-```
-
---------------------------------
-
-### Get EntityExchangeResult with returnResult
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/webtestclient.adoc
-
-Exits the workflow and obtains the EntityExchangeResult object for further processing.
-
-```java
-EntityExchangeResult<Person> result = client.get().uri("/persons/1")
-    .exchange()
-    .expectStatus().isOk()
-    .expectBody(Person.class)
-    .returnResult();
-```
-
---------------------------------
-
-### 使用 @ComponentScan 自动检测组件
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/classpath-scanning.adoc
-
-在 @Configuration 类中添加 @ComponentScan，basePackages 指定共同父包，可简写为 @ComponentScan("org.example")。
-
-```java
-@Configuration
-@ComponentScan(basePackages = "org.example")
-public class AppConfig  {
-  // ...
-}
-```
-
---------------------------------
-
-### ResponseEntity with @GET
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/responseentity.adoc
-
-Example of using ResponseEntity to return a response with status and headers. The body is rendered by registered HttpMessageConverters.
-
-```APIDOC
-## [GET] /something
-
-### Description
-Returns a response with status and headers using ResponseEntity.
-
-### Method
-GET
-
-### Endpoint
-/something
-
-### Request Example
-```java
-@GET("/something")
-public ResponseEntity<String> handle() {
-  String body = ... ;
-  String etag = ... ;
-  return ResponseEntity.ok().eTag(etag).body(body);
-}
-```
-
 ```
 
 --------------------------------
@@ -441,6 +260,107 @@ class SomeProperties {
 
 --------------------------------
 
+### 启动应用服务
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/README.md
+
+在应用工程根目录执行，需要已配置 Gradle Wrapper 和 infra.application 插件。Windows 下使用 gradlew.bat 替代 ./gradlew。也可以在 IDE 中直接运行 DemoApplication.main() 并设置程序参数。
+
+```bash
+./gradlew infraRun --args='--server.port=8080'
+```
+
+--------------------------------
+
+### Get EntityExchangeResult with returnResult
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/webtestclient.adoc
+
+Exits the workflow and obtains the EntityExchangeResult object for further processing.
+
+```java
+EntityExchangeResult<Person> result = client.get().uri("/persons/1")
+    .exchange()
+    .expectStatus().isOk()
+    .expectBody(Person.class)
+    .returnResult();
+```
+
+--------------------------------
+
+### ResponseEntity with @GET
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/responseentity.adoc
+
+Example of using ResponseEntity to return a response with status and headers. The body is rendered by registered HttpMessageConverters.
+
+```APIDOC
+## [GET] /something
+
+### Description
+Returns a response with status and headers using ResponseEntity.
+
+### Method
+GET
+
+### Endpoint
+/something
+
+### Request Example
+```java
+@GET("/something")
+public ResponseEntity<String> handle() {
+  String body = ... ;
+  String etag = ... ;
+  return ResponseEntity.ok().eTag(etag).body(body);
+}
+```
+
+```
+
+--------------------------------
+
+### 子模块 build.gradle 应用插件
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/README.md
+
+使用上述任一配置后，子模块可通过 apply plugin: 'infra.application' 引入插件。示例包含仓库配置和依赖 cn.infra-tech:infra-starter-netty-server 与 cn.infra-tech:infra-starter-webmvc。
+
+```groovy
+apply plugin: "java"
+apply plugin: 'infra.application'
+
+repositories {
+  mavenLocal()
+  maven { url "https://central.sonatype.com/repository/maven-snapshots/" }
+  maven { url "https://maven.aliyun.com/repository/public" }
+  mavenCentral()
+}
+
+dependencies {
+  implementation 'cn.infra-tech:infra-starter-netty-server'
+  implementation 'cn.infra-tech:infra-starter-webmvc'
+}
+```
+
+--------------------------------
+
+### 使用 @ComponentScan 自动检测组件
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/classpath-scanning.adoc
+
+在 @Configuration 类中添加 @ComponentScan，basePackages 指定共同父包，可简写为 @ComponentScan("org.example")。
+
+```java
+@Configuration
+@ComponentScan(basePackages = "org.example")
+public class AppConfig  {
+  // ...
+}
+```
+
+--------------------------------
+
 ### Assert no content with expectBody().isEmpty()
 
 Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/webtestclient.adoc
@@ -453,6 +373,20 @@ client.post().uri("/persons")
     .exchange()
     .expectStatus().isCreated()
     .expectBody().isEmpty();
+```
+
+--------------------------------
+
+### 克隆并运行 infra-samples 示例
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/README.md
+
+首次体验直接运行示例，无需手动创建工程。需要 Git 和 JDK，首次运行时 Gradle 会下载依赖。Windows 下使用 gradlew.bat 替代 ./gradlew。
+
+```bash
+git clone https://github.com/today-tech/today-infrastructure.git
+cd today-infrastructure/infra-samples
+./gradlew infraRun --args='--server.port=8080'
 ```
 
 --------------------------------
@@ -489,57 +423,14 @@ client.get().uri("/persons")
 
 --------------------------------
 
-### 创建 build.gradle 文件
+### settings.gradle 指定项目名称
 
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/tutorial/pages/first-application/index.adoc
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/non-web-applications.adoc
 
-使用 Gradle 构建项目所需的 `build.gradle` 构建脚本。应用了 `infra.application` 插件和 `io.spring.dependency-management` 插件，并添加了 `infra-starter-web` 和 `infra-starter-netty` 依赖。
+在 settings.gradle 中设置项目名称为 hello-cli。
 
 ```groovy
-plugins {
-  id 'java'
-  id 'infra.application' version '{infra-version}'
-}
-
-apply plugin: 'io.spring.dependency-management'  // 有了该插件可以自动导入 infra-dependencies
-
-group = 'com.example'
-version = '0.0.1-SNAPSHOT'
-sourceCompatibility = '17'
-
-repositories {
-  mavenLocal()
-  maven { url "https://central.sonatype.com/repository/maven-snapshots/" }
-  mavenCentral()
-}
-
-dependencies {
-  implementation 'cn.taketoday:infra-starter-web'   // <1>
-  implementation 'cn.taketoday:infra-starter-netty' // <2>
-
-}
-```
-
---------------------------------
-
-### IntroductionAdvisor and IntroductionInfo interfaces
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/advice.adoc
-
-IntroductionAdvisor extends Advisor and IntroductionInfo, adding getClassFilter() and validateInterfaces(). There is no MethodMatcher, so no Pointcut is associated with introduction advice. getInterfaces() returns the interfaces introduced by the advisor; validateInterfaces() checks whether the configured IntroductionInterceptor can implement them.
-
-```java
-public interface IntroductionAdvisor extends Advisor, IntroductionInfo {
-
-  ClassFilter getClassFilter();
-
-  void validateInterfaces() throws IllegalArgumentException;
-}
-
-public interface IntroductionInfo {
-
-  Class<?>[] getInterfaces();
-}
+rootProject.name = 'hello-cli'
 ```
 
 --------------------------------
@@ -624,6 +515,26 @@ public class PersonHandler {
 
 --------------------------------
 
+### 使用 @ContextConfiguration 和 initializers 属性配置上下文初始化器
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/initializers.adoc
+
+在测试类上使用 @ContextConfiguration 并设置 initializers 属性，引用实现 ApplicationContextInitializer 的类。初始化器用于初始化 ConfigurableApplicationContext，其具体类型必须与 SmartContextLoader 创建的 ApplicationContext 类型兼容（通常是 GenericApplicationContext）。调用顺序取决于是否实现 Ordered 接口或标注 @Order 或 @Priority 注解。
+
+```java
+@ExtendWith(InfraExtension.class)
+// ApplicationContext 将从 TestConfig 加载
+// 并由 TestAppCtxInitializer 初始化
+@ContextConfiguration(
+  classes = TestConfig.class,
+  initializers = TestAppCtxInitializer.class) // <1>
+class MyTest {
+  // 类主体...
+}
+```
+
+--------------------------------
+
 ### Test streaming responses with FluxExchangeResult and StepVerifier
 
 Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/webtestclient.adoc
@@ -647,26 +558,6 @@ StepVerifier.create(eventFlux)
     .consumeNextWith(p -> ...)
     .thenCancel()
     .verify();
-```
-
---------------------------------
-
-### 使用 @ContextConfiguration 和 initializers 属性配置上下文初始化器
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/initializers.adoc
-
-在测试类上使用 @ContextConfiguration 并设置 initializers 属性，引用实现 ApplicationContextInitializer 的类。初始化器用于初始化 ConfigurableApplicationContext，其具体类型必须与 SmartContextLoader 创建的 ApplicationContext 类型兼容（通常是 GenericApplicationContext）。调用顺序取决于是否实现 Ordered 接口或标注 @Order 或 @Priority 注解。
-
-```java
-@ExtendWith(InfraExtension.class)
-// ApplicationContext 将从 TestConfig 加载
-// 并由 TestAppCtxInitializer 初始化
-@ContextConfiguration(
-  classes = TestConfig.class,
-  initializers = TestAppCtxInitializer.class) // <1>
-class MyTest {
-  // 类主体...
-}
 ```
 
 --------------------------------
@@ -708,44 +599,15 @@ Log output from running the imperative transaction example. Shows implicit proxy
 
 --------------------------------
 
-### 运行命令行应用（infraRun）
+### Build and Run Executable JAR with Arguments
 
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-samples/hello-cli/README.md
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/non-web-applications.adoc
 
-在 infra-samples 目录执行，Windows 使用 gradlew.bat。除启动日志外输出 Hello, World!。
+Builds an executable JAR with the application plugin and runs it with a CLI argument. The command passes --cli.greeting=你好 Alice.
 
-```bash
-./gradlew :hello-cli:infraRun
-```
-
---------------------------------
-
-### 设置默认请求和期望（standaloneSetup）
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-setup-steps.adoc
-
-为所有请求声明 Accept 头，并期望所有响应状态为 200 及 Content-Type 头。使用 MockMvcBuilders.standaloneSetup 和 MusicController。
-
-```java
-// MockMvcBuilders.standaloneSetup 的静态导入
-
-MockMvc mockMvc = standaloneSetup(new MusicController())
-  .defaultRequest(get("/").accept(MediaType.APPLICATION_JSON))
-  .alwaysExpect(status().isOk())
-  .alwaysExpect(content().contentType("application/json;charset=UTF-8"))
-  .build();
-```
-
---------------------------------
-
-### Add Servlet request parameters with param()
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-performing-requests.adoc
-
-Add Servlet request parameters representing query or form parameters using the param(...) method. These parameters should already be decoded. The example uses get("/hotels").param("thing", "somewhere").
-
-```java
-	mockMvc.perform(get("/hotels").param("thing", "somewhere"));
+```shell
+./gradlew infraJar
+java -jar build/libs/hello-cli-0.0.1-SNAPSHOT.jar --cli.greeting=你好 Alice
 ```
 
 --------------------------------
@@ -768,15 +630,14 @@ System.out.println(tesla.getName());  // "Mike Tesla"
 
 --------------------------------
 
-### 指定项目名称 (settings.gradle)
+### 设置 Gradle 项目名称
 
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/non-web-applications.adoc
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/tutorial/pages/first-application/index.adoc
 
-在 settings.gradle 中设置项目名称为 hello-cli。
+在 hello-web 目录中创建 settings.gradle，使项目名和打包文件名不依赖目录名。
 
 ```groovy
-rootProject.name = 'hello-cli'
-
+rootProject.name = 'hello-web'
 ```
 
 --------------------------------
@@ -803,6 +664,18 @@ RouterFunction<ServerResponse> route = route()
   .POST("/person", handler::createPerson) // <3>
   .add(otherRoute) // <4>
   .build();
+```
+
+--------------------------------
+
+### 运行命令行应用（infraRun）
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-samples/hello-cli/README.md
+
+在 infra-samples 目录执行，Windows 使用 gradlew.bat。除启动日志外输出 Hello, World!。
+
+```bash
+./gradlew :hello-cli:infraRun
 ```
 
 --------------------------------
@@ -841,6 +714,81 @@ System.out.println(result);
 
 --------------------------------
 
+### 设置默认请求和期望（standaloneSetup）
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-setup-steps.adoc
+
+为所有请求声明 Accept 头，并期望所有响应状态为 200 及 Content-Type 头。使用 MockMvcBuilders.standaloneSetup 和 MusicController。
+
+```java
+// MockMvcBuilders.standaloneSetup 的静态导入
+
+MockMvc mockMvc = standaloneSetup(new MusicController())
+  .defaultRequest(get("/").accept(MediaType.APPLICATION_JSON))
+  .alwaysExpect(status().isOk())
+  .alwaysExpect(content().contentType("application/json;charset=UTF-8"))
+  .build();
+```
+
+--------------------------------
+
+### HTTP request cookie example
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/cookievalue.adoc
+
+Shows a request containing the JSESSIONID cookie used in the following controller example.
+
+```text
+JSESSIONID=415A4AC178C59DACE0B2C9CA727CDD84
+```
+
+--------------------------------
+
+### Sample reflection code for runtime hints testing
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aot.adoc
+
+Example class that performs reflection at runtime, used to demonstrate testing with the RuntimeHints Agent. It uses ClassUtils.forName and ReflectionUtils.getMethod to invoke a method and logs the result.
+
+```java
+public class SampleReflection {
+
+  private final Logger logger = LoggerFactory.getLogger(SampleReflection.class);
+
+  public void performReflection() {
+    try {
+      Class<?> version = ClassUtils.forName("infra.lang.Version", null);
+      Method getVersion = ReflectionUtils.getMethod(version, "get");
+      Object versionObj = getVersion.invoke(null);
+      logger.info("Infra version:" + versionObj);
+    }
+    catch (Exception exc) {
+      logger.error("reflection failed", exc);
+    }
+  }
+
+}
+```
+
+--------------------------------
+
+### Set Main-Class to PropertiesLauncher
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/packaging.adoc
+
+Configures the manifest of the executable war to use PropertiesLauncher for launching.
+
+```groovy
+tasks.named("infraWar") {
+  manifest {
+    attributes 'Main-Class': 'infra.app.loader.PropertiesLauncher'
+  }
+}
+
+```
+
+--------------------------------
+
 ### Instrumenting Application Startup with StartupStep
 
 Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/context-introduction.adoc
@@ -859,11 +807,23 @@ try (StartupStep scanPackages = getApplicationStartup().start("infra.context.bas
 
 --------------------------------
 
-### 配置 build.gradle 加载插件和依赖
+### Query List Output Example
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/core.adoc
+
+Example output of the queryForList method, showing a list of maps with column names as keys.
+
+```text
+[{name=Bob, id=1}, {name=Mary, id=2}]
+```
+
+--------------------------------
+
+### build.gradle 配置插件和依赖
 
 Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/non-web-applications.adoc
 
-使用 buildscript 显式加载 infra-gradle-plugin，并添加基础应用 Starter 和 Logback 支持。需要 JDK 17。
+使用 buildscript 加载 infra-gradle-plugin，应用 infra.application 插件，并添加基础应用 Starter 和 Logback 依赖。
 
 ```groovy
 buildscript {
@@ -874,7 +834,7 @@ buildscript {
   }
 
   dependencies {
-    classpath 'cn.taketoday:infra-gradle-plugin:{infra-version}'
+    classpath 'cn.infra-tech:infra-gradle-plugin:{infra-version}'
   }
 }
 
@@ -897,110 +857,31 @@ repositories {
 }
 
 dependencies {
-  implementation 'cn.taketoday:infra-starter-application'
-  implementation 'cn.taketoday:infra-starter-logback'
+  implementation 'cn.infra-tech:infra-starter-application'
+  implementation 'cn.infra-tech:infra-starter-logback'
 }
-
 ```
 
 --------------------------------
 
-### Set default request attributes with defaultRequest
+### IntroductionAdvisor and IntroductionInfo interfaces
 
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-performing-requests.adoc
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/advice.adoc
 
-Set default request attributes to avoid repeating contextPath and servletPath for every request. The example uses standaloneSetup(new AccountController()).defaultRequest(get("/").contextPath("/app").servletPath("/main").accept(MediaType.APPLICATION_JSON)).build(). These defaults affect every request through the MockMvc instance; explicit attributes on a request override defaults.
+Introduction advice can only be used with IntroductionAdvisor, which has no MethodMatcher and therefore no Pointcut; only class filtering is logical. getInterfaces() returns the introduced interfaces, and validateInterfaces() checks whether the configured IntroductionInterceptor can implement them.
 
 ```java
-class MyWebTests {
+public interface IntroductionAdvisor extends Advisor, IntroductionInfo {
 
-  MockMvc mockMvc;
+  ClassFilter getClassFilter();
 
-  @BeforeEach
-  void setup() {
-    mockMvc = standaloneSetup(new AccountController())
-      .defaultRequest(get("/")
-      .contextPath("/app").servletPath("/main")
-      .accept(MediaType.APPLICATION_JSON)).build();
-  }
+  void validateInterfaces() throws IllegalArgumentException;
 }
-```
 
---------------------------------
+public interface IntroductionInfo {
 
-### HTTP request cookie example
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/cookievalue.adoc
-
-Shows a request containing the JSESSIONID cookie used in the following controller example.
-
-```text
-JSESSIONID=415A4AC178C59DACE0B2C9CA727CDD84
-```
-
---------------------------------
-
-### 在 manifest 中配置 Start-Class 属性
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/packaging.adoc
-
-在任务的清单中配置 Start-Class 属性以指定主类。注意：如果入口代码使用 Kotlin，应使用编译后生成的 Java 类名，例如顶层 main 函数默认类名为文件名加 Kt 后缀。
-
-```groovy
-tasks.named("infraJar") {
-  manifest {
-    attributes 'Start-Class': 'com.example.ExampleApplication'
-  }
+  Class<?>[] getInterfaces();
 }
-```
-
---------------------------------
-
-### 配置示例：使用 [configprops,yaml] 编写 YAML 配置
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/README.md
-
-在 AsciiDoc 中使用 [configprops,yaml] 块编写配置示例，构建时会自动生成 YAML 和 Properties 两个选项卡。Properties 选项卡将嵌套对象展开为点分属性名，列表展开为 [0]、[1] 等索引，多个 YAML 文档转换为使用 #--- 分隔的 Properties 文档。YAML 原文保留；生成的 Properties 不保留 YAML 注释，空对象和空列表不生成属性。扩展只接受 YAML 输入，不支持自定义 YAML 标签或循环别名。
-
-```asciidoc
-[configprops,yaml]
-----
-infra:
-  profiles:
-    validate: false
-----
-```
-
---------------------------------
-
-### 分号分隔位置组：app.config.location=classpath:/cfg/;classpath:/ext/
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/external-config.adoc
-
-分号将两个目录放在同一组内，按 Profile 顺序遍历组内位置。处理顺序为 /ext/application-prod.properties、/cfg/application-live.properties、/ext/application-live.properties。在 shell 中使用分号时需给整个参数加引号。
-
-```properties
-app.config.location=classpath:/cfg/;classpath:/ext/
-```
-
---------------------------------
-
-### 克隆仓库并构建（Gradle Wrapper）
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/CONTRIBUTING.md
-
-使用 Gradle Wrapper 构建项目，JDK 25 工具链，发布制品兼容 Java 17+。常规增量开发无需运行 clean。
-
-```bash
-# 1. 克隆你的Fork仓库
-git clone https://github.com/YOUR_USERNAME/today-infrastructure.git
-cd today-infrastructure
-
-# 2. 使用项目包装器（推荐）
-./gradlew build
-
-# 3. 导入IDE
-# 项目已包含Gradle配置，可直接用IntelliJ IDEA或Eclipse导入。
 ```
 
 --------------------------------
@@ -1033,6 +914,22 @@ MockMvcWebTestClient.resultActionsFor(result)
 
 --------------------------------
 
+### 在 manifest 中配置 Start-Class 属性
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/packaging.adoc
+
+通过任务清单中的 Start-Class 属性指定主类。注意：如果入口代码使用 Kotlin，应使用编译后的 Java 类名，例如 ExampleApplicationKt。
+
+```groovy
+tasks.named("infraJar") {
+  manifest {
+    attributes 'Start-Class': 'com.example.ExampleApplication'
+  }
+}
+```
+
+--------------------------------
+
 ### Bind WebTestClient to Controller (Reactive)
 
 Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/webtestclient.adoc
@@ -1042,6 +939,40 @@ Creates a WebTestClient bound to a specific controller using mock request and re
 ```java
 WebTestClient client =
     WebTestClient.bindToController(new TestController()).build();
+```
+
+--------------------------------
+
+### settings.gradle 配置 Gradle 插件
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/README.md
+
+一般项目可在 settings.gradle 中通过 buildscript 配置插件，使用 cn.infra-tech:infra-gradle-plugin 和 $infraVersion。此配置在 IDEA 中没有代码提示，与 buildSrc 方式二选一。
+
+```groovy
+buildscript {
+  repositories {
+    mavenLocal()
+    maven { url = "https://central.sonatype.com/repository/maven-snapshots/" }
+    mavenCentral()
+  }
+
+  dependencies {
+    classpath "cn.infra-tech:infra-gradle-plugin:$infraVersion"
+  }
+}
+```
+
+--------------------------------
+
+### 分号分隔位置组：app.config.location=classpath:/cfg/;classpath:/ext/
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/external-config.adoc
+
+分号将两个目录放在同一组内，按 Profile 顺序遍历组内位置。处理顺序为 /ext/application-prod.properties、/cfg/application-live.properties、/ext/application-live.properties。在 shell 中使用分号时需给整个参数加引号。
+
+```properties
+app.config.location=classpath:/cfg/;classpath:/ext/
 ```
 
 --------------------------------
@@ -1059,50 +990,6 @@ dataSource.url=jdbc:mysql:mydb
 
 --------------------------------
 
-### 添加 infra-starter-netty-server 依赖 (Groovy)
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/netty-config.adoc
-
-在 Gradle 构建脚本中引入 Netty 嵌入式服务器启动器依赖。
-
-```groovy
-dependencies {
-  implementation 'cn.taketoday:infra-starter-netty-server'
-}
-```
-
---------------------------------
-
-### Lockable interface for mixin example
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/advice.adoc
-
-Interface to be introduced into one or more objects as a mixin, allowing advised objects to be cast to Lockable regardless of their type. Used with LockMixin and LockMixinAdvisor in the Infra test suite example.
-
-```java
-public interface Lockable {
-  void lock();
-  void unlock();
-  boolean locked();
-}
-```
-
---------------------------------
-
-### 通过 plugins 块应用 cn.taketoday.application 插件（Groovy）
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/getting-started.adoc
-
-适用于发布版本，从 Gradle 插件门户应用插件。插件 ID 为 cn.taketoday.application，版本号需替换为实际版本。
-
-```groovy
-plugins {
-  id 'cn.taketoday.application' version '{gradle-project-version}'
-}
-```
-
---------------------------------
-
 ### Bind WebTestClient to Router Function
 
 Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/webtestclient.adoc
@@ -1116,30 +1003,38 @@ client = WebTestClient.bindToRouterFunction(route).build();
 
 --------------------------------
 
-### Customize application startup with Application instance
+### 克隆仓库并构建（Gradle Wrapper）
 
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/application.adoc
+Source: https://github.com/today-tech/today-infrastructure/blob/master/CONTRIBUTING.md
 
-Create an Application instance to customize startup before calling run. Sets banner mode off, adds a profile, and runs with args.
+使用 Gradle Wrapper 构建项目，JDK 25 工具链，发布制品兼容 Java 17+。常规增量开发无需运行 clean。
 
-```java
-Application application = new Application(MyApplication.class);
-application.setBannerMode(Banner.Mode.OFF);
-application.setAdditionalProfiles("local");
-application.run(args);
+```bash
+# 1. 克隆你的Fork仓库
+git clone https://github.com/YOUR_USERNAME/today-infrastructure.git
+cd today-infrastructure
+
+# 2. 使用项目包装器（推荐）
+./gradlew build
+
+# 3. 导入IDE
+# 项目已包含Gradle配置，可直接用IntelliJ IDEA或Eclipse导入。
 ```
 
 --------------------------------
 
-### 打包并运行 JAR（infraJar）
+### 验证 hello 接口
 
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-samples/hello-cli/README.md
+Source: https://github.com/today-tech/today-infrastructure/blob/master/README.md
 
-版本继承自 infra-samples/gradle.properties；修改版本后请使用实际生成的 JAR 文件名。
+服务启动后，在另一个终端执行 curl 请求，预期响应为 Hello, TODAY!。也可以直接在浏览器访问。
 
 ```bash
-./gradlew :hello-cli:infraJar
-java -jar hello-cli/build/libs/hello-cli-1.0.jar --cli.greeting=你好 Alice
+curl http://localhost:8080/hello
+```
+
+```text
+Hello, TODAY!
 ```
 
 --------------------------------
@@ -1162,15 +1057,15 @@ class ContextHierarchyTests {
 
 --------------------------------
 
-### 启用 BuildInfo 任务 (Groovy DSL)
+### 添加 infra-starter-netty-server 依赖 (Groovy)
 
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/build-info.adoc
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/netty-config.adoc
 
-通过 infraApplication DSL 的 enableBuildInfo() 方法配置名为 infraBuildInfo 的 BuildInfo 任务，并在 Java 插件存在时使其依赖 classes 任务。生成的文件位于主源集资源输出目录下的 META-INF/build-info.properties。
+在 Gradle 构建脚本中引入 Netty 嵌入式服务器启动器依赖。
 
 ```groovy
-infraApplication {
-  enableBuildInfo()
+dependencies {
+  implementation 'cn.infra-tech:infra-starter-netty-server'
 }
 ```
 
@@ -1220,14 +1115,22 @@ class PersonController {
 
 --------------------------------
 
-### 通配符导入多个配置树：optional:configtree:/etc/config/*/
+### 项目目录结构
 
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/external-config.adoc
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/non-web-applications.adoc
 
-导入直接子目录中的配置树，目录按字母顺序处理。得到的属性名为 db.username、db.password、mq.username、mq.password，不包含通配符匹配的目录名。
+创建 hello-cli 项目所需的目录和文件结构。
 
-```properties
-app.config.import=optional:configtree:/etc/config/*/
+```text
+hello-cli/
+├── settings.gradle
+├── build.gradle
+└── src/main/
+    ├── java/com/example/cli/
+    │   ├── CliApplication.java
+    │   └── GreetingService.java
+    └── resources/
+        └── application.properties
 ```
 
 --------------------------------
@@ -1247,6 +1150,209 @@ public class HelloController {
     return "Hello World!";
   }
 }
+```
+
+--------------------------------
+
+### Flattened properties from YAML
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/external-config.adoc
+
+Shows the equivalent flat properties for the YAML example above, with dot-separated keys.
+
+```properties
+environments.dev.url=https://dev.example.com
+environments.dev.name=Developer Setup
+environments.prod.url=https://another.example.com
+environments.prod.name=My Cool App
+```
+
+--------------------------------
+
+### Provide custom launch script
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/packaging.adoc
+
+Replaces the default launch script with a custom script file when the default does not meet requirements.
+
+```groovy
+tasks.named("infraJar") {
+  launchScript {
+    script = file('src/custom.script')
+  }
+}
+
+```
+
+--------------------------------
+
+### YAML hierarchical configuration
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/external-config.adoc
+
+Example YAML with nested environments that flattens to dot-separated properties when loaded into the Environment.
+
+```yaml
+environments:
+  dev:
+    url: "https://dev.example.com"
+    name: "Developer Setup"
+  prod:
+    url: "https://another.example.com"
+    name: "My Cool App"
+```
+
+--------------------------------
+
+### 启用 BuildInfo 任务 (Groovy DSL)
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/build-info.adoc
+
+通过 infraApplication DSL 的 enableBuildInfo() 配置名为 infraBuildInfo 的 BuildInfo 任务，生成 META-INF/build-info.properties 文件。若 Java 插件的 classes 任务存在，会使其依赖该任务；输出目录为主源集资源输出目录下的 META-INF 目录。
+
+```groovy
+infraApplication {
+  enableBuildInfo()
+}
+```
+
+--------------------------------
+
+### YAML list with indexed properties
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/external-config.adoc
+
+YAML list example that becomes indexed properties like my.servers[0].
+
+```yaml
+my:
+  servers:
+    - "dev.example.com"
+    - "another.example.com"
+```
+
+--------------------------------
+
+### Customize application startup with Application instance
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/application.adoc
+
+Create an Application instance to customize startup before calling run. Sets banner mode off, adds a profile, and runs with args.
+
+```java
+Application application = new Application(MyApplication.class);
+application.setBannerMode(Banner.Mode.OFF);
+application.setAdditionalProfiles("local");
+application.run(args);
+```
+
+--------------------------------
+
+### Bind WebTestClient to Server
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/webtestclient.adoc
+
+Connects to a running server for full end-to-end HTTP testing.
+
+```java
+	client = WebTestClient.bindToServer().baseUrl("http://localhost:8080").build();
+```
+
+--------------------------------
+
+### Gradle 构建配置 build.gradle
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/tutorial/pages/first-application/index.adoc
+
+应用 cn.infra-tech.application 插件，自动应用 Java 插件并导入同版本的 infra-dependencies BOM，因此各个 Starter 不必分别指定版本。快照版本通过 buildscript 直接加载插件，不依赖 Gradle 插件门户。
+
+```groovy
+buildscript {
+  repositories {
+    mavenLocal { mavenContent { snapshotsOnly() } }
+    mavenCentral()
+    maven {
+      url = uri('https://central.sonatype.com/repository/maven-snapshots/')
+      mavenContent { snapshotsOnly() }
+    }
+  }
+  dependencies {
+    classpath 'cn.infra-tech:infra-gradle-plugin:{infra-version}'
+  }
+}
+
+apply plugin: 'cn.infra-tech.application'
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+tasks.withType(JavaCompile).configureEach {
+  options.release = 17
+}
+
+repositories {
+  mavenLocal { mavenContent { snapshotsOnly() } }
+  mavenCentral()
+  maven {
+    url = uri('https://central.sonatype.com/repository/maven-snapshots/')
+    mavenContent { snapshotsOnly() }
+  }
+}
+
+dependencies {
+  implementation 'cn.infra-tech:infra-starter-application'
+  implementation 'cn.infra-tech:infra-starter-webmvc'
+  implementation 'cn.infra-tech:infra-starter-netty-server'
+}
+```
+
+--------------------------------
+
+### Scope interface get method
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/factory-scopes.adoc
+
+Returns an object from the underlying scope, creating and binding a new instance if not present.
+
+```java
+Object get(String name, ObjectFactory<?> objectFactory)
+```
+
+--------------------------------
+
+### 打包并运行 JAR（infraJar）
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-samples/hello-cli/README.md
+
+版本继承自 infra-samples/gradle.properties；修改版本后请使用实际生成的 JAR 文件名。
+
+```bash
+./gradlew :hello-cli:infraJar
+java -jar hello-cli/build/libs/hello-cli-1.0.jar --cli.greeting=你好 Alice
+```
+
+--------------------------------
+
+### 通配符导入多个配置树：optional:configtree:/etc/config/*/
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/external-config.adoc
+
+导入直接子目录中的配置树，目录按字母顺序处理。得到的属性名为 db.username、db.password、mq.username、mq.password，不包含通配符匹配的目录名。
+
+```properties
+app.config.import=optional:configtree:/etc/config/*/
+```
+
+--------------------------------
+
+### Output of MessageSource example
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/context-introduction.adoc
+
+The output printed by the main method when retrieving the 'message' key from format.properties.
+
+```text
+Alligators rock!
 ```
 
 --------------------------------
@@ -1275,65 +1381,6 @@ public class StandaloneDataConfig {
 
 --------------------------------
 
-### Flattened properties from YAML
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/external-config.adoc
-
-Shows the equivalent flat properties for the YAML example above, with dot-separated keys.
-
-```properties
-environments.dev.url=https://dev.example.com
-environments.dev.name=Developer Setup
-environments.prod.url=https://another.example.com
-environments.prod.name=My Cool App
-```
-
---------------------------------
-
-### Submodule build.gradle applying infra.application
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/README.md
-
-After configuring the plugin via either method, apply the 'infra.application' plugin in submodules. Includes repositories and starter dependencies for Netty and WebMVC.
-
-```groovy
-apply plugin: "java"
-apply plugin: 'infra.application'
-
-repositories {
-  mavenLocal()
-  maven { url "https://central.sonatype.com/repository/maven-snapshots/" }
-  maven { url "https://maven.aliyun.com/repository/public" }
-  mavenCentral()
-}
-
-dependencies {
-  implementation 'cn.taketoday:infra-starter-netty-server'
-  implementation 'cn.taketoday:infra-starter-webmvc'
-}
-
-```
-
---------------------------------
-
-### YAML hierarchical configuration
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/external-config.adoc
-
-Example YAML with nested environments that flattens to dot-separated properties when loaded into the Environment.
-
-```yaml
-environments:
-  dev:
-    url: "https://dev.example.com"
-    name: "Developer Setup"
-  prod:
-    url: "https://another.example.com"
-    name: "My Cool App"
-```
-
---------------------------------
-
 ### 逗号分隔位置组：app.config.location=classpath:/cfg/,classpath:/ext/
 
 Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/external-config.adoc
@@ -1346,31 +1393,31 @@ app.config.location=classpath:/cfg/,classpath:/ext/
 
 --------------------------------
 
-### Enable fully executable archive with launchScript
+### Package executable JAR with Maven
 
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/packaging.adoc
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/tutorial/pages/first-application/index.adoc
 
-Adds Infra's default launch script to the archive, allowing it to run directly on Unix-like platforms or be installed as a service. Note that some tools, such as `jar -xf`, may not handle this format correctly; only enable when you intend to execute the archive directly.
+Runs mvn package which executes the repackage goal configured in the POM, packaging the application and its runtime dependencies. The resulting JAR is at target/hello-web-0.0.1-SNAPSHOT.jar.
 
-```groovy
-tasks.named("infraJar") {
-  launchScript()
-}
+```shell
+mvn package
+java -jar target/hello-web-0.0.1-SNAPSHOT.jar
 ```
 
 --------------------------------
 
-### YAML list with indexed properties
+### Assert Response Status and Headers
 
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/external-config.adoc
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/webtestclient.adoc
 
-YAML list example that becomes indexed properties like my.servers[0].
+After exchange(), use expectStatus() and expectHeader() to assert response status and headers.
 
-```yaml
-my:
-  servers:
-    - "dev.example.com"
-    - "another.example.com"
+```java
+client.get().uri("/persons/1")
+  .accept(MediaType.APPLICATION_JSON)
+  .exchange()
+  .expectStatus().isOk()
+  .expectHeader().contentType(MediaType.APPLICATION_JSON);
 ```
 
 --------------------------------
@@ -1379,7 +1426,7 @@ my:
 
 Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-setup-options.adoc
 
-使用 MockMvcBuilders.standaloneSetup 直接指向要测试的控制器，以编程方式配置 Web MVC 基础设施。适用于聚焦测试一个或几个控制器，显式传入控制器和依赖，按需配置 MVC 组件，而不加载应用的 MVC 配置。
+使用 MockMvcBuilders.standaloneSetup 直接指向要测试的控制器，以编程方式配置 Web MVC 基础设施。适合聚焦测试一个或几个控制器，显式传入控制器和依赖，按需配置 MVC 组件，不加载应用的 MVC 配置。
 
 ```java
 class MyWebTests {
@@ -1398,93 +1445,175 @@ class MyWebTests {
 
 --------------------------------
 
-### Bind WebTestClient to Server
+### 使用 Gradle 插件运行应用（infraRun）
 
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/webtestclient.adoc
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/running-your-application.adoc
 
-Connects to a running server for full end-to-end HTTP testing.
+应用 infra.application 和 java 插件后，使用 infraRun 任务从未打包的类目录运行应用。应用 JVM 参数应配置给运行任务或直接传给 java，Gradle 守护进程参数不等同于应用进程参数。
+
+```shell
+./gradlew infraRun
+```
+
+--------------------------------
+
+### Phased interface
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/factory-nature.adoc
+
+Defines getPhase() to control startup/shutdown ordering. Lower phases start first and stop last.
 
 ```java
-	client = WebTestClient.bindToServer().baseUrl("http://localhost:8080").build();
-```
+public interface Phased {
 
---------------------------------
-
-### 创建项目目录结构
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/non-web-applications.adoc
-
-项目根目录下需要创建的文件结构，包括 Gradle 构建文件、Java 源码和资源文件。
-
-```text
-hello-cli/
-├── settings.gradle
-├── build.gradle
-└── src/main/
-    ├── java/com/example/cli/
-    │   ├── CliApplication.java
-    │   └── GreetingService.java
-    └── resources/
-        └── application.properties
-
-```
-
---------------------------------
-
-### Customize layered archive configuration
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/packaging.adoc
-
-Define custom layering rules and order using the `layered` DSL. The example explicitly defines the default layers: `dependencies`, `infra-app-loader`, `snapshot-dependencies`, and `application`. Use `intoLayer` with `include`/`exclude`; `application` uses Ant-style paths, `dependencies` uses `group:artifact[:version]` patterns and `includeProjectDependencies()`.
-
-```groovy
-tasks.named("infraJar") {
-  layered {
-    application {
-      intoLayer("infra-app-loader") {
-        include "infra/app/loader/**"
-      }
-      intoLayer("application")
-    }
-    dependencies {
-      intoLayer("application") {
-        includeProjectDependencies()
-      }
-      intoLayer("snapshot-dependencies") {
-        include "*:*:*SNAPSHOT"
-      }
-      intoLayer("dependencies")
-    }
-    layerOrder = ["dependencies", "infra-app-loader", "snapshot-dependencies", "application"]
-  }
+  int getPhase();
 }
 ```
 
 --------------------------------
 
-### Scope interface get method
+### 矩阵变量可选并设置默认值 (Java)
 
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/factory-scopes.adoc
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/matrix-variables.adoc
 
-Returns an object from the underlying scope, creating and binding a new instance if not present.
+通过 required=false 和 defaultValue 属性使矩阵变量可选并指定默认值。示例中 GET /pets/42 时 q 默认为 1。
 
 ```java
-Object get(String name, ObjectFactory<?> objectFactory)
+// GET /pets/42
+
+@GET("/pets/{petId}")
+public void findPet(@MatrixVariable(required=false, defaultValue="1") int q) {
+
+  // q == 1
+}
+
 ```
 
 --------------------------------
 
-### 使用 gradle infraJar 构建应用
+### Maven 构建配置 pom.xml
 
 Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/tutorial/pages/first-application/index.adoc
 
-在项目根目录执行构建命令，输出显示构建成功及执行的任务数。构建产物位于 build/libs 目录下，文件名为 xxx-0.0.1-SNAPSHOT.jar。
+创建 hello-web 目录并创建 pom.xml。infra-dependencies BOM 统一管理依赖版本，infra-maven-plugin 提供启动和打包功能。快照版本中 repositories 用于解析 BOM 和 Starter，pluginRepositories 用于解析 Maven 插件。
 
-```shell
-gradle infraJar
+```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
 
-BUILD SUCCESSFUL in 639ms
-3 actionable tasks: 3 executed
+  <groupId>com.example</groupId>
+  <artifactId>hello-web</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+
+  <properties>
+    <infra.version>{infra-version}</infra.version>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>cn.infra-tech</groupId>
+        <artifactId>infra-dependencies</artifactId>
+        <version>${infra.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <dependency>
+      <groupId>cn.infra-tech</groupId>
+      <artifactId>infra-starter-application</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>cn.infra-tech</groupId>
+      <artifactId>infra-starter-webmvc</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>cn.infra-tech</groupId>
+      <artifactId>infra-starter-netty-server</artifactId>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
+      </plugin>
+      <plugin>
+        <groupId>cn.infra-tech</groupId>
+        <artifactId>infra-maven-plugin</artifactId>
+        <version>${infra.version}</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>repackage</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+```
+
+--------------------------------
+
+### webAppContextSetup 配置 MockMvc 使用 Infra 配置
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-setup-options.adoc
+
+使用 MockMvcBuilders.webAppContextSetup 指向包含 Web MVC 和控制器基础设施的 Infra 配置。使用测试已加载的 Web 应用上下文，可以验证该上下文中的 MVC 配置，TestContext 框架会缓存可复用的上下文。
+
+```java
+@JUnitWebConfig(locations = "my-web-context.xml")
+class MyWebTests {
+
+  MockMvc mockMvc;
+
+  @BeforeEach
+  void setup(WebApplicationContext wac) {
+    this.mockMvc = MockMvcBuilders.webAppContextSetup(wac).build();
+  }
+
+  // ...
+
+}
+```
+
+--------------------------------
+
+### Scope interface getConversationId method
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/factory-scopes.adoc
+
+Gets the conversation identifier for the underlying scope, which differs per scope (e.g., session identifier).
+
+```java
+String getConversationId()
+```
+
+--------------------------------
+
+### Enable Scheduling on CliApplication
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/non-web-applications.adoc
+
+Adds @EnableScheduling to the application class. The comment indicates to use the keep-alive main method from the previous example.
+
+```java
+@EnableScheduling
+@InfraApplication
+public class CliApplication {
+  // 使用上面的常驻应用 main 方法。
+}
 ```
 
 --------------------------------
@@ -1508,39 +1637,25 @@ public class WebConfiguration implements WebMvcConfigurer {
 
 --------------------------------
 
-### Output of MessageSource example
+### MyBean with Resource Dependency
 
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/context-introduction.adoc
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/resources.adoc
 
-The output printed by the main method when retrieving the 'message' key from format.properties.
+Example bean with a Resource property. The setter is missing the void return type in the source, but the code is shown verbatim.
 
-```text
-Alligators rock!
-```
+```java
+package example;
 
---------------------------------
+public class MyBean {
 
-### 使用 Gradle 运行应用
+  private Resource template;
 
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/tutorial/pages/first-application/index.adoc
+  public setTemplate(Resource template) {
+    this.template = template;
+  }
 
-运行 `gradle infraRun` 启动应用。示例输出显示 Netty Web 服务器在端口 8080 启动，应用成功启动。
-
-```text
-$ gradle infraRun
-
- ______  ____    ___    ___  __  __        ____   _  __   ____   ___    ___
-/_  __/ / __ \  / _ \  / _ | \ \/ /       /  _/  / |/ /  / __/  / _ \  / _ |
- / /   / /_/ / / // / / __ |  \  /       _/ /   /    /  / _/   / , _/ / __ |
-/_/    \____/ /____/ /_/ |_|  /_/       /___/  /_/|_/  /_/    /_/|_| /_/ |_| (v{infra-version})
-
-[1111-11-11 11:11:11.111] - 80362 INFO [main] --- demo.DemoApplication: Starting DemoApplication using Java 17.0.9 on xxx with PID 80362 (build/classes/java/main started by xx )
-[1111-11-11 11:11:11.111] - 80362 INFO [main] --- demo.DemoApplication: No active profile set, falling back to 1 default profile: "default"
-[1111-11-11 11:11:11.111] - 80362 INFO [main] --- infra.web.context.AnnotationConfigWebServerApplicationContext: Starting application context at '1111-11-11 11:11:11.111'
-[1111-11-11 11:11:11.111] - 80362 INFO [main] --- infra.web.netty.NettyChannelHandler: Completed initialization in 1 ms
-[1111-11-11 11:11:11.111] - 80362 INFO [main] --- infra.web.netty.NettyWebServer: Netty web server started on port: '8080'
-[1111-11-11 11:11:11.111] - 80362 INFO [main] --- infra.web.context.AnnotationConfigWebServerApplicationContext: Application context startup in 366 ms
-[1111-11-11 11:11:11.111] - 80362 INFO [main] --- demo.DemoApplication: Started DemoApplication in 5.544 seconds (process running for 5.621)
+  // ...
+}
 ```
 
 --------------------------------
@@ -1557,31 +1672,15 @@ app.config.import=optional:core/core.properties
 
 --------------------------------
 
-### Set Main-Class to PropertiesLauncher
+### Enable launch script for executable archive
 
 Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/packaging.adoc
 
-To launch an executable jar or war with `PropertiesLauncher`, set the `Main-Class` manifest attribute to `infra.app.loader.PropertiesLauncher`.
+Adds Infra's default launch script to the archive, making it fully executable on Unix-like platforms. Not supported by all tools (e.g., jar -xf may fail silently); only enable when directly executing the archive.
 
 ```groovy
-tasks.named("infraWar") {
-  manifest {
-    attributes 'Main-Class': 'infra.app.loader.PropertiesLauncher'
-  }
+tasks.named("infraJar") {
+  launchScript()
 }
-```
 
---------------------------------
-
-### Phased interface
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/factory-nature.adoc
-
-Defines getPhase() to control startup/shutdown ordering. Lower phases start first and stop last.
-
-```java
-public interface Phased {
-
-  int getPhase();
-}
 ```
