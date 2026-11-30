@@ -72,7 +72,7 @@
 
 ## 异步请求
 
-> 原文：[`web/webmvc/mvc-ann-async`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-ann-async.adoc)
+> 原文：[`web/webmvc/mvc-ann-async`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-ann-async.adoc)
 
 ### 概述
 
@@ -96,7 +96,7 @@ public class MyHttpRequestHandler implements HttpRequestHandler {
 
   @Nullable
   @Override
-  public DeferredResult<String> handleRequest(HttpContext request) throws Throwable {
+  public DeferredResult<String> handleRequest(ServerHttpExchange exchange) throws Throwable {
     DeferredResult<String> deferredResult = new DeferredResult<>();
     // 其他地方引用 deferredResult 变量.
     return deferredResult;
@@ -123,8 +123,8 @@ public class MyHttpRequestHandler implements HttpRequestHandler {
 
   @Nullable
   @Override
-  public Callable<String> handleRequest(HttpContext request) throws Throwable {
-    Part file = request.asMultipartRequest().getPart("file");
+  public Callable<String> handleRequest(ServerHttpExchange exchange) throws Throwable {
+    Part file = exchange.asMultipartRequest().getPart("file");
     // ...
     return () -> "someView";
   }
@@ -150,7 +150,7 @@ SseEmitter 是 ResponseBodyEmitter 的子类，提供了 Server-Sent Events 支�
 
 ## 错误响应
 
-> 原文：[`web/webmvc/mvc-ann-rest-exceptions`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-ann-rest-exceptions.adoc)
+> 原文：[`web/webmvc/mvc-ann-rest-exceptions`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-ann-rest-exceptions.adoc)
 
 ### 概述
 
@@ -194,7 +194,7 @@ public void configureProblemDetails(ProblemDetailsConfigurer configurer) {
 
 ## HTTP 缓存
 
-> 原文：[`web/webmvc/mvc-caching`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-caching.adoc)
+> 原文：[`web/webmvc/mvc-caching`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-caching.adoc)
 
 ### 概述
 
@@ -240,7 +240,7 @@ public class MyHttpRequestHandler implements HttpRequestHandler {
 
   @Nullable
   @Override
-  public ResponseEntity<Book> handleRequest(HttpContext request) throws Throwable {
+  public ResponseEntity<Book> handleRequest(ServerHttpExchange exchange) throws Throwable {
     Book book = findBook(id);
     String version = book.getVersion();
 
@@ -256,7 +256,7 @@ public class MyHttpRequestHandler implements HttpRequestHandler {
 
 ## MVC 配置
 
-> 原文：[`web/webmvc/mvc-config`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config.adoc)
+> 原文：[`web/webmvc/mvc-config`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config.adoc)
 
 ### 概述
 
@@ -264,7 +264,7 @@ Web MVC Java 配置提供了适合大多数应用程序的默认配置以及一�
 
 ## Java 配置
 
-> 原文：[`web/webmvc/mvc-config/advanced-java`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/advanced-java.adoc)
+> 原文：[`web/webmvc/mvc-config/advanced-java`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/advanced-java.adoc)
 
 ### 概述
 
@@ -284,7 +284,7 @@ public class WebConfiguration extends DelegatingWebMvcConfiguration {
 
 ## Body 类型 (Content Types)
 
-> 原文：[`web/webmvc/mvc-config/content-negotiation`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/content-negotiation.adoc)
+> 原文：[`web/webmvc/mvc-config/content-negotiation`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/content-negotiation.adoc)
 
 ### 概述
 
@@ -304,7 +304,7 @@ public class WebConfiguration implements WebMvcConfigurer {
 
 ## 类型转换
 
-> 原文：[`web/webmvc/mvc-config/conversion`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/conversion.adoc)
+> 原文：[`web/webmvc/mvc-config/conversion`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/conversion.adoc)
 
 ### 概述
 
@@ -323,7 +323,7 @@ public class WebConfiguration implements WebMvcConfigurer {
 
 ## MVC 配置 API
 
-> 原文：[`web/webmvc/mvc-config/customize`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/customize.adoc)
+> 原文：[`web/webmvc/mvc-config/customize`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/customize.adoc)
 
 ### 概述
 
@@ -339,7 +339,7 @@ public class WebConfiguration implements WebMvcConfigurer {
 
 ## 启用 MVC 配置
 
-> 原文：[`web/webmvc/mvc-config/enable`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/enable.adoc)
+> 原文：[`web/webmvc/mvc-config/enable`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/enable.adoc)
 
 ### 概述
 
@@ -354,7 +354,7 @@ public class WebConfiguration {
 
 ## 参数解析与返回值扩展
 
-> 原文：[`web/webmvc/mvc-config/handler-methods`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/handler-methods.adoc)
+> 原文：[`web/webmvc/mvc-config/handler-methods`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/handler-methods.adoc)
 
 ### 概述
 
@@ -367,7 +367,7 @@ Web MVC 使用 ParameterResolvingStrategy 将请求转换为控制器方法参�
 ```java
 import infra.context.annotation.Configuration;
 import infra.http.HttpStatus;
-import infra.web.HttpContext;
+import infra.web.ServerHttpExchange;
 import infra.web.config.annotation.WebMvcConfigurer;
 import infra.web.handler.method.HandlerParameter;
 import infra.web.handler.method.ParameterResolvingStrategies;
@@ -388,8 +388,8 @@ public class TenantWebConfiguration implements WebMvcConfigurer {
       }
 
       @Override
-      public Object resolveArgument(HttpContext context, HandlerParameter parameter) {
-        String value = context.requestHeaders().getFirst("X-Tenant-Id");
+      public Object resolveArgument(ServerHttpExchange exchange, HandlerParameter parameter) {
+        String value = exchange.requestHeaders().getFirst("X-Tenant-Id");
         if (value == null || value.isBlank()) {
           throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Missing tenant id");
         }
@@ -402,7 +402,7 @@ public class TenantWebConfiguration implements WebMvcConfigurer {
 
 #### 自定义返回值处理
 
-modifyReturnValueHandlerManager(ReturnValueHandlerManager) 在默认返回值处理器注册后执行。 通过 manager.getHandlers() 可检查和调整有序列表，manager.addHandlers(...) 则追加到末尾。 当自定义返回类型可能被默认兜底处理器接收时，应将专用处理器放到它之前，而不是简单追加。 实现 infra.web.ReturnValueHandler 时，需提供 supportsHandler(Object) 和 handleReturnValue(HttpContext, Object, Object)；也可以重写 supportsReturnValue(Object) 按运行时结果匹配。 普通处理器的处理器匹配与返回值匹配是“或”关系，因此不要用无条件返回 true 的匹配方法， 否则会截获视图、异步
+modifyReturnValueHandlerManager(ReturnValueHandlerManager) 在默认返回值处理器注册后执行。 通过 manager.getHandlers() 可检查和调整有序列表，manager.addHandlers(...) 则追加到末尾。 当自定义返回类型可能被默认兜底处理器接收时，应将专用处理器放到它之前，而不是简单追加。 实现 infra.web.ReturnValueHandler 时，需提供 supportsHandler(Object) 和 handleReturnValue(ServerHttpExchange, Object, Object)；也可以重写 supportsReturnValue(Object) 按运行时结果匹配。 普通处理器的处理器匹配与返回值匹配是“或”关系，因此不要用无条件返回 true 的匹配方法， 否则会
 
 ```java
 import java.nio.charset.StandardCharsets;
@@ -410,7 +410,7 @@ import java.nio.charset.StandardCharsets;
 import org.jspecify.annotations.Nullable;
 
 import infra.context.annotation.Configuration;
-import infra.web.HttpContext;
+import infra.web.ServerHttpExchange;
 import infra.web.ReturnValueHandler;
 import infra.web.config.annotation.WebMvcConfigurer;
 import infra.web.handler.ReturnValueHandlerManager;
@@ -434,11 +434,11 @@ public class TextResultConfiguration implements WebMvcConfigurer {
       }
 
       @Override
-      public void handleReturnValue(HttpContext context, @Nullable Object handler,
+      public void handleReturnValue(ServerHttpExchange exchange, @Nullable Object handler,
           @Nullable Object returnValue) throws Exception {
         TextResult result = (TextResult) returnValue;
-        context.responseHeaders().set("Content-Type", "text/plain;charset=UTF-8");
-        context.getOutputStream().write(result.text().getBytes(StandardCharsets.UTF_8));
+        exchange.responseHeaders().set("Content-Type", "text/plain;charset=UTF-8");
+        exchange.getOutputStream().write(result.text().getBytes(StandardCharsets.UTF_8));
       }
     });
   }
@@ -447,7 +447,7 @@ public class TextResultConfiguration implements WebMvcConfigurer {
 
 ## 拦截器
 
-> 原文：[`web/webmvc/mvc-config/interceptors`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/interceptors.adoc)
+> 原文：[`web/webmvc/mvc-config/interceptors`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/interceptors.adoc)
 
 ### 概述
 
@@ -467,7 +467,7 @@ public class WebConfiguration implements WebMvcConfigurer {
 
 ## 消息转换器
 
-> 原文：[`web/webmvc/mvc-config/message-converters`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/message-converters.adoc)
+> 原文：[`web/webmvc/mvc-config/message-converters`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/message-converters.adoc)
 
 ### 概述
 
@@ -508,7 +508,7 @@ public void configureMessageConverters(HttpMessageConverters.ServerBuilder build
 
 ## 路径匹配
 
-> 原文：[`web/webmvc/mvc-config/path-matching`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/path-matching.adoc)
+> 原文：[`web/webmvc/mvc-config/path-matching`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/path-matching.adoc)
 
 ### 概述
 
@@ -528,7 +528,7 @@ public class WebConfiguration implements WebMvcConfigurer {
 
 ## 静态资源
 
-> 原文：[`web/webmvc/mvc-config/static-resources`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/static-resources.adoc)
+> 原文：[`web/webmvc/mvc-config/static-resources`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/static-resources.adoc)
 
 ### 概述
 
@@ -549,7 +549,7 @@ public class WebConfiguration implements WebMvcConfigurer {
 
 ## 验证
 
-> 原文：[`web/webmvc/mvc-config/validation`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/validation.adoc)
+> 原文：[`web/webmvc/mvc-config/validation`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/validation.adoc)
 
 ### 概述
 
@@ -570,7 +570,7 @@ public class WebConfiguration implements WebMvcConfigurer {
 
 ## 视图控制器
 
-> 原文：[`web/webmvc/mvc-config/view-controller`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/view-controller.adoc)
+> 原文：[`web/webmvc/mvc-config/view-controller`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/view-controller.adoc)
 
 ### 概述
 
@@ -589,7 +589,7 @@ public class WebConfiguration implements WebMvcConfigurer {
 
 ## 视图解析器
 
-> 原文：[`web/webmvc/mvc-config/view-resolvers`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/view-resolvers.adoc)
+> 原文：[`web/webmvc/mvc-config/view-resolvers`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-config/view-resolvers.adoc)
 
 ### 概述
 
@@ -608,7 +608,7 @@ public class WebConfiguration implements WebMvcConfigurer {
 
 ## 注解控制器
 
-> 原文：[`web/webmvc/mvc-controller`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller.adoc)
+> 原文：[`web/webmvc/mvc-controller`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller.adoc)
 
 ### 概述
 
@@ -627,7 +627,7 @@ public class HelloController {
 
 ## Controller Advice
 
-> 原文：[`web/webmvc/mvc-controller/ann-advice`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-advice.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-advice`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-advice.adoc)
 
 ### 概述
 
@@ -649,7 +649,7 @@ public class ExampleAdvice3 {}
 
 ## 异常处理
 
-> 原文：[`web/webmvc/mvc-controller/ann-exceptionhandler`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-exceptionhandler.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-exceptionhandler`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-exceptionhandler.adoc)
 
 ### 概述
 
@@ -670,7 +670,7 @@ public class SimpleController {
 
 ## @InitBinder
 
-> 原文：[`web/webmvc/mvc-controller/ann-initbinder`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-initbinder.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-initbinder`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-initbinder.adoc)
 
 ### 概述
 
@@ -693,7 +693,7 @@ public class FormController {
 
 ## 注解处理器
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods.adoc)
 
 ### 概述
 
@@ -701,7 +701,7 @@ public class FormController {
 
 ## 方法参数
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods/arguments`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/arguments.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods/arguments`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/arguments.adoc)
 
 ### 概述
 
@@ -709,7 +709,7 @@ public class FormController {
 
 ## @CookieValue
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods/cookievalue`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/cookievalue.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods/cookievalue`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/cookievalue.adoc)
 
 ### 概述
 
@@ -724,7 +724,7 @@ public void handle(@CookieValue("JSESSIONID") String cookie) { <1>
 
 ## HttpEntity
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods/httpentity`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/httpentity.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods/httpentity`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/httpentity.adoc)
 
 ### 概述
 
@@ -739,7 +739,7 @@ public void handle(HttpEntity<Account> entity) {
 
 ## Jackson JSON
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods/jackson`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/jackson.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods/jackson`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/jackson.adoc)
 
 ### 概述
 
@@ -790,7 +790,7 @@ public class User {
 
 ## 矩阵变量
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods/matrix-variables`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/matrix-variables.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods/matrix-variables`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/matrix-variables.adoc)
 
 ### 概述
 
@@ -809,7 +809,7 @@ RFC 3986 讨论了路径段中的名称-值对。在 Web MVC 中， 我们根据
 
 ## @ModelAttribute
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods/modelattrib-method-args`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/modelattrib-method-args.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods/modelattrib-method-args`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/modelattrib-method-args.adoc)
 
 ### 概述
 
@@ -824,7 +824,7 @@ public String processSubmit(@ModelAttribute Pet pet) { // <1>
 
 ## Multipart
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods/multipart-forms`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/multipart-forms.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods/multipart-forms`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/multipart-forms.adoc)
 
 ### 概述
 
@@ -854,7 +854,7 @@ public class FileUploadController {
 
 ## 重定向 Model
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods/redirect-model`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/redirect-model.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods/redirect-model`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/redirect-model.adoc)
 
 ### 概述
 
@@ -884,7 +884,7 @@ public String show() {
 
 ## 重定向属性
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods/redirecting-passing-data`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/redirecting-passing-data.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods/redirecting-passing-data`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/redirecting-passing-data.adoc)
 
 ### 概述
 
@@ -898,7 +898,7 @@ return view;
 
 ## @RequestAttribute
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods/requestattrib`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/requestattrib.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods/requestattrib`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/requestattrib.adoc)
 
 ### 概述
 
@@ -913,7 +913,7 @@ public String handle(@RequestAttribute Client client) { // <1>
 
 ## @RequestBody
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods/requestbody`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/requestbody.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods/requestbody`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/requestbody.adoc)
 
 ### 概述
 
@@ -928,7 +928,7 @@ public void handle(@RequestBody Account account) {
 
 ## @RequestHeader
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods/requestheader`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/requestheader.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods/requestheader`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/requestheader.adoc)
 
 ### 概述
 
@@ -945,7 +945,7 @@ public void handle(
 
 ## @RequestParam
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods/requestparam`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/requestparam.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods/requestparam`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/requestparam.adoc)
 
 ### 概述
 
@@ -972,7 +972,7 @@ public class EditPetForm {
 
 ## @ResponseBody
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods/responsebody`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/responsebody.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods/responsebody`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/responsebody.adoc)
 
 ### 概述
 
@@ -988,7 +988,7 @@ public Account handle() {
 
 ## ResponseEntity
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods/responseentity`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/responseentity.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods/responseentity`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/responseentity.adoc)
 
 ### 概述
 
@@ -1005,7 +1005,7 @@ public ResponseEntity<String> handle() {
 
 ## 返回值
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods/return-types`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/return-types.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods/return-types`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/return-types.adoc)
 
 ### 概述
 
@@ -1013,11 +1013,11 @@ public ResponseEntity<String> handle() {
 
 ## @SessionAttribute
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods/sessionattribute`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/sessionattribute.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods/sessionattribute`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/sessionattribute.adoc)
 
 ### 概述
 
-如果您需要访问全局管理的（即在控制器之外——例如，由过滤器管理）且可能存在也可能不存在的预先存在的会话属性， 您可以在方法参数上使用 @SessionAttribute 注解，如下例所示：
+使用 infra.web.annotation.SessionAttribute 将已有的会话属性绑定到控制器参数，例如读取过滤器写入的用户信息。该注解只查找已有会话，不会创建新会话。会话支持的启用和配置见 。
 
 ```java
 @RequestMapping("/")
@@ -1028,7 +1028,7 @@ public String handle(@SessionAttribute User user) { <1>
 
 ## 类型转换
 
-> 原文：[`web/webmvc/mvc-controller/ann-methods/typeconversion`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/typeconversion.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-methods/typeconversion`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-methods/typeconversion.adoc)
 
 ### 概述
 
@@ -1036,7 +1036,7 @@ public String handle(@SessionAttribute User user) { <1>
 
 ## Model
 
-> 原文：[`web/webmvc/mvc-controller/ann-modelattrib-methods`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-modelattrib-methods.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-modelattrib-methods`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-modelattrib-methods.adoc)
 
 ### 概述
 
@@ -1052,7 +1052,7 @@ public void populateModel(@RequestParam String number, Model model) {
 
 ## 请求映射
 
-> 原文：[`web/webmvc/mvc-controller/ann-requestmapping`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-requestmapping.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-requestmapping`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-requestmapping.adoc)
 
 ### 概述
 
@@ -1113,7 +1113,7 @@ public Pet findPet(@PathVariable Long ownerId, @PathVariable Long petId) {
 
 ## 验证
 
-> 原文：[`web/webmvc/mvc-controller/ann-validation`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-validation.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann-validation`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann-validation.adoc)
 
 ### 概述
 
@@ -1121,7 +1121,7 @@ Web MVC 内置了对 @RequestMapping 方法的 验证 支持， 包括使用 Jav
 
 ## 声明
 
-> 原文：[`web/webmvc/mvc-controller/ann`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann.adoc)
+> 原文：[`web/webmvc/mvc-controller/ann`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-controller/ann.adoc)
 
 ### 概述
 
@@ -1138,7 +1138,7 @@ public class WebConfiguration {
 
 ## DispatcherHandler
 
-> 原文：[`web/webmvc/mvc-core`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core.adoc)
+> 原文：[`web/webmvc/mvc-core`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core.adoc)
 
 ### 概述
 
@@ -1146,7 +1146,7 @@ Web MVC 提供共享算法的模式用于请求处理，而实际工作由可配
 
 ## Web MVC 配置
 
-> 原文：[`web/webmvc/mvc-core/config`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/config.adoc)
+> 原文：[`web/webmvc/mvc-core/config`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/config.adoc)
 
 ### 概述
 
@@ -1154,7 +1154,7 @@ Web MVC 提供共享算法的模式用于请求处理，而实际工作由可配
 
 ## 异常
 
-> 原文：[`web/webmvc/mvc-core/exceptionhandlers`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/exceptionhandlers.adoc)
+> 原文：[`web/webmvc/mvc-core/exceptionhandlers`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/exceptionhandlers.adoc)
 
 ### 概述
 
@@ -1173,11 +1173,11 @@ public User create(@RequestBody User user) {
 
 ## 过滤器
 
-> 原文：[`web/webmvc/mvc-core/filters`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/filters.adoc)
+> 原文：[`web/webmvc/mvc-core/filters`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/filters.adoc)
 
 ### 概述
 
-infra.web.Filter 用于在请求进入处理器之前执行检查，或围绕后续处理执行逻辑。 调用 FilterChain.doFilter(HttpContext) 将请求交给后续过滤器和处理器； 不调用过滤链并直接返回，则短路后续处理。 过滤器从 5.0 开始提供，运行在 DispatcherHandler 层，在处理器查找和执行之前介入。 它适合认证检查、限流、维护模式、请求日志和通用请求头处理等不依赖具体控制器的逻辑。 这里的 Filter 是框架的 infra.web.Filter，不是 Servlet 的过滤器接口。
+infra.web.Filter 用于在请求进入处理器之前执行检查，或围绕后续处理执行逻辑。 调用 FilterChain.doFilter(ServerHttpExchange) 将请求交给后续过滤器和处理器； 不调用过滤链并直接返回，则短路后续处理。 过滤器从 5.0 开始提供，运行在 DispatcherHandler 层，在处理器查找和执行之前介入。 它适合认证检查、限流、维护模式、请求日志和通用请求头处理等不依赖具体控制器的逻辑。 这里的 Filter 是框架的 infra.web.Filter，不是 Servlet 的过滤器接口。
 
 #### 注册与排序
 
@@ -1195,9 +1195,9 @@ public class FilterConfiguration {
   @Bean
   @Order(0)
   Filter responseHeaderFilter() {
-    return (http, chain) -> {
-      http.setHeader("X-Application", "example");
-      chain.doFilter(http);
+    return (exchange, chain) -> {
+      exchange.setHeader("X-Application", "example");
+      chain.doFilter(exchange);
     };
   }
 }
@@ -1205,14 +1205,14 @@ public class FilterConfiguration {
 
 #### 执行顺序与前后置处理
 
-过滤器通过 doFilter(HttpContext, FilterChain) 处理请求。通常只调用一次 chain.doFilter(http)；重复调用会再次执行下游链，而不是从上次结束的位置继续。 链的终点进入处理器查找、执行及返回值处理。 调用 HttpContext.forward(path) 则直接重新查找目标处理器，不会重新执行过滤器链。 参见 内部转发。 例如，两个过滤器的顺序值分别为 0 和 10，正常同步执行时顺序如下： 如果前面的过滤器短路，后续过滤器和处理器不会执行。 使用 try/finally 可以在下游调用返回或抛出异常时释放过滤器自己持有的资源：
+过滤器通过 doFilter(ServerHttpExchange, FilterChain) 处理请求。通常只调用一次 chain.doFilter(http)；重复调用会再次执行下游链，而不是从上次结束的位置继续。 链的终点进入处理器查找、执行及返回值处理。 调用 ServerHttpExchange.forward(path) 则直接重新查找目标处理器，不会重新执行过滤器链。 参见 内部转发。 例如，两个过滤器的顺序值分别为 0 和 10，正常同步执行时顺序如下： 如果前面的过滤器短路，后续过滤器和处理器不会执行。 使用 try/finally 可以在下游调用返回或抛出异常时释放过滤器自己持有的资源：
 
 ```java
 @Override
-public void doFilter(HttpContext http, FilterChain chain) throws Exception {
+public void doFilter(ServerHttpExchange exchange, FilterChain chain) throws Exception {
   long start = System.nanoTime();
   try {
-    chain.doFilter(http);
+    chain.doFilter(exchange);
   }
   finally {
     long elapsedNanos = System.nanoTime() - start;
@@ -1223,7 +1223,7 @@ public void doFilter(HttpContext http, FilterChain chain) throws Exception {
 
 #### 在过滤器中发送响应
 
-从 5.0 开始，可以通过 HttpContext.send(Object) 发送响应结果，无需注入额外的发送器， 也不需要先匹配控制器方法。该方法复用已配置的返回值处理器和消息转换器。 下面的过滤器在缺少认证信息时发送 JSON 错误响应，否则继续过滤链。 示例仅演示短路响应，实际应用仍需验证凭据的有效性。
+从 5.0 开始，可以通过 ServerHttpExchange.send(Object) 发送响应结果，无需注入额外的发送器， 也不需要先匹配控制器方法。该方法复用已配置的返回值处理器和消息转换器。 下面的过滤器在缺少认证信息时发送 JSON 错误响应，否则继续过滤链。 示例仅演示短路响应，实际应用仍需验证凭据的有效性。
 
 #### 结果处理规则
 
@@ -1231,7 +1231,7 @@ send 将结果原样传给返回值处理器，不会自动包装为 HttpEntity�
 
 ## 拦截
 
-> 原文：[`web/webmvc/mvc-core/handlermapping-interceptor`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/handlermapping-interceptor.adoc)
+> 原文：[`web/webmvc/mvc-core/handlermapping-interceptor`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/handlermapping-interceptor.adoc)
 
 ### 概述
 
@@ -1239,7 +1239,7 @@ send 将结果原样传给返回值处理器，不会自动包装为 HttpEntity�
 
 ## 路径匹配
 
-> 原文：[`web/webmvc/mvc-core/handlermapping-path`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/handlermapping-path.adoc)
+> 原文：[`web/webmvc/mvc-core/handlermapping-path`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/handlermapping-path.adoc)
 
 ### 概述
 
@@ -1247,11 +1247,11 @@ send 将结果原样传给返回值处理器，不会自动包装为 HttpEntity�
 
 ## Locale
 
-> 原文：[`web/webmvc/mvc-core/localeresolver`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/localeresolver.adoc)
+> 原文：[`web/webmvc/mvc-core/localeresolver`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/localeresolver.adoc)
 
 ### 概述
 
-Infra 架构的大部分都支持国际化，Infra Web MVC 框架也是如此。DispatcherHandler 让您可以使用客户端的区域设置自动解析消息。 这是通过 LocaleResolver 对象完成的。 请求语言偏好和应用最终使用的区域设置是两个不同的概念： HttpContext.getPreferredLocale() 按质量权重降序选择具体语言，忽略通配符范围和 q=0 的范围。 请求头缺失、空白或不含可接受的具体语言时返回 null；非法请求头仍会抛出解析异常。 该方法不读取 Cookie、Session 或 LocaleResolver，也不回退到 JVM 默认语言。 它不保证应用支持返回的语言；需要所有语言候选和权重时，使用 request.requestHeaders().getAcceptLanguage()。 应用代码通常应使用 WebUtils.resolve
+Infra 架构的大部分都支持国际化，Infra Web MVC 框架也是如此。DispatcherHandler 让您可以使用客户端的区域设置自动解析消息。 这是通过 LocaleResolver 对象完成的。 请求语言偏好和应用最终使用的区域设置是两个不同的概念： ServerHttpExchange.getPreferredLocale() 按质量权重降序选择具体语言，忽略通配符范围和 q=0 的范围。 请求头缺失、空白或不含可接受的具体语言时返回 null；非法请求头仍会抛出解析异常。 该方法不读取 Cookie、Session 或 LocaleResolver，也不回退到 JVM 默认语言。 它不保证应用支持返回的语言；需要所有语言候选和权重时，使用 exchange.requestHeaders().getAcceptLanguage()。 应用代码通常应使用 WebUtils
 
 #### Header 解析器
 
@@ -1284,11 +1284,11 @@ public LocaleResolver mvcLocaleResolver() {
 
 #### Locale 拦截器
 
-您可以通过将 LocaleChangeInterceptor 添加到 HandlerMapping 定义之一来启用区域设置更改。 它检测请求中的参数并相应地更改区域设置，在调度程序的应用程序上下文中的 LocaleResolver 上调用 setLocale 方法。 也可以通过拦截器的 setLocaleResolver(...) 显式指定解析器。 Cookie 和 Session 策略支持保存语言选择，而 AcceptHeaderLocaleResolver 不支持动态修改，调用其 setLocale 会抛出 UnsupportedOperationException。拦截器更改的是策略中的选择，不是 HttpContext.getPreferredLocale() 表示的请求头偏好。 下一个示例显示，对包含名为 siteLanguage 参数的所有 *.view 资源的调用现在会更改区
+您可以通过将 LocaleChangeInterceptor 添加到 HandlerMapping 定义之一来启用区域设置更改。 它检测请求中的参数并相应地更改区域设置，在调度程序的应用程序上下文中的 LocaleResolver 上调用 setLocale 方法。 也可以通过拦截器的 setLocaleResolver(...) 显式指定解析器。 Cookie 和 Session 策略支持保存语言选择，而 AcceptHeaderLocaleResolver 不支持动态修改，调用其 setLocale 会抛出 UnsupportedOperationException。拦截器更改的是策略中的选择，不是 ServerHttpExchange.getPreferredLocale() 表示的请求头偏好。 下一个示例显示，对包含名为 siteLanguage 参数的所有 *.view 资源的调
 
 ## 日志
 
-> 原文：[`web/webmvc/mvc-core/logging`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/logging.adoc)
+> 原文：[`web/webmvc/mvc-core/logging`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/logging.adoc)
 
 ### 概述
 
@@ -1296,15 +1296,15 @@ Web MVC 中的 DEBUG 级别日志旨在紧凑、最小且人性化。它专注�
 
 ## Multipart 解析器
 
-> 原文：[`web/webmvc/mvc-core/multipart`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/multipart.adoc)
+> 原文：[`web/webmvc/mvc-core/multipart`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/multipart.adoc)
 
 ### 概述
 
-infra.web.multipart 包中的 MultipartParser 是用于解析 multipart 请求（包括文件上传）的策略。 有一个默认的 infra.web.multipart.parsing.DefaultMultipartParser 实现。底层来源于 （Apache Commons FileUpload） 在使用 Netty 自动配置的 Infra App 应用中，框架会在没有自定义 MultipartParser bean 时注册默认实现， 并将其注入 NettyRequestConfig；自定义解析器按类型提供，无需使用特定 bean 名称。 手动配置 Netty 时，通过 NettyRequestConfig.Builder.multipartParser(...) 指定解析器。 通过 HttpContext.asMultipartRequest() 访问解析
+infra.web.multipart 包中的 MultipartParser 是用于解析 multipart 请求（包括文件上传）的策略。 有一个默认的 infra.web.multipart.parsing.DefaultMultipartParser 实现。底层来源于 （Apache Commons FileUpload） 在使用 Netty 自动配置的 Infra App 应用中，框架会在没有自定义 MultipartParser bean 时注册默认实现， 并将其注入 NettyRequestConfig；自定义解析器按类型提供，无需使用特定 bean 名称。 手动配置 Netty 时，通过 NettyRequestConfig.Builder.multipartParser(...) 指定解析器。 通过 ServerHttpExchange.asMultipartRequest
 
 ## Netty 配置
 
-> 原文：[`web/webmvc/mvc-core/netty-config`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/netty-config.adoc)
+> 原文：[`web/webmvc/mvc-core/netty-config`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/netty-config.adoc)
 
 ### 概述
 
@@ -1316,7 +1316,7 @@ infra-web-netty-server 模块提供了基于 Netty 的嵌入式 Web 服务器实
 
 ```groovy
 dependencies {
-  implementation 'cn.taketoday:infra-starter-netty-server'
+  implementation 'cn.infra-tech:infra-starter-netty-server'
 }
 ```
 
@@ -1347,15 +1347,15 @@ public ServerBootstrapCustomizer serverBootstrapCustomizer(){
 
 ## 处理流程
 
-> 原文：[`web/webmvc/mvc-core/sequence`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/sequence.adoc)
+> 原文：[`web/webmvc/mvc-core/sequence`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/sequence.adoc)
 
 ### 概述
 
-DispatcherHandler 按以下顺序处理请求： HandlerExceptionHandler 用于将处理请求时的异常转换为错误响应或视图。响应提交后不能再生成替代响应。 参见 异常，以及 异步异常处理。 对于 HTTP 缓存支持，处理程序可以使用 HttpContext 的 checkNotModified 方法， 以及 控制器的 HTTP 缓存 中描述的带注解控制器的更多选项。
+DispatcherHandler 按以下顺序处理请求： HandlerExceptionHandler 用于将处理请求时的异常转换为错误响应或视图。响应提交后不能再生成替代响应。 参见 异常，以及 异步异常处理。 对于 HTTP 缓存支持，处理程序可以使用 ServerHttpExchange 的 checkNotModified 方法， 以及 控制器的 HTTP 缓存 中描述的带注解控制器的更多选项。
 
 ## 特殊 Bean 类型
 
-> 原文：[`web/webmvc/mvc-core/special-bean-types`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/special-bean-types.adoc)
+> 原文：[`web/webmvc/mvc-core/special-bean-types`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/special-bean-types.adoc)
 
 ### 概述
 
@@ -1363,7 +1363,7 @@ MVC 将请求映射、处理器调用和响应生成委托给不同的基础设�
 
 ## 视图解析
 
-> 原文：[`web/webmvc/mvc-core/viewresolver`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/viewresolver.adoc)
+> 原文：[`web/webmvc/mvc-core/viewresolver`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-core/viewresolver.adoc)
 
 ### 概述
 
@@ -1371,7 +1371,7 @@ Web MVC 定义了 ViewResolver 和 View 接口，让您可以在浏览器中渲�
 
 ## 数据绑定
 
-> 原文：[`web/webmvc/mvc-data-binding`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-data-binding.adoc)
+> 原文：[`web/webmvc/mvc-data-binding`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-data-binding.adoc)
 
 ### 概述
 
@@ -1379,7 +1379,7 @@ Web MVC 定义了 ViewResolver 和 View 接口，让您可以在浏览器中渲�
 
 ## HTTP/2
 
-> 原文：[`web/webmvc/mvc-http2`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-http2.adoc)
+> 原文：[`web/webmvc/mvc-http2`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-http2.adoc)
 
 ### 概述
 
@@ -1387,24 +1387,24 @@ Web MVC 定义了 ViewResolver 和 View 接口，让您可以在浏览器中渲�
 
 ## 响应 Trailer
 
-> 原文：[`web/webmvc/mvc-trailers`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-trailers.adoc)
+> 原文：[`web/webmvc/mvc-trailers`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-trailers.adoc)
 
 ### 概述
 
-当响应元数据只有在正文生产结束后才能确定时，可以通过 HttpContext.setTrailerFields(Trailer...) 注册尾部字段，例如流式计算的摘要或统计信息。Trailer 来自 infra.web，将字段名与延迟求值的 Supplier<String> 绑定。
+当响应元数据只有在正文生产结束后才能确定时，可以通过 ServerHttpExchange.setTrailerFields(Trailer...) 注册尾部字段，例如流式计算的摘要或统计信息。Trailer 来自 infra.web，将字段名与延迟求值的 Supplier<String> 绑定。
 
 ```java
 @GET("/report")
-public void report(HttpContext context) throws IOException {
+public void report(ServerHttpExchange exchange) throws IOException {
   byte[] body = "report\n".getBytes(StandardCharsets.UTF_8);
-  context.setTrailerFields(Trailer.field("X-Report-Bytes", () -> Integer.toString(body.length)));
-  context.getOutputStream().write(body);
+  exchange.setTrailerFields(Trailer.field("X-Report-Bytes", () -> Integer.toString(body.length)));
+  exchange.getOutputStream().write(body);
 }
 ```
 
 ## URI 链接
 
-> 原文：[`web/webmvc/mvc-uri-building`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-uri-building.adoc)
+> 原文：[`web/webmvc/mvc-uri-building`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc/mvc-uri-building.adoc)
 
 ### 概述
 
@@ -1412,14 +1412,14 @@ public void report(HttpContext context) throws IOException {
 
 #### 相对 Web 请求
 
-您可以使用 HttpContextUriComponentsBuilder 创建相对于当前请求的 URI，如下例所示：
+您可以使用 HttpExchangeUriComponentsBuilder 创建相对于当前请求的 URI，如下例所示：
 
 ```java
-HttpContext request = ...
+ServerHttpExchange exchange = ...
 
 // 重用 scheme, host, port, path, 和 query string...
 
-URI uri = HttpContextUriComponentsBuilder.fromRequest(request)
+URI uri = HttpExchangeUriComponentsBuilder.fromRequest(exchange)
     .replaceQueryParam("accountId", "{id}")
     .build("123");
 ```

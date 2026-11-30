@@ -25,7 +25,7 @@
 
 ## Functional Endpoints
 
-> 原文：[`web/webmvc-functional`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-functional.adoc)
+> 原文：[`web/webmvc-functional`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-functional.adoc)
 
 ### 概述
 
@@ -118,7 +118,7 @@ ServerResponse 提供了对 HTTP 响应的访问。通过构建器的 build() �
 
 ## CORS
 
-> 原文：[`web/webmvc-cors`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-cors.adoc)
+> 原文：[`web/webmvc-cors`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-cors.adoc)
 
 ### 概述
 
@@ -176,7 +176,7 @@ public class WebConfig implements WebMvcConfigurer {
 
 ## API 版本管理
 
-> 原文：[`web/webmvc-versioning`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-versioning.adoc)
+> 原文：[`web/webmvc-versioning`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-versioning.adoc)
 
 ### 概述
 
@@ -184,7 +184,7 @@ Web MVC 支持 API 版本管理。本节介绍相关策略及其职责。 服务
 
 ## View 技术
 
-> 原文：[`web/webmvc-view`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-view.adoc)
+> 原文：[`web/webmvc-view`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-view.adoc)
 
 ### 概述
 
@@ -192,7 +192,7 @@ Web MVC 中视图技术的使用是可插拔的。无论您决定使用 Thymelea
 
 ## PDF 与 Excel
 
-> 原文：[`web/webmvc-view/mvc-document`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-view/mvc-document.adoc)
+> 原文：[`web/webmvc-view/mvc-document`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-view/mvc-document.adoc)
 
 ### 概述
 
@@ -206,7 +206,7 @@ Infra 提供了除 HTML 以外的输出方式，包括 PDF 和 Excel 电子表�
 public class PdfWordList extends AbstractPdfView {
 
   protected void buildPdfDocument(Map<String, Object> model, Document doc, PdfWriter writer,
-      HttpContext request) throws Exception {
+      ServerHttpExchange exchange) throws Exception {
 
     List<String> words = (List<String>) model.get("wordList");
     for (String word : words) {
@@ -218,7 +218,7 @@ public class PdfWordList extends AbstractPdfView {
 
 ## RSS 和 Atom
 
-> 原文：[`web/webmvc-view/mvc-feeds`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-view/mvc-feeds.adoc)
+> 原文：[`web/webmvc-view/mvc-feeds`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-view/mvc-feeds.adoc)
 
 ### 概述
 
@@ -229,13 +229,13 @@ public class SampleContentAtomView extends AbstractAtomFeedView {
 
   @Override
   protected void buildFeedMetadata(Map<String, Object> model,
-      Feed feed, HttpContext request) {
+      Feed feed, ServerHttpExchange exchange) {
     // 省略实现
   }
 
   @Override
   protected List<Entry> buildFeedEntries(Map<String, Object> model,
-      HttpContext request) throws Exception {
+      ServerHttpExchange exchange) throws Exception {
     // 省略实现
   }
 }
@@ -243,7 +243,7 @@ public class SampleContentAtomView extends AbstractAtomFeedView {
 
 ## FreeMarker
 
-> 原文：[`web/webmvc-view/mvc-freemarker`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-view/mvc-freemarker.adoc)
+> 原文：[`web/webmvc-view/mvc-freemarker`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-view/mvc-freemarker.adoc)
 
 ### 概述
 
@@ -251,7 +251,7 @@ Apache FreeMarker 是一个模板引擎，用于生成从 HTML 到电子邮件�
 
 #### 消息解析与输出转义
 
-模板视图为每次渲染提供 messages 对象，基于现有的 MessageSourceAccessor 解析消息并格式化参数。它使用当前 HttpContext.getMessageSource()，因此保留自定义消息源及上下文装饰器的委托语义。 显式配置的视图 Locale 优先，否则通过当前请求的 LocaleResolver 解析语言； 模板选择、消息解析和 FreeMarker 格式化使用相同的渲染语言。
+模板视图为每次渲染提供 messages 对象，基于现有的 MessageSourceAccessor 解析消息并格式化参数。它使用当前 ServerHttpExchange.getMessageSource()，因此保留自定义消息源及 exchange 装饰器的委托语义。 显式配置的视图 Locale 优先，否则通过当前请求的 LocaleResolver 解析语言； 模板选择、消息解析和 FreeMarker 格式化使用相同的渲染语言。
 
 ```ftl
 <#ftl output_format="HTML" auto_esc=true>
@@ -310,7 +310,7 @@ formInput 宏采用 path 参数 (command.name) 和一个附加的 attributes 参
 
 ## Groovy 标记
 
-> 原文：[`web/webmvc-view/mvc-groovymarkup`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-view/mvc-groovymarkup.adoc)
+> 原文：[`web/webmvc-view/mvc-groovymarkup`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-view/mvc-groovymarkup.adoc)
 
 ### 概述
 
@@ -360,7 +360,7 @@ public class WebConfig implements WebMvcConfigurer {
 
 ## Jackson
 
-> 原文：[`web/webmvc-view/mvc-jackson`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-view/mvc-jackson.adoc)
+> 原文：[`web/webmvc-view/mvc-jackson`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-view/mvc-jackson.adoc)
 
 ### 概述
 
@@ -368,7 +368,7 @@ Infra 提供了对 Jackson JSON 库的支持。
 
 ## 脚本视图
 
-> 原文：[`web/webmvc-view/mvc-script`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-view/mvc-script.adoc)
+> 原文：[`web/webmvc-view/mvc-script`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-view/mvc-script.adoc)
 
 ### 概述
 
@@ -402,7 +402,7 @@ public class WebConfig implements WebMvcConfigurer {
 
 ## XML 编组
 
-> 原文：[`web/webmvc-view/mvc-xml-marshalling`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-view/mvc-xml-marshalling.adoc)
+> 原文：[`web/webmvc-view/mvc-xml-marshalling`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-view/mvc-xml-marshalling.adoc)
 
 ### 概述
 
@@ -410,7 +410,7 @@ MarshallingView 使用 XML Marshaller（定义在 infra.oxm 包中）将响应�
 
 ## XSLT 视图
 
-> 原文：[`web/webmvc-view/mvc-xslt`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-view/mvc-xslt.adoc)
+> 原文：[`web/webmvc-view/mvc-xslt`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-view/mvc-xslt.adoc)
 
 ### 概述
 
@@ -469,7 +469,7 @@ public class XsltController {
 
 ## REST 客户端
 
-> 原文：[`web/webmvc-client`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-client.adoc)
+> 原文：[`web/webmvc-client`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-client.adoc)
 
 ### 概述
 
@@ -477,7 +477,7 @@ public class XsltController {
 
 ## 测试
 
-> 原文：[`web/webmvc-test`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-test.adoc)
+> 原文：[`web/webmvc-test`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/webmvc-test.adoc)
 
 ### 概述
 

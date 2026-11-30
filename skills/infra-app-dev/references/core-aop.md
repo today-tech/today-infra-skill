@@ -41,7 +41,7 @@
 
 ## AOP API
 
-> 原文：[`core/aop-api`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api.adoc)
+> 原文：[`core/aop-api`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api.adoc)
 
 ### 概述
 
@@ -49,7 +49,7 @@
 
 ## Infra 中的 Advice API
 
-> 原文：[`core/aop-api/advice`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/advice.adoc)
+> 原文：[`core/aop-api/advice`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/advice.adoc)
 
 ### 概述
 
@@ -91,7 +91,7 @@ Infra 将引介 advice 视为一种特殊的拦截 advice。 引介需要一个 
 
 ## 操作被通知对象
 
-> 原文：[`core/aop-api/advised`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/advised.adoc)
+> 原文：[`core/aop-api/advised`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/advised.adoc)
 
 ### 概述
 
@@ -121,7 +121,7 @@ boolean isFrozen();
 
 ## Infra 中的 Advisor API
 
-> 原文：[`core/aop-api/advisor`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/advisor.adoc)
+> 原文：[`core/aop-api/advisor`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/advisor.adoc)
 
 ### 概述
 
@@ -129,7 +129,7 @@ boolean isFrozen();
 
 ## 使用“自动代理”设施
 
-> 原文：[`core/aop-api/autoproxy`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/autoproxy.adoc)
+> 原文：[`core/aop-api/autoproxy`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/autoproxy.adoc)
 
 ### 概述
 
@@ -172,7 +172,7 @@ BeanNameAutoProxyCreator 类是一个 BeanPostProcessor，它自动为名称与�
 
 ## 简洁的代理定义
 
-> 原文：[`core/aop-api/concise-proxy`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/concise-proxy.adoc)
+> 原文：[`core/aop-api/concise-proxy`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/concise-proxy.adoc)
 
 ### 概述
 
@@ -192,7 +192,7 @@ BeanNameAutoProxyCreator 类是一个 BeanPostProcessor，它自动为名称与�
 
 ## 定义新的 Advice 类型
 
-> 原文：[`core/aop-api/extensibility`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/extensibility.adoc)
+> 原文：[`core/aop-api/extensibility`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/extensibility.adoc)
 
 ### 概述
 
@@ -200,7 +200,7 @@ Infra AOP 被设计为可扩展的。虽然拦截实现策略目前在内部使�
 
 ## 使用 ProxyFactoryBean 创建 AOP 代理
 
-> 原文：[`core/aop-api/pfb`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/pfb.adoc)
+> 原文：[`core/aop-api/pfb`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/pfb.adoc)
 
 ### 概述
 
@@ -257,7 +257,7 @@ Infra AOP 被设计为可扩展的。虽然拦截实现策略目前在内部使�
 
 ## Infra 中的 Pointcut API
 
-> 原文：[`core/aop-api/pointcuts`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/pointcuts.adoc)
+> 原文：[`core/aop-api/pointcuts`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/pointcuts.adoc)
 
 ### 概述
 
@@ -299,7 +299,7 @@ Infra 提供了有用的 pointcut 超类来帮助你实现自己的 pointcut。 
 
 ## 使用 ProxyFactory 以编程方式创建 AOP 代理
 
-> 原文：[`core/aop-api/prog`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/prog.adoc)
+> 原文：[`core/aop-api/prog`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/prog.adoc)
 
 ### 概述
 
@@ -314,7 +314,7 @@ MyBusinessInterface tb = (MyBusinessInterface) factory.getProxy();
 
 ## 使用 TargetSource 实现
 
-> 原文：[`core/aop-api/targetsource`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/targetsource.adoc)
+> 原文：[`core/aop-api/targetsource`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/targetsource.adoc)
 
 ### 概述
 
@@ -360,7 +360,7 @@ Object oldTarget = swapper.swap(newTarget);
 
 ## 面向切面编程
 
-> 原文：[`core/aop`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop.adoc)
+> 原文：[`core/aop`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop.adoc)
 
 ### 概述
 
@@ -368,7 +368,7 @@ Object oldTarget = swapper.swap(newTarget);
 
 ## 编程式创建 @AspectJ 代理
 
-> 原文：[`core/aop/aspectj-programmatic`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/aspectj-programmatic.adoc)
+> 原文：[`core/aop/aspectj-programmatic`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/aspectj-programmatic.adoc)
 
 ### 概述
 
@@ -391,7 +391,7 @@ MyInterfaceType proxy = factory.getProxy();
 
 ## @AspectJ 支持
 
-> 原文：[`core/aop/ataspectj`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/ataspectj.adoc)
+> 原文：[`core/aop/ataspectj`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/ataspectj.adoc)
 
 ### 概述
 
@@ -399,7 +399,7 @@ MyInterfaceType proxy = factory.getProxy();
 
 ## 声明通知
 
-> 原文：[`core/aop/ataspectj/advice`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/ataspectj/advice.adoc)
+> 原文：[`core/aop/ataspectj/advice`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/ataspectj/advice.adoc)
 
 ### 概述
 
@@ -471,7 +471,7 @@ Infra AOP 可以处理类声明和方法参数中使用的泛型。 假设你有
 
 ## 启用 @AspectJ 支持
 
-> 原文：[`core/aop/ataspectj/aspectj-support`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/ataspectj/aspectj-support.adoc)
+> 原文：[`core/aop/ataspectj/aspectj-support`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/ataspectj/aspectj-support.adoc)
 
 ### 概述
 
@@ -486,7 +486,7 @@ public class ApplicationConfiguration {
 
 ## 声明切面
 
-> 原文：[`core/aop/ataspectj/at-aspectj`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/ataspectj/at-aspectj.adoc)
+> 原文：[`core/aop/ataspectj/at-aspectj`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/ataspectj/at-aspectj.adoc)
 
 ### 概述
 
@@ -506,7 +506,7 @@ public class ApplicationConfiguration {
 
 ## AOP 示例
 
-> 原文：[`core/aop/ataspectj/example`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/ataspectj/example.adoc)
+> 原文：[`core/aop/ataspectj/example`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/ataspectj/example.adoc)
 
 ### 概述
 
@@ -554,7 +554,7 @@ public class ConcurrentOperationExecutor implements Ordered {
 
 ## 切面实例化模型
 
-> 原文：[`core/aop/ataspectj/instantiation-models`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/ataspectj/instantiation-models.adoc)
+> 原文：[`core/aop/ataspectj/instantiation-models`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/ataspectj/instantiation-models.adoc)
 
 ### 概述
 
@@ -575,7 +575,7 @@ public class MyAspect {
 
 ## 引入
 
-> 原文：[`core/aop/ataspectj/introductions`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/ataspectj/introductions.adoc)
+> 原文：[`core/aop/ataspectj/introductions`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/ataspectj/introductions.adoc)
 
 ### 概述
 
@@ -598,7 +598,7 @@ public class UsageTracking {
 
 ## 声明切点
 
-> 原文：[`core/aop/ataspectj/pointcuts`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/ataspectj/pointcuts.adoc)
+> 原文：[`core/aop/ataspectj/pointcuts`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/ataspectj/pointcuts.adoc)
 
 ### 概述
 
@@ -635,7 +635,7 @@ public class Pointcuts {
 
 ## 选择使用哪种 AOP 声明风格
 
-> 原文：[`core/aop/choosing`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/choosing.adoc)
+> 原文：[`core/aop/choosing`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/choosing.adoc)
 
 ### 概述
 
@@ -658,7 +658,7 @@ public class Pointcuts {
 
 ## AOP 概念
 
-> 原文：[`core/aop/introduction-defn`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/introduction-defn.adoc)
+> 原文：[`core/aop/introduction-defn`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/introduction-defn.adoc)
 
 ### 概述
 
@@ -666,7 +666,7 @@ public class Pointcuts {
 
 ## Infra AOP 的能力与目标
 
-> 原文：[`core/aop/introduction-infra-defn`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/introduction-infra-defn.adoc)
+> 原文：[`core/aop/introduction-infra-defn`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/introduction-infra-defn.adoc)
 
 ### 概述
 
@@ -674,7 +674,7 @@ Infra AOP 以纯 Java 实现，无需特殊编译过程。 Infra AOP 目前只�
 
 ## AOP 代理
 
-> 原文：[`core/aop/introduction-proxies`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/introduction-proxies.adoc)
+> 原文：[`core/aop/introduction-proxies`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/introduction-proxies.adoc)
 
 ### 概述
 
@@ -682,7 +682,7 @@ Infra AOP 默认使用标准 JDK 动态代理作为 AOP 代理。 这使得任�
 
 ## 混合切面类型
 
-> 原文：[`core/aop/mixing-styles`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/mixing-styles.adoc)
+> 原文：[`core/aop/mixing-styles`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/mixing-styles.adoc)
 
 ### 概述
 
@@ -690,7 +690,7 @@ Infra AOP 默认使用标准 JDK 动态代理作为 AOP 代理。 这使得任�
 
 ## 代理机制
 
-> 原文：[`core/aop/proxying`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/proxying.adoc)
+> 原文：[`core/aop/proxying`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/proxying.adoc)
 
 ### 概述
 
@@ -722,7 +722,7 @@ public class SimplePojo implements Pojo {
 
 ## 更多资源
 
-> 原文：[`core/aop/resources`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/resources.adoc)
+> 原文：[`core/aop/resources`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/resources.adoc)
 
 ### 概述
 
@@ -730,7 +730,7 @@ public class SimplePojo implements Pojo {
 
 ## 基于模式的 AOP 支持
 
-> 原文：[`core/aop/schema`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/schema.adoc)
+> 原文：[`core/aop/schema`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/schema.adoc)
 
 ### 概述
 
@@ -803,7 +803,7 @@ public class SimplePojo implements Pojo {
 
 ## 在 Infra 应用程序中使用 AspectJ
 
-> 原文：[`core/aop/using-aspectj`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/using-aspectj.adoc)
+> 原文：[`core/aop/using-aspectj`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop/using-aspectj.adoc)
 
 ### 概述
 

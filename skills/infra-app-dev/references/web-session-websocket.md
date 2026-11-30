@@ -15,59 +15,62 @@ HTTP Session 管理、WebSocket 服务端与降级。
 
 ## Web 会话
 
-> 原文：[`web/session/index`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/session/index.adoc)
+> 原文：[`web/session/index`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/session/index.adoc)
 
 ### 概述
 
-#### 介绍
+infra.session 是 infra-webmvc 模块的服务端会话支持。会话可以在多次 HTTP 请求之间保存属性，例如向导表单的进度或访客偏好。默认情况下，属性保存在服务端内存中，客户端通过 SESSION Cookie 携带会话 ID。
 
-提供了一套类似 Servlet 的 Session API接口，在 infra.session 下。 提供了 Session 没有的 SessionManager API 接口用来管理会话，也支持会话事件如下：
+#### 启用会话
+
+在应用的 MVC 配置类上加上 @EnableSession：
 
 ```java
-public interface SessionListener extends EventListener {
+import infra.context.annotation.Configuration;
+import infra.session.config.EnableSession;
 
-  default void sessionCreated(Session se) {
-    // default do nothing
-  }
-
-  default void sessionDestroyed(Session se) {
-    // default do nothing
-  }
-
-}
-
-public interface AttributeBindingListener extends EventListener {
-
-  default void valueBound(Session session, String attributeName) {
-
-  }
-
-  default void valueUnbound(Session session, String attributeName) {
-
-  }
-
-}
-
-public interface SessionAttributeListener extends EventListener {
-
-  default void attributeAdded(Session session, String attributeName, Object value) {
-
-  }
-
-  default void attributeRemoved(Session session, String attributeName, @Nullable Object value) {
-
-  }
-
-  default void attributeReplaced(Session session, String attributeName, Object oldValue, Object newValue) {
-
-  }
-
+@Configuration
+@EnableSession
+class WebSessionConfig {
 }
 ```
 
+#### 在控制器中使用会话
+
+声明 Session 参数会获取当前会话，必要时创建一个。只需读取已有会话时，可以声明 @Nullable Session，或调用 ServerHttpExchange.getSession(false)；没有有效会话时会得到 null。 下面的控制器在 POST /preferences/compact 中保存偏好，在 GET /preferences/layout 中读取偏好。读取不会为新访客创建会话。
+
+```java
+import org.jspecify.annotations.Nullable;
+
+import infra.session.Session;
+import infra.web.annotation.GET;
+import infra.web.annotation.POST;
+import infra.web.annotation.RestController;
+import infra.web.annotation.SessionAttribute;
+
+@RestController
+class PreferencesController {
+
+  @POST("/preferences/compact")
+  public String enableCompactLayout(Session session) {
+    session.setAttribute("layout", "compact");
+    return "compact";
+  }
+
+  @GET("/preferences/layout")
+  public String layout(@SessionAttribute(name = "layout", required = false) @Nullable String layout) {
+    return layout != null ? layout : "comfortable";
+  }
+}
+```
+
+#### 存储与扩展
+
+默认 DefaultSessionManager 使用 SessionIdResolver 在 HTTP 请求和响应之间传递 ID，并使用 SessionRepository 按 ID 查找和保存会话。按需要声明对应类型的 Bean，即可替换默认的解析器、仓库或 SessionIdGenerator。 例如，在启用会话的配置类中注册以下 Bean，可改用 HTTP 请求头。新会话的 ID 通过 X-Session-Id 响应头返回，客户端需要在后续请求中带上同名请求头。此时 server.session.cookie.* 不参与默认会话 ID 的传递。
+
 ## WebSockets
 
-> 原文：[`web/websocket`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/websocket.adoc)
+> 原文：[`web/websocket`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/websocket.adoc)
 
 ### 概述
 
@@ -75,7 +78,7 @@ public interface SessionAttributeListener extends EventListener {
 
 ## 回退
 
-> 原文：[`web/websocket/fallback`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/websocket/fallback.adoc)
+> 原文：[`web/websocket/fallback`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/websocket/fallback.adoc)
 
 ### 概述
 
@@ -83,7 +86,7 @@ public interface SessionAttributeListener extends EventListener {
 
 ## WebSocket API
 
-> 原文：[`web/websocket/server`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/websocket/server.adoc)
+> 原文：[`web/websocket/server`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/web/websocket/server.adoc)
 
 ### 概述
 
@@ -112,7 +115,7 @@ import java.util.Map;
 
 import org.jspecify.annotations.Nullable;
 
-import infra.web.HttpContext;
+import infra.web.ServerHttpExchange;
 import infra.web.socket.WebSocketHandler;
 import infra.web.socket.server.HandshakeInterceptor;
 
@@ -124,14 +127,14 @@ public class WebSocketConfiguration implements WebSocketConfigurer {
     registry.addHandler(new MyHandler(), "/myHandler")
       .addInterceptors(new HandshakeInterceptor() {
         @Override
-        public boolean beforeHandshake(HttpContext request, WebSocketHandler handler,
+        public boolean beforeHandshake(ServerHttpExchange exchange, WebSocketHandler handler,
             Map<String, Object> attributes) {
           attributes.put("channel", "notifications");
           return true;
         }
 
         @Override
-        public void afterHandshake(HttpContext request, WebSocketHandler handler,
+        public void afterHandshake(ServerHttpExchange exchange, WebSocketHandler handler,
             @Nullable Throwable exception) {
           // 握手完成或失败后的处理
         }

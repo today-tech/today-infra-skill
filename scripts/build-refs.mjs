@@ -19,7 +19,7 @@ const OUT_DIR = join(ROOT, 'skills/infra-app-dev/references');
 
 /** 每小节最多 1 个、每页最多 2 个示例：保证长文档里靠后的页面也能被覆盖到。 */
 const MAX_BLOCKS_PER_PAGE = 2;
-const GITHUB_DOCS = 'https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs';
+const GITHUB_DOCS = 'https://github.com/today-tech/today-infrastructure/blob/master/infra-docs';
 
 /** 把内部路径转成 asciidoc 模块路径：ROOT 省略前缀，其他模块用 `module:path`。 */
 function docId(path) {

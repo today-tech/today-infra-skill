@@ -14,8 +14,8 @@
 - `Aspect` —— `core/aop/ataspectj/advice`、`core/aop/ataspectj/at-aspectj`、`core/aop/ataspectj/example`、`core/aop/ataspectj/instantiation-models`、`core/aop/ataspectj/introductions`、`core/aop/using-aspectj`
 - `AspectJ` —— `core/aop`、`core/aop-api`、`core/aop/aspectj-programmatic`、`core/aop/ataspectj`、`core/aop/ataspectj/advice`、`core/aop/ataspectj/aspectj-support` …（共 12 页）
 - `Async` —— `core/beans/context-introduction`、`integration/scheduling`
-- `Autowired` —— `application:features/external-config`、`application:using/beans-and-dependency-injection`、`core/aot`、`core/beans/annotation-config/autowired`、`core/beans/annotation-config/autowired-primary`、`core/beans/annotation-config/autowired-qualifiers` …（共 29 页）
-- `Bean` —— `application:features/external-config`、`application:io/rest-client`、`application:using/non-web-applications`、`core/aop-api/pointcuts`、`core/aop/ataspectj/at-aspectj`、`core/aop/ataspectj/example` …（共 38 页）
+- `Autowired` —— `application:features/external-config`、`application:testing/testing-applications`、`application:using/beans-and-dependency-injection`、`core/aot`、`core/beans/annotation-config/autowired`、`core/beans/annotation-config/autowired-primary` …（共 30 页）
+- `Bean` —— `application:features/embedded-web-servers`、`application:features/external-config`、`application:io/rest-client`、`application:using/non-web-applications`、`core/aop-api/pointcuts`、`core/aop/ataspectj/at-aspectj` …（共 40 页）
 - `Before` —— `core/aop/ataspectj/advice`、`core/aop/ataspectj/instantiation-models`、`core/aop/ataspectj/introductions`
 - `BeforeEach` —— `data-access/jdbc/embedded-database-support`、`testing/annotations/integration-standard`、`testing/mvc-test-framework/server-performing-requests`、`testing/mvc-test-framework/server-setup-options`、`testing/testcontext-framework/tx`、`testing/webtestclient`
 - `BeforeTransaction` —— `testing/annotations/integration-infra/annotation-beforetransaction`、`testing/testcontext-framework/tx`
@@ -26,7 +26,7 @@
 - `Commit` —— `testing/annotations/integration-infra/annotation-commit`、`testing/annotations/integration-infra/annotation-rollback`、`testing/testcontext-framework/tx`
 - `Component` —— `application:features/external-config`、`application:using/non-web-applications`、`core/aot`、`core/beans/annotation-config/value-annotations`、`core/beans/classpath-scanning`、`core/beans/context-introduction` …（共 22 页）
 - `ComponentScan` —— `application:using/beans-and-dependency-injection`、`application:using/structuring-your-code`、`core/aot`、`core/beans/classpath-scanning`、`core/beans/java/instantiating-container`、`core/beans/standard-annotations` …（共 9 页）
-- `Configuration` —— `application:features/external-config`、`application:features/profiles`、`application:io/rest-client`、`application:using/configuration-classes`、`core/aop-api/pointcuts`、`core/aop/ataspectj/aspectj-support` …（共 64 页）
+- `Configuration` —— `application:features/external-config`、`application:features/profiles`、`application:io/rest-client`、`application:using/configuration-classes`、`core/aop-api/pointcuts`、`core/aop/ataspectj/aspectj-support` …（共 65 页）
 - `ContextConfiguration` —— `testing/annotations/integration-infra/annotation-activeprofiles`、`testing/annotations/integration-infra/annotation-contextconfiguration`、`testing/annotations/integration-infra/annotation-contextcustomizerfactories`、`testing/annotations/integration-infra/annotation-contexthierarchy`、`testing/annotations/integration-infra/annotation-dirtiescontext`、`testing/annotations/integration-infra/annotation-dynamicpropertysource` …（共 27 页）
 - `ContextHierarchy` —— `testing/annotations/integration-infra/annotation-contexthierarchy`、`testing/annotations/integration-infra/annotation-dirtiescontext`、`testing/testcontext-framework/ctx-management/hierarchies`、`testing/webtestclient`
 - `Controller` —— `core/beans/classpath-scanning`、`core/validation/beans-beans`、`integration/rest-clients`、`web/webmvc-view/mvc-script`、`web/webmvc-view/mvc-xslt`、`web/webmvc/mvc-config/validation` …（共 19 页）
@@ -40,6 +40,7 @@
 - `EnableAutoConfiguration` —— `application:features/profiles`、`application:using/auto-configuration`、`application:using/structuring-your-code`、`application:using/using-the-infraapplication-annotation`
 - `EnableLoadTimeWeaving` —— `core/aop/using-aspectj`、`core/beans/context-load-time-weaver`
 - `EnableScheduling` —— `application:using/non-web-applications`、`integration/scheduling`
+- `EnableSession` —— `web/session/index`、`web/webmvc/mvc-controller/ann-methods/arguments`
 - `EnableTransactionManagement` —— `data-access/transaction/declarative/annotations`、`data-access/transaction/declarative/tx-decl-explained`
 - `EnableWebMvc` —— `web/webmvc-cors`、`web/webmvc-functional`、`web/webmvc-view/mvc-freemarker`、`web/webmvc-view/mvc-groovymarkup`、`web/webmvc-view/mvc-script`、`web/webmvc-view/mvc-xslt`、`web/webmvc/mvc-config/advanced-java`、`web/webmvc/mvc-config/enable`
 - `EntityRef` —— `data-access/persistence/mapping`、`data-access/persistence/query-by-example`、`data-access/persistence/scrolling`
@@ -49,8 +50,8 @@
 - `Fallback` —— `core/beans/annotation-config/autowired-primary`、`core/beans/annotation-config/autowired-qualifiers`
 - `GeneratedId` —— `data-access/persistence/batch`、`data-access/persistence/mapping`、`data-access/persistence/version`
 - `Genre` —— `core/beans/annotation-config/autowired-qualifiers`、`core/beans/classpath-scanning`
-- `GET` —— `testing/mvc-test-framework/server-setup-options`、`tutorial:first-application/index`、`web/webmvc-cors`、`web/webmvc-view/mvc-script`、`web/webmvc/mvc-ann-async`、`web/webmvc/mvc-caching` …（共 20 页）
-- `GetExchange` —— `integration/rest-clients`、`web/webmvc/mvc-controller/ann-requestmapping`
+- `GET` —— `application:testing/testing-applications`、`testing/mvc-test-framework/server-setup-options`、`tutorial:first-application/index`、`web/session/index`、`web/webmvc-cors`、`web/webmvc-view/mvc-script` …（共 22 页）
+- `GetExchange` —— `application:io/rest-client`、`integration/rest-clients`、`web/webmvc/mvc-controller/ann-requestmapping`
 - `HttpExchange` —— `integration/rest-clients`、`web/webmvc/mvc-controller/ann-requestmapping`
 - `Id` —— `data-access/persistence/mapping`、`data-access/persistence/query-by-example`
 - `Import` —— `application:using/configuration-classes`、`application:using/using-the-infraapplication-annotation`、`core/aot`、`core/beans/basics`、`core/beans/classpath-scanning`、`core/beans/java/composing-configuration-classes`
@@ -74,7 +75,7 @@
 - `PathVariable` —— `integration/rest-clients`、`web/webmvc-cors`、`web/webmvc/mvc-caching`、`web/webmvc/mvc-controller/ann-methods/matrix-variables`、`web/webmvc/mvc-controller/ann-methods/modelattrib-method-args`、`web/webmvc/mvc-controller/ann-methods/typeconversion`、`web/webmvc/mvc-controller/ann-requestmapping`、`web/webmvc/mvc-uri-building`
 - `PersistenceContext` —— `data-access/dao`、`testing/testcontext-framework/tx`
 - `Pointcut` —— `core/aop/ataspectj/advice`、`core/aop/ataspectj/pointcuts`、`core/aop/choosing`、`core/aop/using-aspectj`
-- `POST` —— `web/webmvc/mvc-ann-async`、`web/webmvc/mvc-controller/ann-methods/httpentity`、`web/webmvc/mvc-controller/ann-methods/modelattrib-method-args`、`web/webmvc/mvc-controller/ann-methods/multipart-forms`、`web/webmvc/mvc-controller/ann-methods/redirect-model`、`web/webmvc/mvc-controller/ann-methods/requestbody`、`web/webmvc/mvc-controller/ann-requestmapping`
+- `POST` —— `web/session/index`、`web/webmvc/mvc-ann-async`、`web/webmvc/mvc-controller/ann-methods/httpentity`、`web/webmvc/mvc-controller/ann-methods/modelattrib-method-args`、`web/webmvc/mvc-controller/ann-methods/multipart-forms`、`web/webmvc/mvc-controller/ann-methods/redirect-model`、`web/webmvc/mvc-controller/ann-methods/requestbody`、`web/webmvc/mvc-controller/ann-requestmapping`
 - `PostConstruct` —— `core/beans/annotation-config/postconstruct-and-predestroy-annotations`、`core/beans/java/bean-annotation`、`integration/scheduling`、`testing/annotations/integration-standard`
 - `PreDestroy` —— `core/beans/annotation-config/postconstruct-and-predestroy-annotations`、`core/beans/java/bean-annotation`、`testing/annotations/integration-standard`
 - `Primary` —— `core/beans/annotation-config/autowired-primary`、`core/beans/annotation-config/autowired-qualifiers`
@@ -92,13 +93,13 @@
 - `Resource` —— `core/beans/annotation-config/postconstruct-and-predestroy-annotations`、`core/beans/annotation-config/resource`
 - `ResponseBody` —— `web/webmvc/mvc-ann-async`、`web/webmvc/mvc-controller/ann-advice`、`web/webmvc/mvc-controller/ann-methods/jackson`、`web/webmvc/mvc-controller/ann-methods/responsebody`、`web/webmvc/mvc-controller/ann-methods/responseentity`、`web/webmvc/mvc-controller/ann-requestmapping`、`web/webmvc/mvc-core/filters`
 - `ResponseStatus` —— `web/webmvc/mvc-controller/ann-requestmapping`、`web/webmvc/mvc-core/exceptionhandlers`
-- `RestController` —— `testing/mvc-test-framework/server-setup-options`、`tutorial:first-application/index`、`web/webmvc-cors`、`web/webmvc/mvc-controller`、`web/webmvc/mvc-controller/ann-advice`、`web/webmvc/mvc-controller/ann-methods/jackson`、`web/webmvc/mvc-controller/ann-requestmapping`
+- `RestController` —— `application:testing/testing-applications`、`testing/mvc-test-framework/server-setup-options`、`tutorial:first-application/index`、`web/session/index`、`web/webmvc-cors`、`web/webmvc/mvc-controller` …（共 9 页）
 - `Retention` —— `core/aop/ataspectj/advice`、`core/aop/ataspectj/example`、`core/aop/schema`、`core/beans/annotation-config/autowired-qualifiers`、`core/beans/classpath-scanning`、`core/beans/environment` …（共 11 页）
 - `Rollback` —— `testing/annotations/integration-infra/annotation-commit`、`testing/annotations/integration-infra/annotation-rollback`、`testing/testcontext-framework/tx`
 - `Scheduled` —— `application:using/non-web-applications`、`integration/scheduling`
 - `Scope` —— `core/beans/classpath-scanning`、`core/beans/java/bean-annotation`、`core/beans/java/configuration-annotation`
 - `Service` —— `application:features/external-config`、`application:io/validation`、`application:using/beans-and-dependency-injection`、`application:using/non-web-applications`、`core/aop/ataspectj/example`、`core/beans/classpath-scanning` …（共 9 页）
-- `SessionAttribute` —— `web/webmvc/mvc-controller/ann-methods/arguments`、`web/webmvc/mvc-controller/ann-methods/requestattrib`、`web/webmvc/mvc-controller/ann-methods/sessionattribute`
+- `SessionAttribute` —— `web/session/index`、`web/webmvc/mvc-controller/ann-methods/arguments`、`web/webmvc/mvc-controller/ann-methods/requestattrib`、`web/webmvc/mvc-controller/ann-methods/sessionattribute`
 - `SessionScope` —— `core/beans/classpath-scanning`、`core/beans/factory-scopes`、`core/beans/java/bean-annotation`
 - `Size` —— `application:io/validation`、`core/validation/beanvalidation`
 - `Sql` —— `testing/annotations/integration-infra/annotation-sql`、`testing/annotations/integration-infra/annotation-sqlconfig`、`testing/annotations/integration-infra/annotation-sqlgroup`、`testing/annotations/integration-infra/annotation-sqlmergemode`、`testing/testcontext-framework/executing-sql`、`testing/testcontext-framework/tx`
@@ -106,7 +107,7 @@
 - `SqlGroup` —— `testing/annotations/integration-infra/annotation-sqlgroup`、`testing/testcontext-framework/executing-sql`
 - `Table` —— `data-access/persistence/auditing`、`data-access/persistence/entity-manager`、`data-access/persistence/mapping`、`data-access/persistence/query-by-example`、`data-access/persistence/version`
 - `Target` —— `core/aop/ataspectj/advice`、`core/beans/annotation-config/autowired-qualifiers`、`core/beans/classpath-scanning`、`core/beans/environment`、`core/validation/beanvalidation`、`data-access/persistence/mapping` …（共 9 页）
-- `Test` —— `core/aot`、`data-access/jdbc/embedded-database-support`、`testing/annotations/integration-infra/annotation-beanoverriding`、`testing/annotations/integration-infra/annotation-commit`、`testing/annotations/integration-infra/annotation-dirtiescontext`、`testing/annotations/integration-infra/annotation-rollback` …（共 22 页）
+- `Test` —— `application:testing/testing-applications`、`core/aot`、`data-access/jdbc/embedded-database-support`、`testing/annotations/integration-infra/annotation-beanoverriding`、`testing/annotations/integration-infra/annotation-commit`、`testing/annotations/integration-infra/annotation-dirtiescontext` …（共 23 页）
 - `TestExecutionListeners` —— `testing/annotations/integration-infra/annotation-testexecutionlisteners`、`testing/testcontext-framework/tel-config`、`testing/testcontext-framework/tx`
 - `TestPropertySource` —— `application:features/external-config`、`testing/annotations/integration-infra/annotation-testpropertysource`、`testing/testcontext-framework/ctx-management/dynamic-property-sources`、`testing/testcontext-framework/ctx-management/property-sources`
 - `Transactional` —— `core/aop/using-aspectj`、`data-access/transaction/declarative/annotations`、`data-access/transaction/declarative/aspectj`、`data-access/transaction/declarative/rolling-back`、`data-access/transaction/declarative/tx-decl-explained`、`testing/annotations/integration-infra/annotation-aftertransaction` …（共 10 页）
@@ -123,22 +124,23 @@
 - `Application` —— `application:features/application`、`application:features/profiles`、`application:using/configuration-classes`、`application:using/non-web-applications`、`application:using/structuring-your-code`、`application:using/using-the-infraapplication-annotation`、`tutorial:first-application/index`
 - `ApplicationContext` —— `core/beans/basics`、`core/beans/dependencies/factory-method-injection`、`core/beans/factory-extension`、`data-access/oxm`、`languages/dynamic`
 - `ApplicationContextAware` —— `core/beans/dependencies/factory-method-injection`、`core/beans/factory-nature`
-- `Autowired` —— `application:features/external-config`、`application:using/beans-and-dependency-injection`、`data-access/jdbc/object`
+- `Autowired` —— `application:features/external-config`、`application:testing/testing-applications`、`application:using/beans-and-dependency-injection`、`data-access/jdbc/object`
 - `Bean` —— `application:features/external-config`、`application:using/non-web-applications`、`web/webmvc/mvc-core/filters`
 - `CaffeineCacheManager` —— `integration/cache/annotations`、`integration/cache/store-configuration`
 - `ClassPathXmlApplicationContext` —— `core/beans/factory-extension`、`core/beans/factory-nature`、`data-access/oxm`、`languages/dynamic`
 - `Component` —— `application:features/external-config`、`application:using/beans-and-dependency-injection`、`application:using/non-web-applications`、`web/webmvc/mvc-core/filters`
 - `ConfigurableApplicationContext` —— `application:using/non-web-applications`、`core/beans/factory-nature`
-- `Configuration` —— `application:features/external-config`、`application:features/profiles`、`application:using/configuration-classes`、`web/webmvc/mvc-ann-async`、`web/webmvc/mvc-ann-rest-exceptions`、`web/webmvc/mvc-config/handler-methods`、`web/webmvc/mvc-core/filters`
+- `Configuration` —— `application:features/external-config`、`application:features/profiles`、`application:io/rest-client`、`application:using/configuration-classes`、`web/session/index`、`web/webmvc/mvc-ann-async` …（共 9 页）
 - `DataSourceTransactionManager` —— `data-access/transaction/declarative/annotations`、`data-access/transaction/declarative/applying-more-than-just-tx-advice`、`data-access/transaction/declarative/first-example`、`data-access/transaction/strategies`
 - `EnableAutoConfiguration` —— `application:features/profiles`、`application:using/auto-configuration`、`application:using/using-the-infraapplication-annotation`
+- `EnableSession` —— `web/session/index`、`web/webmvc/mvc-controller/ann-methods/arguments`
 - `Errors` —— `languages/dynamic`、`web/webmvc-functional`
-- `GET` —— `testing/mvc-test-framework/server-setup-options`、`tutorial:first-application/index`、`web/webmvc/mvc-controller/ann-methods/redirect-model`
-- `HttpContext` —— `languages/dynamic`、`web/webmvc/mvc-config/handler-methods`、`web/webmvc/mvc-core/filters`、`web/websocket/server`
+- `GET` —— `testing/mvc-test-framework/server-setup-options`、`tutorial:first-application/index`、`web/session/index`、`web/webmvc/mvc-controller/ann-methods/redirect-model`
 - `HttpStatus` —— `web/webmvc-functional`、`web/webmvc/mvc-config/handler-methods`、`web/webmvc/mvc-core/filters`
 - `IJmxTestBean` —— `integration/jmx/interface`、`integration/jmx/proxy`
 - `Import` —— `application:using/configuration-classes`、`application:using/using-the-infraapplication-annotation`
 - `InfraApplication` —— `application:using/auto-configuration`、`application:using/non-web-applications`、`application:using/structuring-your-code`、`application:using/using-the-infraapplication-annotation`、`tutorial:first-application/index`
+- `InfraTest` —— `application:testing/index`、`application:testing/testing-applications`
 - `JavaMailSender` —— `application:io/email`、`integration/email`
 - `JdbcTemplate` —— `application:data/sql`、`data-access/jdbc/core`
 - `JmxTestBean` —— `integration/jmx/exporting`、`integration/jmx/interface`、`integration/jmx/naming`、`integration/jmx/notifications`
@@ -148,15 +150,19 @@
 - `MediaType` —— `web/webmvc-functional`、`web/webmvc/mvc-core/filters`
 - `Messenger` —— `core/beans/factory-extension`、`languages/dynamic`
 - `MetadataNamingStrategy` —— `integration/jmx/interface`、`integration/jmx/naming`
+- `MockMvcTester` —— `application:testing/testing-applications`、`testing/mvc-test-framework/server-setup-options`
 - `Order` —— `core/aop/using-aspectj`、`web/webmvc/mvc-core/filters`
 - `Ordered` —— `data-access/transaction/declarative/applying-more-than-just-tx-advice`、`web/webmvc/mvc-core/filters`
 - `PlatformTransactionManager` —— `data-access/transaction/programmatic`、`data-access/transaction/strategies`
+- `POST` —— `web/session/index`、`web/webmvc/mvc-controller/ann-methods/redirect-model`
 - `PropertySourcesPlaceholderConfigurer` —— `core/beans/dependencies/factory-properties-detailed`、`core/beans/factory-extension`
 - `ProxyFactoryBean` —— `core/aop-api/pfb`、`core/aop-api/targetsource`、`core/beans/dependencies/factory-properties-detailed`
 - `ReactiveTransactionManager` —— `data-access/transaction/programmatic`、`data-access/transaction/strategies`
 - `ResponseStatusException` —— `web/webmvc-functional`、`web/webmvc/mvc-config/handler-methods`
-- `RestController` —— `testing/mvc-test-framework/server-setup-options`、`tutorial:first-application/index`
+- `RestController` —— `testing/mvc-test-framework/server-setup-options`、`tutorial:first-application/index`、`web/session/index`
+- `ServerHttpExchange` —— `languages/dynamic`、`web/webmvc/mvc-config/handler-methods`、`web/webmvc/mvc-core/filters`、`web/websocket/server`
 - `Service` —— `application:features/external-config`、`application:io/validation`、`application:using/beans-and-dependency-injection`、`application:using/non-web-applications`
+- `SessionAttribute` —— `web/session/index`、`web/webmvc/mvc-controller/ann-methods/sessionattribute`
 - `StopWatch` —— `core/aop/schema`、`core/aop/using-aspectj`、`data-access/transaction/declarative/applying-more-than-just-tx-advice`
 - `TestBean` —— `core/appendix/xsd-schemas`、`core/beans/child-bean-definitions`、`languages/dynamic`
 - `ThreadPoolTaskExecutor` —— `application:features/task-execution-and-scheduling`、`integration/scheduling`

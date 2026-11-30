@@ -4,7 +4,7 @@
 
 | 文件 | 文档页 | 代码示例 | 规模 |
 |---|---|---|---|
-| `references/bootstrap.md` | 38 页 | 29 个示例 | 861 行 |
+| `references/bootstrap.md` | 40 页 | 33 个示例 | 984 行 |
 | `references/core-aop.md` | 30 页 | 30 个示例 | 869 行 |
 | `references/core-container.md` | 36 页 | 47 个示例 | 1280 行 |
 | `references/core-expression.md` | 23 页 | 27 个示例 | 698 行 |
@@ -18,4 +18,4 @@
 | `references/transaction.md` | 20 页 | 12 个示例 | 451 行 |
 | `references/web-mvc-advanced.md` | 14 页 | 13 个示例 | 489 行 |
 | `references/web-mvc.md` | 61 页 | 54 个示例 | 1450 行 |
-| `references/web-session-websocket.md` | 4 页 | 3 个示例 | 151 行 |
+| `references/web-session-websocket.md` | 4 页 | 4 个示例 | 154 行 |

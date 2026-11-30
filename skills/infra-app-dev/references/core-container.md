@@ -47,7 +47,7 @@ Bean 定义与依赖注入、作用域、生命周期、配置类、@Value、条
 
 ## 控制反转 IoC 容器
 
-> 原文：[`core/beans`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans.adoc)
+> 原文：[`core/beans`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans.adoc)
 
 ### 概述
 
@@ -55,7 +55,7 @@ Bean 定义与依赖注入、作用域、生命周期、配置类、@Value、条
 
 ## 基于注解的容器配置
 
-> 原文：[`core/beans/annotation-config`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/annotation-config.adoc)
+> 原文：[`core/beans/annotation-config`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/annotation-config.adoc)
 
 ### 概述
 
@@ -78,7 +78,7 @@ Bean 定义与依赖注入、作用域、生命周期、配置类、@Value、条
 
 ## 使用 @Primary 或 @Fallback 微调基于注解的自动装配
 
-> 原文：[`core/beans/annotation-config/autowired-primary`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/annotation-config/autowired-primary.adoc)
+> 原文：[`core/beans/annotation-config/autowired-primary`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/annotation-config/autowired-primary.adoc)
 
 ### 概述
 
@@ -101,7 +101,7 @@ public class MovieConfiguration {
 
 ## 使用限定符微调基于注解的自动装配
 
-> 原文：[`core/beans/annotation-config/autowired-qualifiers`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/annotation-config/autowired-qualifiers.adoc)
+> 原文：[`core/beans/annotation-config/autowired-qualifiers`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/annotation-config/autowired-qualifiers.adoc)
 
 ### 概述
 
@@ -120,7 +120,7 @@ public class MovieRecommender {
 
 ## 使用 @Autowired
 
-> 原文：[`core/beans/annotation-config/autowired`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/annotation-config/autowired.adoc)
+> 原文：[`core/beans/annotation-config/autowired`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/annotation-config/autowired.adoc)
 
 ### 概述
 
@@ -142,7 +142,7 @@ public class MovieRecommender {
 
 ## 使用 CustomAutowireConfigurer
 
-> 原文：[`core/beans/annotation-config/custom-autowire-configurer`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/annotation-config/custom-autowire-configurer.adoc)
+> 原文：[`core/beans/annotation-config/custom-autowire-configurer`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/annotation-config/custom-autowire-configurer.adoc)
 
 ### 概述
 
@@ -161,7 +161,7 @@ CustomAutowireConfigurer 是一个 BeanFactoryPostProcessor，它允许您注册
 
 ## 使用泛型作为自动装配限定符
 
-> 原文：[`core/beans/annotation-config/generics-as-qualifiers`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/annotation-config/generics-as-qualifiers.adoc)
+> 原文：[`core/beans/annotation-config/generics-as-qualifiers`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/annotation-config/generics-as-qualifiers.adoc)
 
 ### 概述
 
@@ -185,7 +185,7 @@ public class MyConfiguration {
 
 ## 使用 @PostConstruct 和 @PreDestroy
 
-> 原文：[`core/beans/annotation-config/postconstruct-and-predestroy-annotations`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/annotation-config/postconstruct-and-predestroy-annotations.adoc)
+> 原文：[`core/beans/annotation-config/postconstruct-and-predestroy-annotations`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/annotation-config/postconstruct-and-predestroy-annotations.adoc)
 
 ### 概述
 
@@ -208,7 +208,7 @@ public class CachingMovieLister {
 
 ## 使用 @Resource 注入
 
-> 原文：[`core/beans/annotation-config/resource`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/annotation-config/resource.adoc)
+> 原文：[`core/beans/annotation-config/resource`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/annotation-config/resource.adoc)
 
 ### 概述
 
@@ -228,7 +228,7 @@ public class SimpleMovieLister {
 
 ## 使用 @Value
 
-> 原文：[`core/beans/annotation-config/value-annotations`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/annotation-config/value-annotations.adoc)
+> 原文：[`core/beans/annotation-config/value-annotations`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/annotation-config/value-annotations.adoc)
 
 ### 概述
 
@@ -248,7 +248,7 @@ public class SimpleMovieLister {
 
 ## 容器概述
 
-> 原文：[`core/beans/basics`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/basics.adoc)
+> 原文：[`core/beans/basics`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/basics.adoc)
 
 ### 概述
 
@@ -296,7 +296,7 @@ ApplicationContext 是一个高级工厂的接口，它能够维护不同 bean �
 
 ## BeanFactory API
 
-> 原文：[`core/beans/beanfactory`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/beanfactory.adoc)
+> 原文：[`core/beans/beanfactory`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/beanfactory.adoc)
 
 ### 概述
 
@@ -319,7 +319,7 @@ factory.addBeanPostProcessor(new MyBeanPostProcessor());
 
 ## Bean 定义继承
 
-> 原文：[`core/beans/child-bean-definitions`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/child-bean-definitions.adoc)
+> 原文：[`core/beans/child-bean-definitions`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/child-bean-definitions.adoc)
 
 ### 概述
 
@@ -340,7 +340,7 @@ factory.addBeanPostProcessor(new MyBeanPostProcessor());
 
 ## 类路径扫描和管理的组件
 
-> 原文：[`core/beans/classpath-scanning`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/classpath-scanning.adoc)
+> 原文：[`core/beans/classpath-scanning`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/classpath-scanning.adoc)
 
 ### 概述
 
@@ -399,7 +399,7 @@ public class SimpleMovieLister {
 
 ## ApplicationContext 的附加功能
 
-> 原文：[`core/beans/context-introduction`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/context-introduction.adoc)
+> 原文：[`core/beans/context-introduction`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/context-introduction.adoc)
 
 ### 概述
 
@@ -466,7 +466,7 @@ ApplicationContext 管理 Infra 应用程序的生命周期，并围绕组件提
 
 ## 注册 LoadTimeWeaver
 
-> 原文：[`core/beans/context-load-time-weaver`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/context-load-time-weaver.adoc)
+> 原文：[`core/beans/context-load-time-weaver`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/context-load-time-weaver.adoc)
 
 ### 概述
 
@@ -481,7 +481,7 @@ public class AppConfig {
 
 ## Bean 概览
 
-> 原文：[`core/beans/definition`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/definition.adoc)
+> 原文：[`core/beans/definition`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/definition.adoc)
 
 ### 概述
 
@@ -515,7 +515,7 @@ Infra IoC 容器管理一个或多个 bean。这些 bean 是根据您提供给�
 
 ## 依赖
 
-> 原文：[`core/beans/dependencies`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/dependencies.adoc)
+> 原文：[`core/beans/dependencies`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/dependencies.adoc)
 
 ### 概述
 
@@ -523,7 +523,7 @@ Infra IoC 容器管理一个或多个 bean。这些 bean 是根据您提供给�
 
 ## 自动装配协作者
 
-> 原文：[`core/beans/dependencies/factory-autowire`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/dependencies/factory-autowire.adoc)
+> 原文：[`core/beans/dependencies/factory-autowire`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/dependencies/factory-autowire.adoc)
 
 ### 概述
 
@@ -531,7 +531,7 @@ Infra 容器可以自动装配协作 bean 之间的关系。 您可以通过检�
 
 ## 依赖注入
 
-> 原文：[`core/beans/dependencies/factory-collaborators`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/dependencies/factory-collaborators.adoc)
+> 原文：[`core/beans/dependencies/factory-collaborators`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/dependencies/factory-collaborators.adoc)
 
 ### 概述
 
@@ -581,7 +581,7 @@ public class ThingOne {
 
 ## 使用 depends-on
 
-> 原文：[`core/beans/dependencies/factory-dependson`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/dependencies/factory-dependson.adoc)
+> 原文：[`core/beans/dependencies/factory-dependson`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/dependencies/factory-dependson.adoc)
 
 ### 概述
 
@@ -594,7 +594,7 @@ public class ThingOne {
 
 ## 延迟初始化的 Bean
 
-> 原文：[`core/beans/dependencies/factory-lazy-init`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/dependencies/factory-lazy-init.adoc)
+> 原文：[`core/beans/dependencies/factory-lazy-init`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/dependencies/factory-lazy-init.adoc)
 
 ### 概述
 
@@ -607,7 +607,7 @@ public class ThingOne {
 
 ## 方法注入
 
-> 原文：[`core/beans/dependencies/factory-method-injection`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/dependencies/factory-method-injection.adoc)
+> 原文：[`core/beans/dependencies/factory-method-injection`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/dependencies/factory-method-injection.adoc)
 
 ### 概述
 
@@ -678,7 +678,7 @@ public abstract class CommandManager {
 
 ## 依赖项和配置详解
 
-> 原文：[`core/beans/dependencies/factory-properties-detailed`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/dependencies/factory-properties-detailed.adoc)
+> 原文：[`core/beans/dependencies/factory-properties-detailed`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/dependencies/factory-properties-detailed.adoc)
 
 ### 概述
 
@@ -750,7 +750,7 @@ p-namespace 允许您使用 bean 元素的属性（而不是嵌套的 <property/
 
 ## Environment 接口
 
-> 原文：[`core/beans/environment`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/environment.adoc)
+> 原文：[`core/beans/environment`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/environment.adoc)
 
 ### 概述
 
@@ -817,7 +817,7 @@ Infra Environment 抽象提供了对可配置属性源层次结构的搜索操�
 
 ## 容器扩展点
 
-> 原文：[`core/beans/factory-extension`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/factory-extension.adoc)
+> 原文：[`core/beans/factory-extension`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/factory-extension.adoc)
 
 ### 概述
 
@@ -869,7 +869,7 @@ PropertyOverrideConfigurer 是另一个 bean 工厂后处理器，类似于 Prop
 
 ## 自定义 Bean 的性质
 
-> 原文：[`core/beans/factory-nature`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/factory-nature.adoc)
+> 原文：[`core/beans/factory-nature`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/factory-nature.adoc)
 
 ### 概述
 
@@ -909,7 +909,7 @@ Lifecycle 接口为任何具有自身生命周期需求的对象（如启动和�
 
 ## Bean 作用域
 
-> 原文：[`core/beans/factory-scopes`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/factory-scopes.adoc)
+> 原文：[`core/beans/factory-scopes`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/factory-scopes.adoc)
 
 ### 概述
 
@@ -960,7 +960,7 @@ Infra IoC 容器不仅管理对象（bean）的实例化，还管理协作者（
 
 ## IoC 容器和 Bean 简介
 
-> 原文：[`core/beans/introduction`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/introduction.adoc)
+> 原文：[`core/beans/introduction`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/introduction.adoc)
 
 ### 概述
 
@@ -968,7 +968,7 @@ Infra IoC 容器不仅管理对象（bean）的实例化，还管理协作者（
 
 ## 基于 Java 的容器配置
 
-> 原文：[`core/beans/java`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/java.adoc)
+> 原文：[`core/beans/java`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/java.adoc)
 
 ### 概述
 
@@ -976,7 +976,7 @@ Infra IoC 容器不仅管理对象（bean）的实例化，还管理协作者（
 
 ## 基本概念：@Bean 和 @Configuration
 
-> 原文：[`core/beans/java/basic-concepts`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/java/basic-concepts.adoc)
+> 原文：[`core/beans/java/basic-concepts`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/java/basic-concepts.adoc)
 
 ### 概述
 
@@ -995,7 +995,7 @@ public class AppConfig {
 
 ## 使用 @Bean 注解
 
-> 原文：[`core/beans/java/bean-annotation`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/java/bean-annotation.adoc)
+> 原文：[`core/beans/java/bean-annotation`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/java/bean-annotation.adoc)
 
 ### 概述
 
@@ -1057,7 +1057,7 @@ Infra 提供了一种通过 作用域代理 处理作用域依赖项的便捷方
 
 ## 组合基于 Java 的配置
 
-> 原文：[`core/beans/java/composing-configuration-classes`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/java/composing-configuration-classes.adoc)
+> 原文：[`core/beans/java/composing-configuration-classes`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/java/composing-configuration-classes.adoc)
 
 ### 概述
 
@@ -1143,7 +1143,7 @@ public static void main(String[] args) {
 
 ## 使用 @Configuration 注解
 
-> 原文：[`core/beans/java/configuration-annotation`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/java/configuration-annotation.adoc)
+> 原文：[`core/beans/java/configuration-annotation`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/java/configuration-annotation.adoc)
 
 ### 概述
 
@@ -1194,7 +1194,7 @@ public abstract class CommandManager {
 
 ## 使用 AnnotationConfigApplicationContext 实例化 Infra 容器
 
-> 原文：[`core/beans/java/instantiating-container`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/java/instantiating-container.adoc)
+> 原文：[`core/beans/java/instantiating-container`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/java/instantiating-container.adoc)
 
 ### 概述
 
@@ -1233,7 +1233,7 @@ public static void main(String[] args) {
 
 ## 使用 JSR 330 标准注解
 
-> 原文：[`core/beans/standard-annotations`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/standard-annotations.adoc)
+> 原文：[`core/beans/standard-annotations`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/standard-annotations.adoc)
 
 ### 概述
 

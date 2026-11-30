@@ -15,7 +15,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const URL_ = 'https://context7.com/taketoday/today-infrastructure/llms.txt';
+const URL_ = 'https://context7.com/today-tech/today-infrastructure/llms.txt';
 const RAW = join(ROOT, 'data/llms.txt');
 const OUT = join(ROOT, 'skills/infra-app-dev/references/project-files.md');
 

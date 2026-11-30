@@ -1,7 +1,7 @@
 # Starter 选择表
 
 > 由 `scripts/build-modules.mjs` 从 `today-infrastructure` 的 starter 模块生成，请勿手工编辑。
-> 生成时框架版本：`5.0-Draft.10-SNAPSHOT`
+> 生成时框架版本：`1.0-Draft.1-SNAPSHOT`
 
 只引需要的 starter。坐标为 `cn.taketoday:<模块名>`，版本由 BOM 或 `infra-dependencies` 管理。
 

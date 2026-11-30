@@ -26,7 +26,7 @@
 
 ## 轻量级持久化框架 (Infra Persistence)
 
-> 原文：[`data-access/persistence`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence.adoc)
+> 原文：[`data-access/persistence`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence.adoc)
 
 ### 概述
 
@@ -34,7 +34,7 @@ infra-persistence 在 JDBC 抽象之上提供了一个轻量级的实体持久�
 
 ## 实体审计
 
-> 原文：[`data-access/persistence/auditing`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/auditing.adoc)
+> 原文：[`data-access/persistence/auditing`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/auditing.adoc)
 
 ### 概述
 
@@ -75,7 +75,7 @@ AuditorAware 可以返回完整用户对象，不同字段通过注解参数选�
 
 ## 批量持久化
 
-> 原文：[`data-access/persistence/batch`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/batch.adoc)
+> 原文：[`data-access/persistence/batch`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/batch.adoc)
 
 ### 概述
 
@@ -113,7 +113,7 @@ int selectedCount = entityManager.updateById(entities, strategy);
 
 ## 自动配置与依赖
 
-> 原文：[`data-access/persistence/configuration`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/configuration.adoc)
+> 原文：[`data-access/persistence/configuration`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/configuration.adoc)
 
 ### 概述
 
@@ -121,7 +121,7 @@ int selectedCount = entityManager.updateById(entities, strategy);
 
 ```groovy
 dependencies {
-  implementation("cn.taketoday:infra-persistence")
+  implementation("cn.infra-tech:infra-persistence")
 }
 ```
 
@@ -144,7 +144,7 @@ persistence:
 
 ## EntityManager
 
-> 原文：[`data-access/persistence/entity-manager`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/entity-manager.adoc)
+> 原文：[`data-access/persistence/entity-manager`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/entity-manager.adoc)
 
 ### 概述
 
@@ -188,7 +188,7 @@ find、findFirst、findUnique 和 iterate 可直接接收 QueryStatement；count
 
 ## 生命周期事件
 
-> 原文：[`data-access/persistence/events`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/events.adoc)
+> 原文：[`data-access/persistence/events`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/events.adoc)
 
 ### 概述
 
@@ -217,7 +217,7 @@ class UserAuditListener implements UpdateEventListener<User> {
 
 ## 实体映射
 
-> 原文：[`data-access/persistence/mapping`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/mapping.adoc)
+> 原文：[`data-access/persistence/mapping`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/mapping.adoc)
 
 ### 概述
 
@@ -296,7 +296,7 @@ EntityMetadataFactory#getEntityMetadata(Class) 返回并缓存 EntityMetadata，
 
 ## 分页
 
-> 原文：[`data-access/persistence/paging`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/paging.adoc)
+> 原文：[`data-access/persistence/paging`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/paging.adoc)
 
 ### 概述
 
@@ -329,7 +329,7 @@ if (slice.hasNext()) {
 
 ## 查询条件与示例查询 (QueryCondition)
 
-> 原文：[`data-access/persistence/query-by-example`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/query-by-example.adoc)
+> 原文：[`data-access/persistence/query-by-example`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/query-by-example.adoc)
 
 ### 概述
 
@@ -385,7 +385,7 @@ EntityQueryFactories 会按以下顺序选择查询实现：应用显式注册�
 
 ## 滚动查询
 
-> 原文：[`data-access/persistence/scrolling`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/scrolling.adoc)
+> 原文：[`data-access/persistence/scrolling`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/scrolling.adoc)
 
 ### 概述
 
@@ -443,7 +443,7 @@ while (true) {
 
 ## SQL 构建与数据库平台
 
-> 原文：[`data-access/persistence/sql`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/sql.adoc)
+> 原文：[`data-access/persistence/sql`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/sql.adoc)
 
 ### 概述
 
@@ -500,7 +500,7 @@ infra.persistence.platform.Platform 抽象了数据库方言差异，默认实�
 
 ## 属性更新策略
 
-> 原文：[`data-access/persistence/update-strategy`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/update-strategy.adoc)
+> 原文：[`data-access/persistence/update-strategy`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/update-strategy.adoc)
 
 ### 概述
 
@@ -523,7 +523,7 @@ entityManager.update(user, strategy);
 
 ## 乐观锁
 
-> 原文：[`data-access/persistence/version`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/version.adoc)
+> 原文：[`data-access/persistence/version`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/version.adoc)
 
 ### 概述
 
@@ -543,7 +543,7 @@ class User {
 
 ## 对象关系映射 (ORM) 数据访问
 
-> 原文：[`data-access/orm`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/orm.adoc)
+> 原文：[`data-access/orm`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/orm.adoc)
 
 ### 概述
 
@@ -551,7 +551,7 @@ class User {
 
 ## 一般 ORM 集成注意事项
 
-> 原文：[`data-access/orm/general`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/orm/general.adoc)
+> 原文：[`data-access/orm/general`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/orm/general.adoc)
 
 ### 概述
 
