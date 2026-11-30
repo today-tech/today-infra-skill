@@ -19,7 +19,7 @@ Validator、数据绑定、ConversionService、Formatter、Bean Validation。
 
 ## 验证、数据绑定和类型转换
 
-> 原文：[`core/validation`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/validation.adoc)
+> 原文：[`core/validation`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/validation.adoc)
 
 ### 概述
 
@@ -27,7 +27,7 @@ Validator、数据绑定、ConversionService、Formatter、Bean Validation。
 
 ## 数据绑定
 
-> 原文：[`core/validation/beans-beans`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/validation/beans-beans.adoc)
+> 原文：[`core/validation/beans-beans`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/validation/beans-beans.adoc)
 
 ### 概述
 
@@ -96,7 +96,7 @@ public class SomethingBeanInfo extends SimpleBeanInfo {
 
 ## Java Bean Validation
 
-> 原文：[`core/validation/beanvalidation`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/validation/beanvalidation.adoc)
+> 原文：[`core/validation/beanvalidation`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/validation/beanvalidation.adoc)
 
 ### 概述
 
@@ -160,7 +160,7 @@ LocalValidatorFactoryBean 同时实现了 jakarta.validation.ValidatorFactory �
 
 ## 将代码解析为错误消息
 
-> 原文：[`core/validation/conversion`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/validation/conversion.adoc)
+> 原文：[`core/validation/conversion`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/validation/conversion.adoc)
 
 ### 概述
 
@@ -168,7 +168,7 @@ LocalValidatorFactoryBean 同时实现了 jakarta.validation.ValidatorFactory �
 
 ## Infra 类型转换
 
-> 原文：[`core/validation/convert`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/validation/convert.adoc)
+> 原文：[`core/validation/convert`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/validation/convert.adoc)
 
 ### 概述
 
@@ -222,7 +222,7 @@ ConversionService 是一个无状态对象，设计为在应用程序启动时�
 
 ## 配置全局日期和时间格式
 
-> 原文：[`core/validation/format-configuring-formatting-globaldatetimeformat`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/validation/format-configuring-formatting-globaldatetimeformat.adoc)
+> 原文：[`core/validation/format-configuring-formatting-globaldatetimeformat`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/validation/format-configuring-formatting-globaldatetimeformat.adoc)
 
 ### 概述
 
@@ -260,7 +260,7 @@ public class ApplicationConfiguration {
 
 ## Infra 字段格式化
 
-> 原文：[`core/validation/format`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/validation/format.adoc)
+> 原文：[`core/validation/format`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/validation/format.adoc)
 
 ### 概述
 
@@ -308,7 +308,7 @@ FormatterRegistrar 是一个用于通过 FormatterRegistry 注册格式化程序
 
 ## 使用 Infra Validator 接口进行验证
 
-> 原文：[`core/validation/validator`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/validation/validator.adoc)
+> 原文：[`core/validation/validator`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/validation/validator.adoc)
 
 ### 概述
 

@@ -4,17 +4,18 @@
 
 从零建工程、Gradle 插件、@InfraApplication 启动模型、打包运行。
 
-覆盖文档：38 页（含示例 19 页）。原文位于仓库 `infra-docs/`，下方每个页面标注了路径。
+覆盖文档：40 页（含示例 22 页）。原文位于仓库 `infra-docs/`，下方每个页面标注了路径。
 
 ## 页面索引
 
-- **开发您的第一个 Web 应用程序** —— `tutorial:first-application/index`
+- **开发第一个 Web 应用** —— `tutorial:first-application/index`
 - 教程 —— `tutorial:index`
 - **SQL 数据库** —— `application:data/sql`
 - **面向切面编程** —— `application:features/aop`
 - **Application** —— `application:features/application`
 - 开发期服务 —— `application:features/dev-services`
 - **创建自己的自动配置** —— `application:features/developing-auto-configuration`
+- **内嵌 Web 服务器** —— `application:features/embedded-web-servers`
 - **外部化配置** —— `application:features/external-config`
 - 国际化 —— `application:features/internationalization`
 - **JSON** —— `application:features/json`
@@ -25,10 +26,11 @@
 - 应用开发 —— `application:index`
 - 缓存 —— `application:io/caching`
 - 发送邮件 —— `application:io/email`
-- 调用 REST 服务 —— `application:io/rest-client`
+- **调用 REST 服务** —— `application:io/rest-client`
 - **校验** —— `application:io/validation`
 - 应用测试支持 —— `application:testing/index`
 - Testcontainers —— `application:testing/testcontainers`
+- **测试应用** —— `application:testing/testing-applications`
 - **自动配置** —— `application:using/auto-configuration`
 - **Bean 与依赖注入** —— `application:using/beans-and-dependency-injection`
 - **配置类** —— `application:using/configuration-classes`
@@ -47,65 +49,63 @@
 - 与其他插件协作 —— `gradle-plugin:reacting`
 - **使用 Gradle 运行应用** —— `gradle-plugin:running`
 
-## 开发您的第一个 Web 应用程序
+## 开发第一个 Web 应用
 
-> 原文：[`tutorial:first-application/index`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/tutorial/pages/first-application/index.adoc)
+> 原文：[`tutorial:first-application/index`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/tutorial/pages/first-application/index.adoc)
 
 ### 概述
 
-本节介绍如何开发一个小型的 "Hello World!" Web 应用程序，该应用程序重点介绍了该框架的一些关键功能。 您可以选择 Gradle 或 Maven 作为构建系统。
+本教程使用 TODAY Infrastructure 和 Netty 构建一个 Web 应用。启动后，访问 GET / 即可收到 Hello World!。 选择 Gradle 或 Maven 中的一种构建方式，两种方式使用同一份 Java 代码。
 
-#### 准备
+#### 准备环境
 
-在开始之前，打开终端并运行以下命令以确保您安装了有效版本的 Java：
+安装 JDK 17 或更高版本，并在终端中确认 Java 版本：
 
 ```shell
-$ java -version
-openjdk version "17.0.9" 2023-10-17 LTS
-OpenJDK Runtime Environment Zulu17.46+19-CA (build 17.0.9+8-LTS)
-OpenJDK 64-Bit Server VM Zulu17.46+19-CA (build 17.0.9+8-LTS, mixed mode, sharing)
+java -version
 ```
 
-##### Gradle
+##### 准备快照工件
 
-如果您想使用 Gradle，请确保已安装 Gradle：
+如果 Sonatype 上的快照尚未同步新的 cn.infra-tech 插件元数据，请在与本文版本对应的框架源码目录执行：
 
 ```shell
-$ gradle --version
-
-------------------------------------------------------------
-Gradle 8.7
-------------------------------------------------------------
-
-Build time:   2024-03-22 15:52:46 UTC
-Revision:     650af14d7653aa949fce5e886e685efc9cf97c10
-
-Kotlin:       1.9.22
-Groovy:       3.0.17
-Ant:          Apache Ant(TM) version 1.10.13 compiled on January 4 2023
-JVM:          17.0.9 (Azul Systems, Inc. 17.0.9+8-LTS)
-OS:           Mac OS X 14.4.1 aarch64
+./gradlew publishToMavenLocal
 ```
 
 #### 使用 Gradle 构建
 
-我们需要首先创建一个 Gradle build.gradle 文件。build.gradle 是用于构建项目的构建脚本。
+创建 hello-web 目录，并在其中创建 settings.gradle，使项目名和打包文件名不依赖目录名：
+
+#### 使用 Maven 构建
+
+创建 hello-web 目录，并在其中创建 pom.xml。infra-dependencies BOM 统一管理依赖版本，infra-maven-plugin 提供启动和打包功能。 当前文档使用快照版本；repositories 用于解析 BOM 和 Starter，pluginRepositories 用于解析 Maven 插件。
 
 #### 添加 Hello World 代码
 
-和 Spring Boot 一样我们也只需要一个文件就能完成这个简单的 Web 应用。 在 build.gradle 文件所在的同级目录下创建 src/main/java/demo/DemoApplication.java 文件。
+在项目目录下创建 src/main/java/demo/DemoApplication.java：
 
 #### 使用 Gradle 运行
 
-可以直接使用 gradle infraRun 命令启动。 打开浏览器输入 http://localhost:8080, 你会看到：
+在项目目录执行：
 
-#### 使用 Gradle 打包一个可执行 Jar
+#### 使用 Maven 运行
 
-使用 gradle infraJar 命令构建:
+在项目目录执行：
+
+#### 验证应用
+
+启动日志显示服务器已监听 8080 后，在浏览器中访问 link:http://localhost:8080/，或打开另一个终端执行：
+
+#### 使用 Gradle 打包可执行 JAR
+
+#### 使用 Maven 打包可执行 JAR
+
+mvn package 会执行 POM 中配置的 repackage 目标，将应用及其运行时依赖一起打包。
 
 ## 教程
 
-> 原文：[`tutorial:index`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/tutorial/pages/index.adoc)
+> 原文：[`tutorial:index`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/tutorial/pages/index.adoc)
 
 ### 概述
 
@@ -113,11 +113,11 @@ OS:           Mac OS X 14.4.1 aarch64
 
 ## SQL 数据库
 
-> 原文：[`application:data/sql`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/data/sql.adoc)
+> 原文：[`application:data/sql`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/data/sql.adoc)
 
 ### 概述
 
-TODAY INFRA 提供 JDBC 访问，包括 infra.jdbc.core.JdbcTemplate、infra.jdbc.core.simple.JdbcClient 和事务支持。 应用可以添加 cn.taketoday:infra-starter-jdbc，它引入 JDBC 集成及 HikariCP。 数据库驱动仍需按实际数据库添加运行时依赖。 基础 API 用法见 JDBC。
+TODAY INFRA 提供 JDBC 访问，包括 infra.jdbc.core.JdbcTemplate、infra.jdbc.core.simple.JdbcClient 和事务支持。 应用可以添加 cn.infra-tech:infra-starter-jdbc，它引入 JDBC 集成及 HikariCP。 数据库驱动仍需按实际数据库添加运行时依赖。 基础 API 用法见 JDBC。
 
 ##### 连接池
 
@@ -136,9 +136,13 @@ jdbc.template.max-rows=500
 jdbc.template.query-timeout=10s
 ```
 
+##### 使用 SQL 脚本
+
+添加 cn.infra-tech:infra-starter-sql 和所用数据库的 JDBC 驱动。使用自动配置时，需要有一个可选定的 DataSource。默认会从类路径查找 schema.sql 和 data.sql，先执行建表脚本，再执行数据脚本。也会尝试由 sql.init.platform 决定的 schema-<platform>.sql 和 data-<platform>.sql，默认平台为 all；这些默认位置允许脚本不存在。 sql.init.mode 默认是 embedded，只初始化嵌入式数据库。要初始化外部数据库，显式设置 always；用 never 禁用自动脚本初始化。下面指定了必须存在的脚本，适合显式管理初始化的环境： sql: 在 src/main/resources/db/schema.sql 建表：
+
 ## 面向切面编程
 
-> 原文：[`application:features/aop`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/aop.adoc)
+> 原文：[`application:features/aop`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/aop.adoc)
 
 ### 概述
 
@@ -150,7 +154,7 @@ infra.aop.proxy-target-class=false
 
 ## Application
 
-> 原文：[`application:features/application`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/application.adoc)
+> 原文：[`application:features/application`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/application.adoc)
 
 ### 概述
 
@@ -169,7 +173,7 @@ application.run(args);
 
 ## 开发期服务
 
-> 原文：[`application:features/dev-services`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/dev-services.adoc)
+> 原文：[`application:features/dev-services`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/dev-services.adoc)
 
 ### 概述
 
@@ -177,7 +181,7 @@ application.run(args);
 
 ## 创建自己的自动配置
 
-> 原文：[`application:features/developing-auto-configuration`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/developing-auto-configuration.adoc)
+> 原文：[`application:features/developing-auto-configuration`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/developing-auto-configuration.adoc)
 
 ### 概述
 
@@ -191,13 +195,48 @@ application.run(args);
 com.mycorp.libx.autoconfigure.LibXAutoConfiguration=com.mycorp.libx.autoconfigure.core.LibXAutoConfiguration
 ```
 
-## 外部化配置
+## 内嵌 Web 服务器
 
-> 原文：[`application:features/external-config`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/external-config.adoc)
+> 原文：[`application:features/embedded-web-servers`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/embedded-web-servers.adoc)
 
 ### 概述
 
-TODAY INFRA 允许把配置放在应用代码之外，使同一份代码在不同环境中运行。 配置来源包括 Java Properties、YAML、环境变量、Java 系统属性和命令行参数。 可以通过 infra.beans.factory.annotation.Value 注入单个值，通过 infra.core.env.Environment 查询属性，或使用 infra.context.properties.ConfigurationProperties 绑定结构化对象。
+MVC 应用可以通过 cn.infra-tech:infra-starter-webmvc 和 cn.infra-tech:infra-starter-netty-server 使用 Netty；响应式 Web 应用可以通过 cn.infra-tech:infra-starter-reactor-server 使用 Reactor Netty。服务器随应用上下文启动和关闭。两种服务器共享部分 server.* 配置，也各有专用配置。
+
+#### 定制服务器
+
+优先使用配置属性。例如，用 server.ssl.bundle 引用 命名 SSL Bundle，用 server.http2.enabled 启用 HTTP/2。Netty MVC 的事件循环、HTTP 解码和专用配置见 Netty 服务器配置；Reactor Netty 的专用属性位于 server.reactor-netty 下。 如果端口来自程序计算而非应用配置，可注册 WebServerFactoryCustomizer Bean，在服务器启动前定制工厂。下面用固定值演示调用方式；固定端口优先用 server.port 设置。
+
+```java
+@Bean
+WebServerFactoryCustomizer<ConfigurableWebServerFactory> portCustomizer() {
+  return factory -> factory.setPort(9090);
+}
+```
+
+## 外部化配置
+
+> 原文：[`application:features/external-config`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/external-config.adoc)
+
+### 概述
+
+Adapted from the Spring Boot external configuration documentation and examples. Copyright 2012-present the original author or authors. Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at Unless required by applicable law or agreed to in writing, software distributed under the Licens
+
+#### 属性源与覆盖顺序
+
+标准 Application 启动流程中，常见属性源按以下顺序排列，后面的值覆盖前面的值： 测试中的内联属性、@DynamicPropertySource 和 @TestPropertySource 还可以增加高优先级属性源。 其最终顺序取决于使用的测试引导器和上下文定制器；不能把 Boot 的测试切片和 Devtools 属性源顺序直接套用到 infra。 同样，infra 的标准 Web 环境不会自动增加 Servlet 初始化参数或 java:comp/env JNDI 属性源。 需要其他来源时，应显式配置属性源或环境后处理器。 配置数据内部按以下层次覆盖：打包在 JAR 内的普通配置、JAR 内的 Profile 专用配置、JAR 外的普通配置、JAR 外的 Profile 专用配置。 显式配置位置与位置组可以改变搜索安排，详见下文。 例如，一个组件可以通过 @Value 使用 n
+
+```java
+import infra.beans.factory.annotation.Value;
+import infra.stereotype.Component;
+
+@Component
+public class MyBean {
+
+  @Value("${name}")
+  private String name;
+}
+```
 
 #### 命令行参数
 
@@ -211,12 +250,6 @@ java -jar myapp.jar --my.service.name=production
 
 可以用 infra.application.json 系统属性或 INFRAAPPLICATIONJSON 环境变量提供一段 JSON：
 
-```shell
-INFRA_APPLICATION_JSON='{"my":{"name":"test"}}' java -jar myapp.jar
-java -Dinfra.application.json='{"my":{"name":"test"}}' -jar myapp.jar
-java -jar myapp.jar --infra.application.json='{"my":{"name":"test"}}'
-```
-
 #### 更改名称和位置
 
 app.config.name 更改配置文件基本名称，不包含扩展名：
@@ -225,9 +258,21 @@ app.config.name 更改配置文件基本名称，不包含扩展名：
 
 使用 app.config.import 从其他位置导入配置数据：
 
+##### 链式相对导入
+
+假设应用位于 /demo，其 /demo/application.properties 包含：
+
+##### 导入声明的顺序与扩展点
+
+下列两个文档的效果相同：
+
 ##### 无扩展名文件
 
 可以使用扩展名提示加载没有扩展名的文件：
+
+##### 从环境变量导入配置
+
+env: 将一个环境变量的完整内容作为配置文档加载，而不是将环境变量名作为单个属性名。 默认按 Java Properties 格式解析：
 
 ##### 配置树
 
@@ -235,11 +280,69 @@ app.config.name 更改配置文件基本名称，不包含扩展名：
 
 #### 占位符与多文档配置
 
-配置值使用时可通过环境解析 $\{name} 占位符，也可以指定默认值 ${name:default}。 推荐使用小写连字符形式的规范属性名，例如 ${demo.item-price}。
+配置值使用时可通过环境解析 $\{name} 占位符，也可以指定默认值 ${name:default}。 推荐使用小写连字符形式的规范属性名，例如 ${demo.item-price}。 在标准应用环境中，这种写法可以同时匹配配置文件中的 demo.item-price、demo.itemPrice 和环境变量 DEMO_ITEMPRICE。 如果改用 ${demo.itemPrice}，则不会反向匹配配置文件中的 demo.item-price。 占位符可以出现在值的任意位置，也可以引用系统属性或环境变量。 还可以定义 server.port=${port:8080}，以 --port=9000 作为现有属性的短命令行参数。
+
+##### 映射为扁平属性
+
+YAML 适合描述层次化配置。例如：
+
+#### 随机值配置
+
+infra.app.env.RandomValuePropertySource 可以为配置占位符生成随机整数、长整数、UUID 或字符串：
+
+##### 注册与扫描
+
+对于需要按条件启用的配置属性，或者自动配置中使用的类型，可以在配置类上显式注册：
+
+##### JavaBean 绑定
+
+JavaBean 绑定通常使用无参构造器、getter 和 setter。 预先初始化为可变实现的集合、Map，以及预先初始化的嵌套对象，可以省略 setter。 目标还支持公开字段绑定；静态成员不应作为配置属性。 嵌套属性名由成员名决定，而不是由嵌套类型名决定。 下面的类型将 my.service 下的属性绑定为服务配置：
+
+##### 嵌套构造器与默认值
+
+下面的示例同时绑定顶层属性与嵌套安全设置。嵌套对象也通过构造器创建：
+
+##### 使用和第三方对象
+
+配置属性 Bean 可以像其他 Bean 一样注入。 通常应只承载环境配置，不在构造器中注入其他业务 Bean。 也可以在创建第三方对象的 @Bean 方法上使用 @ConfigurationProperties，为返回的对象绑定指定前缀下的属性。 例如，将前面的 MyProperties 注册后，可以使用以下 YAML 配置它：
+
+##### 第三方对象绑定示例
+
+无法修改第三方类型时，可以把注解放到创建该对象的公开 @Bean 方法上。 下面用一个具有 name JavaBean 属性的组件演示这种方式；实际使用时将其替换为第三方库中的类型：
+
+##### 宽松绑定
+
+绑定时支持连字符、驼峰和下划线等常见命名形式，例如 first-name、firstName、first_name。 注解的前缀必须使用小写连字符形式。推荐配置文件也使用这一形式。 例如下面的配置类型：
+
+##### Map 的特殊键
+
+Map 的特殊键可以用方括号保留，例如 YAML 中的 "[/key1]"。 没有方括号时，键中的部分非字母数字字符会被删除。 对于 Map<String, String>，点可以保留为键的一部分；对于 Map<String, Object>，不加括号的点通常表示嵌套结构。 宽松绑定默认缓存不可变属性源；需要控制缓存时使用 infra.context.properties.source.ConfigurationPropertyCaching。 例如，以下 YAML 绑定到 Map<String, String>：
+
+##### 环境变量中的 Map
+
+##### 集合合并规则
+
+多个来源中的列表按最高优先级来源整体替换，不追加元素，也不合并同一索引对象的字段。 Map 则可以从多个来源合并不同键，同一属性由更高优先级的值覆盖。 这些规则适用于全部属性源，不限于 Profile 配置文件。 下面的类型同时展示可变列表与 Map 的可绑定入口；两个集合也可以分别放到独立的配置类型中：
+
+##### Duration 示例
+
+下面的不可变配置属性类型通过构造器绑定超时值。 使用前需要通过 @EnableConfigurationProperties 或配置属性扫描注册类型，并保留编译参数 -parameters：
+
+##### DataSize 示例
+
+容量属性同样支持构造器绑定与默认单位：
+
+##### Base64 数据
+
+配置属性为 infra.core.io.Resource 时，可以使用 base64: 前缀提供编码后的二进制内容：
+
+##### 校验
+
+存在 Jakarta Bean Validation 实现时，可以在配置属性类型上声明 infra.validation.annotation.Validated，并为成员添加约束。 嵌套对象的级联校验使用 jakarta.validation.Valid。 也可以提供名为 configurationPropertiesValidator 的 infra.validation.Validator Bean；它的工厂方法应是静态的，避免过早创建配置类。 下面的配置类型要求提供远端地址，并级联校验嵌套的用户名：
 
 ## 国际化
 
-> 原文：[`application:features/internationalization`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/internationalization.adoc)
+> 原文：[`application:features/internationalization`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/internationalization.adoc)
 
 ### 概述
 
@@ -247,7 +350,7 @@ TODAY INFRA 支持本地化消息，使应用能够服务于使用不同语言�
 
 ## JSON
 
-> 原文：[`application:features/json`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/json.adoc)
+> 原文：[`application:features/json`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/json.adoc)
 
 ### 概述
 
@@ -255,7 +358,7 @@ TODAY INFRA 提供 Jackson 3、Gson 和 JSON-B 的自动配置。 各自动配�
 
 #### Gson
 
-使用 cn.taketoday:infra-starter-gson 引入相应集成。 自动配置在不存在用户提供的匹配 Bean 时创建 com.google.gson.GsonBuilder 和 Gson。 属性由 infra.gson.config.GsonProperties 定义，使用 gson.* 前缀。 可以通过 infra.gson.config.GsonBuilderCustomizer Bean 定制 Builder。
+使用 cn.infra-tech:infra-starter-gson 引入相应集成。 自动配置在不存在用户提供的匹配 Bean 时创建 com.google.gson.GsonBuilder 和 Gson。 属性由 infra.gson.config.GsonProperties 定义，使用 gson.* 前缀。 可以通过 infra.gson.config.GsonBuilderCustomizer Bean 定制 Builder。
 
 ```properties
 gson.pretty-printing=true
@@ -264,11 +367,11 @@ gson.serialize-nulls=true
 
 ## 日志
 
-> 原文：[`application:features/logging`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/logging.adoc)
+> 原文：[`application:features/logging`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/logging.adoc)
 
 ### 概述
 
-TODAY INFRA 内部使用 infra.logging 日志抽象，底层日志实现可替换。 应用日志初始化支持 Logback 和 Java Util Logging。 添加 cn.taketoday:infra-starter-logback 可以获得 Logback 集成；具体桥接依赖应以所选 Starter 的依赖集合为准。 目标没有与上游同等的 Log4j2 应用日志初始化模块，因此不能直接采用上游 Log4j2 自动配置和扩展说明。
+TODAY INFRA 内部使用 infra.logging 日志抽象，底层日志实现可替换。 应用日志初始化支持 Logback 和 Java Util Logging。 添加 cn.infra-tech:infra-starter-logback 可以获得 Logback 集成；具体桥接依赖应以所选 Starter 的依赖集合为准。 目标没有与上游同等的 Log4j2 应用日志初始化模块，因此不能直接采用上游 Log4j2 自动配置和扩展说明。
 
 #### Logback 扩展
 
@@ -285,7 +388,7 @@ TODAY INFRA 内部使用 infra.logging 日志抽象，底层日志实现可替�
 
 ## Profile
 
-> 原文：[`application:features/profiles`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/profiles.adoc)
+> 原文：[`application:features/profiles`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/profiles.adoc)
 
 ### 概述
 
@@ -324,7 +427,7 @@ public class MyApplication {
 
 ## SSL Bundle
 
-> 原文：[`application:features/ssl`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/ssl.adoc)
+> 原文：[`application:features/ssl`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/ssl.adoc)
 
 ### 概述
 
@@ -332,7 +435,7 @@ SSL Bundle 为可复用的密钥和信任材料提供命名配置。 目标使�
 
 ## 任务执行和调度
 
-> 原文：[`application:features/task-execution-and-scheduling`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/task-execution-and-scheduling.adoc)
+> 原文：[`application:features/task-execution-and-scheduling`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/features/task-execution-and-scheduling.adoc)
 
 ### 概述
 
@@ -348,7 +451,7 @@ task.execution.mode=force
 
 ## 应用开发
 
-> 原文：[`application:index`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/index.adoc)
+> 原文：[`application:index`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/index.adoc)
 
 ### 概述
 
@@ -356,7 +459,7 @@ task.execution.mode=force
 
 ## 缓存
 
-> 原文：[`application:io/caching`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/io/caching.adoc)
+> 原文：[`application:io/caching`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/io/caching.adoc)
 
 ### 概述
 
@@ -364,23 +467,64 @@ TODAY INFRA 的缓存抽象将缓存逻辑应用于方法调用。 命中缓存�
 
 ## 发送邮件
 
-> 原文：[`application:io/email`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/io/email.adoc)
+> 原文：[`application:io/email`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/io/email.adoc)
 
 ### 概述
 
-TODAY INFRA 使用 infra.mail.javamail.JavaMailSender 抽象发送邮件，并提供相应自动配置。 具体邮件 API 用法见 邮件集成。 应用可以添加 cn.taketoday:infra-starter-mail，引入邮件模块及 Jakarta Mail 实现。 当 mail.host 已配置，且类路径中存在邮件所需的类型时，自动配置在没有用户提供的 infra.mail.MailSender Bean 的情况下创建默认邮件发送器。 mail.jndi-name 也可以触发自动配置。 邮件相关选项由 infra.mail.config.MailProperties 定义，使用 mail 命名空间，而不是 spring.mail 或 infra.mail。 mail: TIP: 某些邮件协议超时默认值为无限。显式设置连接、读取和写入超时，可以避免无响应的
+TODAY INFRA 使用 infra.mail.javamail.JavaMailSender 抽象发送邮件，并提供相应自动配置。 具体邮件 API 用法见 邮件集成。 应用可以添加 cn.infra-tech:infra-starter-mail，引入邮件模块及 Jakarta Mail 实现。 当 mail.host 已配置，且类路径中存在邮件所需的类型时，自动配置在没有用户提供的 infra.mail.MailSender Bean 的情况下创建默认邮件发送器。 mail.jndi-name 也可以触发自动配置。 邮件相关选项由 infra.mail.config.MailProperties 定义，使用 mail 命名空间，而不是 spring.mail 或 infra.mail。 mail: TIP: 某些邮件协议超时默认值为无限。显式设置连接、读取和写入超时，可以避免无响应
 
 ## 调用 REST 服务
 
-> 原文：[`application:io/rest-client`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/io/rest-client.adoc)
+> 原文：[`application:io/rest-client`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/io/rest-client.adoc)
 
 ### 概述
 
-TODAY INFRA 提供命令式 infra.web.client.RestClient 和响应式 infra.web.reactive.client.WebClient。 普通阻塞应用通常选择 RestClient；使用 Reactor 的非阻塞应用可以选择 WebClient。 底层 API 的详细说明见 REST 客户端。
+TODAY INFRA 提供命令式 infra.restclient.RestClient 和响应式 infra.web.reactive.client.WebClient。 普通阻塞应用通常选择 RestClient；使用 Reactor 的非阻塞应用可以选择 WebClient。 底层 API 的详细说明见 REST 客户端。
+
+#### 限制 HTTP 客户端可访问的 IP 地址
+
+如果应用需要请求由用户提供的 URL，可以使用 InetAddressFilter 限制目标地址，降低服务端请求伪造（SSRF）的风险。 infra.http.client.InetAddressFilter 支持精确 IP 地址、CIDR 网段以及 and、or、andNot 和 negate 组合操作。 例如，InetAddressFilter.externalAddresses() 可排除私有地址、组播地址以及 RFC 6890 的特殊用途地址。 为单个客户端配置过滤器：
+
+```java
+HttpClientSettings settings = HttpClientSettings.defaults()
+        .withInetAddressFilter(InetAddressFilter.externalAddresses());
+RestClient client = RestClient.builder()
+        .requestFactory(ClientHttpRequestFactoryBuilder.jdk().build(settings))
+        .baseUrl("https://example.org")
+        .build();
+```
+
+##### 导入接口并按服务分组
+
+同步客户端可使用 cn.infra-tech:infra-starter-http-service。在应用配置类上用 @ImportHttpServices 注册接口，框架为它们创建代理，并将代理注册为可按接口类型注入的 Bean。把访问同一服务并共享配置的接口放到同一组；服务地址或超时不同时，使用不同组。
+
+```java
+import infra.context.annotation.Configuration;
+import infra.http.service.annotation.GetExchange;
+import infra.http.service.registry.ImportHttpServices;
+
+@Configuration
+@ImportHttpServices(group = "catalog", types = CatalogClient.class)
+@ImportHttpServices(group = "pricing", types = PricingClient.class)
+class RemoteClientsConfig {
+}
+
+interface CatalogClient {
+
+  @GetExchange("/items")
+  String items();
+}
+
+interface PricingClient {
+
+  @GetExchange("/prices")
+  String prices();
+}
+```
 
 ## 校验
 
-> 原文：[`application:io/validation`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/io/validation.adoc)
+> 原文：[`application:io/validation`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/io/validation.adoc)
 
 ### 概述
 
@@ -404,23 +548,95 @@ public class MyBean {
 
 ## 应用测试支持
 
-> 原文：[`application:testing/index`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/testing/index.adoc)
+> 原文：[`application:testing/index`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/testing/index.adoc)
 
 ### 概述
 
-cn.taketoday:infra-starter-test 提供应用测试常用依赖，应放在测试范围。 Gradle 使用 testImplementation，Maven 使用 test scope。 它包括 JUnit Jupiter、infra 测试设施、AssertJ、Mockito、JSONassert、JsonPath、Awaitility 和 XMLUnit 等。 Starter 当前也包含 Hamcrest，但本仓库测试约定使用 AssertJ 和 Mockito，示例遵循该约定。 基础上下文测试见 TestContext Framework。 应用级入口是 infra.test.app.context.InfraTest，不是 SpringBootTest。
+cn.infra-tech:infra-starter-test 提供应用测试常用依赖，应放在测试范围。 Gradle 使用 testImplementation，Maven 使用 test scope。 它包括 JUnit Jupiter、infra 测试设施、AssertJ、Mockito、JSONassert、JsonPath、Awaitility 和 XMLUnit 等。 Starter 当前也包含 Hamcrest，但本仓库测试约定使用 AssertJ 和 Mockito，示例遵循该约定。 基础上下文测试见 TestContext Framework。 应用级入口是 infra.test.app.context.InfraTest，不是 SpringBootTest。 完整上下文、随机端口和测试切片的示例见 。
 
 ## Testcontainers
 
-> 原文：[`application:testing/testcontainers`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/testing/testcontainers.adoc)
+> 原文：[`application:testing/testcontainers`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/testing/testcontainers.adoc)
 
 ### 概述
 
 Testcontainers 可以为集成测试管理 Docker 容器，让测试连接真实后端服务。 容器库本身提供 JUnit Jupiter 扩展，也可以与 TODAY INFRA 的应用测试和容器生命周期支持组合使用。
 
+## 测试应用
+
+> 原文：[`application:testing/testing-applications`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/testing/testing-applications.adoc)
+
+### 概述
+
+用 @InfraTest 加载完整应用，用测试切片只加载与待测代码相关的配置。若要测试 HTTP 接口，先决定是否需要真实服务器：路由、参数绑定和错误处理通常可以在 MockMvc 中验证；监听端口和实际 HTTP 传输需要启动服务器。
+
+##### 使用 MockMvc
+
+@InfraTest 默认使用 WebEnvironment.MOCK，不会启动嵌入式服务器。@AutoConfigureMockMvc 根据应用上下文配置 MockMvc，可以通过 MockMvcTester 用 AssertJ 检查响应。
+
+```java
+import org.junit.jupiter.api.Test;
+
+import infra.app.webmvc.test.config.AutoConfigureMockMvc;
+import infra.beans.factory.annotation.Autowired;
+import infra.test.app.context.InfraTest;
+import infra.test.web.mock.assertj.MockMvcTester;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+@InfraTest
+@AutoConfigureMockMvc
+class MockHttpTests {
+
+  @Test
+  void returnsGreeting(@Autowired MockMvcTester mvc) {
+    assertThat(mvc.get().uri("/")).hasStatusOk().hasBodyTextEqualTo("Hello World!");
+  }
+}
+```
+
+##### 使用随机端口
+
+WebEnvironment.RANDOM_PORT 将 server.port 设为 0，让操作系统分配监听端口。测试仍需在类路径中保留应用所用的服务器依赖。 @AutoConfigureRestTestClient 在发现本地测试服务器时会把客户端绑定到该服务器，因此测试可以使用相对 URI。
+
+```java
+import org.junit.jupiter.api.Test;
+
+import infra.app.resttestclient.config.AutoConfigureRestTestClient;
+import infra.beans.factory.annotation.Autowired;
+import infra.test.app.context.InfraTest;
+import infra.test.web.mock.client.RestTestClient;
+import infra.test.web.mock.client.assertj.RestTestClientResponse;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+@InfraTest(webEnvironment = InfraTest.WebEnvironment.RANDOM_PORT)
+@AutoConfigureRestTestClient
+class LiveHttpTests {
+
+  @Test
+  void returnsGreeting(@Autowired RestTestClient client) {
+    var response = RestTestClientResponse.from(client.get().uri("/").exchange());
+    assertThat(response).hasStatusOk().bodyText().isEqualTo("Hello World!");
+  }
+}
+```
+
+##### MVC 控制器
+
+使用 cn.infra-tech:infra-starter-webmvc-test 提供的 infra.app.webmvc.test.config.WebMvcTest 指定待测控制器。它已包含 MockMvc 配置，可以沿用上面的 MockMvcTester 断言：
+
+##### JDBC
+
+在测试范围添加 cn.infra-tech:infra-starter-jdbc-test 和嵌入式数据库驱动（例如 com.h2database:h2）。infra.jdbc.test.config.JdbcTest 提供 JDBC 测试配置，测试默认在事务中执行并在结束后回滚。要保留已有数据源，可使用 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)。 以下示例通过 JdbcClient 验证嵌入式数据库可用。测试实际表时，可以用 sql.init.schema-locations 加载 测试建表脚本。
+
+##### 出站 REST 客户端
+
+RestTestClient 向自己的应用发请求。测试自己的组件如何向远程服务发请求时，使用 cn.infra-tech:infra-starter-restclient-test 提供的 infra.app.restclient.test.config.RestClientTest。 以下示例假设 GreetingClient 通过注入的 RestClient.Builder 构建客户端，greeting() 向指定地址发送 GET 请求并读取文本。MockRestServiceServer 拦截这个出站请求，无须启动远程服务。
+
 ## 自动配置
 
-> 原文：[`application:using/auto-configuration`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/auto-configuration.adoc)
+> 原文：[`application:using/auto-configuration`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/auto-configuration.adoc)
 
 ### 概述
 
@@ -436,7 +652,7 @@ infra.auto-configuration.exclude=infra.context.config.MessageSourceAutoConfigura
 
 ## Bean 与依赖注入
 
-> 原文：[`application:using/beans-and-dependency-injection`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/beans-and-dependency-injection.adoc)
+> 原文：[`application:using/beans-and-dependency-injection`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/beans-and-dependency-injection.adoc)
 
 ### 概述
 
@@ -460,7 +676,7 @@ public class MyAccountService implements AccountService {
 
 ## 配置类
 
-> 原文：[`application:using/configuration-classes`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/configuration-classes.adoc)
+> 原文：[`application:using/configuration-classes`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/configuration-classes.adoc)
 
 ### 概述
 
@@ -495,7 +711,7 @@ public class XmlConfiguration {
 
 ## 开发普通应用（非 Web）
 
-> 原文：[`application:using/non-web-applications`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/non-web-applications.adoc)
+> 原文：[`application:using/non-web-applications`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/non-web-applications.adoc)
 
 ### 概述
 
@@ -572,7 +788,7 @@ public class CliApplication {
 
 ## 运行应用
 
-> 原文：[`application:using/running-your-application`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/running-your-application.adoc)
+> 原文：[`application:using/running-your-application`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/running-your-application.adoc)
 
 ### 概述
 
@@ -596,7 +812,7 @@ java -jar build/libs/myapplication-0.0.1-SNAPSHOT.jar
 
 ## 组织代码
 
-> 原文：[`application:using/structuring-your-code`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/structuring-your-code.adoc)
+> 原文：[`application:using/structuring-your-code`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/structuring-your-code.adoc)
 
 ### 概述
 
@@ -624,7 +840,7 @@ public class MyApplication {
 
 ## 使用 @InfraApplication
 
-> 原文：[`application:using/using-the-infraapplication-annotation`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/using-the-infraapplication-annotation.adoc)
+> 原文：[`application:using/using-the-infraapplication-annotation`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/application/pages/using/using-the-infraapplication-annotation.adoc)
 
 ### 概述
 
@@ -672,29 +888,29 @@ public class MyApplication {
 
 ## 提前处理（AOT）
 
-> 原文：[`gradle-plugin:aot`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/aot.adoc)
+> 原文：[`gradle-plugin:aot`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/aot.adoc)
 
 ### 概述
 
-Infra AOT 在构建时分析代码，并生成经过优化的代码。 它最常用于辅助生成 GraalVM 原生镜像。 Infra Gradle 插件内置对应用代码和测试代码执行 AOT 处理的支持，但默认不启用。 无需应用独立的 AOT 插件 ID；要在 JVM 应用中使用 AOT，请在应用 cn.taketoday.application 后显式启用： infraApplication { } enableAheadOfTimeProcessing() 在项目配置阶段接入 AOT 源集和处理任务，重复调用不会重复注册。 启用后，AOT 输出会加入主源集和测试源集的运行时类路径，消费这些输出的运行、测试或打包任务可能触发 AOT 处理。 此配置不要求应用 GraalVM Native Image 插件；AOT 处理与运行时使用 AOT 初始化是不同的步骤。 应用 {nbt-gradle-plugi
+Infra AOT 在构建时分析代码，并生成经过优化的代码。 它最常用于辅助生成 GraalVM 原生镜像。 Infra Gradle 插件内置对应用代码和测试代码执行 AOT 处理的支持，但默认不启用。 无需应用独立的 AOT 插件 ID；要在 JVM 应用中使用 AOT，请在应用 cn.infra-tech.application 后显式启用： infraApplication { } enableAheadOfTimeProcessing() 在项目配置阶段接入 AOT 源集和处理任务，重复调用不会重复注册。 启用后，AOT 输出会加入主源集和测试源集的运行时类路径，消费这些输出的运行、测试或打包任务可能触发 AOT 处理。 此配置不要求应用 GraalVM Native Image 插件；AOT 处理与运行时使用 AOT 初始化是不同的步骤。 应用 {nbt-gradle-plug
 
 ## 构建信息
 
-> 原文：[`gradle-plugin:build-info`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/build-info.adoc)
+> 原文：[`gradle-plugin:build-info`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/build-info.adoc)
 
 ### 概述
 
 ## 快速入门
 
-> 原文：[`gradle-plugin:getting-started`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/getting-started.adoc)
+> 原文：[`gradle-plugin:getting-started`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/getting-started.adoc)
 
 ### 概述
 
-要开始使用此插件，需要先将其应用到项目中。 相应版本在 Gradle 插件门户发布并通过审核后，即可使用 plugins 块应用此插件： 插件门户中的 ID 为 cn.taketoday.application，包含可按需启用的 AOT 支持，不单独发布 AOT 插件 ID。 Gradle 插件门户仅接收非快照版本，不提供 cn.taketoday.application 的快照版本。 通过 buildscript 或 buildSrc 加载 cn.taketoday:infra-gradle-plugin 时， 仍可使用兼容 ID infra.application；独立的 infra.application.aot ID 已移除。 请通过 infraApplication.enableAheadOfTimeProcessing() 启用 AOT，详见 AOT 配置入口。 如需使用快照版
+要开始使用此插件，需要先将其应用到项目中。 相应版本在 Gradle 插件门户发布并通过审核后，即可使用 plugins 块应用此插件： 1.0 系列使用 cn.infra-tech.application。新 ID 在插件门户审核通过后可从门户解析；已发布的 5.0-Draft 版本仍使用 cn.taketoday.application。 应用插件包含可按需启用的 AOT 支持，不单独发布 AOT 插件 ID。 Gradle 插件门户仅接收非快照版本，不提供 cn.infra-tech.application 的快照版本。 通过 buildscript 或 buildSrc 加载 cn.infra-tech:infra-gradle-plugin 时， 仍可使用兼容 ID infra.application；独立的 infra.application.aot ID 已移除。 请通过 i
 
 ## Gradle 插件
 
-> 原文：[`gradle-plugin:index`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/index.adoc)
+> 原文：[`gradle-plugin:index`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/index.adoc)
 
 ### 概述
 
@@ -702,15 +918,15 @@ TODAY Infrastructure Gradle 插件用于构建、运行和发布应用，并提�
 
 ## 简介
 
-> 原文：[`gradle-plugin:introduction`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/introduction.adoc)
+> 原文：[`gradle-plugin:introduction`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/introduction.adoc)
 
 ### 概述
 
-Infra Gradle 插件为 Gradle 提供 Infra 支持。 它允许你打包可执行 jar 或 war 归档、运行 Infra 应用，以及使用 infra-dependencies 提供的依赖管理。 目前尚未声明支持配置缓存（Configuration Cache）。 除本用户指南外，还提供了 API 文档[API 文档]。
+Infra Gradle 插件为 Gradle 提供 Infra 支持。 它允许你打包可执行 jar 或 war 归档、运行 Infra 应用，以及使用 infra-dependencies 提供的依赖管理。 目前尚未声明支持配置缓存（Configuration Cache）。 除本用户指南外，还提供了 API 文档。
 
 ## 依赖管理
 
-> 原文：[`gradle-plugin:managing-dependencies`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/managing-dependencies.adoc)
+> 原文：[`gradle-plugin:managing-dependencies`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/managing-dependencies.adoc)
 
 ### 概述
 
@@ -718,7 +934,7 @@ Infra 插件默认自动应用 io.spring.dependency-management[io.spring.depende
 
 ## 打包可执行归档
 
-> 原文：[`gradle-plugin:packaging`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/packaging.adoc)
+> 原文：[`gradle-plugin:packaging`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/packaging.adoc)
 
 ### 概述
 
@@ -726,13 +942,13 @@ Infra 插件默认自动应用 io.spring.dependency-management[io.spring.depende
 
 ## 发布应用
 
-> 原文：[`gradle-plugin:publishing`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/publishing.adoc)
+> 原文：[`gradle-plugin:publishing`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/publishing.adoc)
 
 ### 概述
 
 ## 与其他插件协作
 
-> 原文：[`gradle-plugin:reacting`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/reacting.adoc)
+> 原文：[`gradle-plugin:reacting`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/reacting.adoc)
 
 ### 概述
 
@@ -740,7 +956,7 @@ Infra 插件默认自动应用 io.spring.dependency-management[io.spring.depende
 
 ## 使用 Gradle 运行应用
 
-> 原文：[`gradle-plugin:running`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/running.adoc)
+> 原文：[`gradle-plugin:running`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/running.adoc)
 
 ### 概述
 

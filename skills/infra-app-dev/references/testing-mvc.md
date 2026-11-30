@@ -24,19 +24,19 @@ MockMvc 服务端配置、请求执行与断言、WebTestClient。
 
 ## MockMvc
 
-> 原文：[`testing/mvc-test-framework`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework.adoc)
+> 原文：[`testing/mvc-test-framework`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework.adoc)
 
 ### 概述
 
-Web MVC Test 框架，也被称为 MockMvc，为测试 Infra MVC 应用程序提供支持。它执行完整的 Web MVC 请求处理，但是通过 mock 请求和响应对象，而不是通过运行中的服务器。 MockMvc 可以单独用于执行请求和验证响应。它也可以通过 WebTestClient 使用，其中 MockMvc 作为服务器插入以处理请求。WebTestClient 的优势在于可以选择使用更高级别的对象而不是原始数据，以及能够切换到针对实时服务器的完整端到端 HTTP 测试并使用相同的测试 API。
+Web MVC Test 框架，也被称为 MockMvc，为测试 Infra MVC 应用程序提供支持。它执行完整的 Web MVC 请求处理，但是通过 mock 请求和响应对象，而不是通过运行中的服务器。 可以直接使用 MockMvc 发起请求并验证响应，也可以使用 MockMvcTester 编写 AssertJ 断言。 WebTestClient 也可以把 MockMvc 用作请求处理后端； 如果需要针对运行中的服务器进行端到端 HTTP 测试，可以切换后端并保留同一套 WebTestClient API。
 
 ## 异步请求
 
-> 原文：[`testing/mvc-test-framework/async-requests`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/async-requests.adoc)
+> 原文：[`testing/mvc-test-framework/async-requests`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/async-requests.adoc)
 
 ### 概述
 
-本节展示了如何单独使用 MockMvc 测试异步请求处理。 如果通过 WebTestClient 使用 MockMvc，则无需执行任何特殊操作即可使异步请求工作，因为 WebTestClient 会自动执行本节中描述的操作。 Servlet 异步请求（在 Web MVC 中受支持）的工作原理是退出 Servlet 容器线程并允许应用程序异步计算响应，之后进行异步分派以在 Servlet 容器线程上完成处理。 在 Web MVC Test 中，可以通过首先断言生成的异步值，然后手动执行异步分派，最后验证响应来测试异步请求。 下面是一个针对返回 DeferredResult、Callable 或响应式类型（如 Reactor Mono）的控制器方法的示例测试：
+本节展示了如何单独使用 MockMvc 测试异步请求处理。 如果通过 WebTestClient 使用 MockMvc，则无需执行任何特殊操作即可使异步请求工作，因为 WebTestClient 会自动执行本节中描述的操作。 Web MVC 异步处理会在应用程序生成结果期间保持响应打开。结果就绪后，Netty 在原有的 ServerHttpExchange 上恢复处理。MockMvc 的 asyncDispatch(...) 采用同样的流程，不会再次执行请求过滤器链。 在 Web MVC Test 中，可以通过首先断言生成的异步值，然后手动执行异步分派，最后验证响应来测试异步请求。 下面是一个针对返回 DeferredResult、Callable 或响应式类型（如 Reactor Mono）的控制器方法的示例测试：
 
 ```java
 // MockMvcRequestBuilders.* 和 MockMvcResultMatchers.* 的静态导入
@@ -57,7 +57,7 @@ void test() throws Exception {
 
 ## 定义期望
 
-> 原文：[`testing/mvc-test-framework/server-defining-expectations`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-defining-expectations.adoc)
+> 原文：[`testing/mvc-test-framework/server-defining-expectations`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-defining-expectations.adoc)
 
 ### 概述
 
@@ -70,11 +70,11 @@ mockMvc.perform(get("/accounts/1")).andExpect(status().isOk());
 
 ## Filter 注册
 
-> 原文：[`testing/mvc-test-framework/server-filters`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-filters.adoc)
+> 原文：[`testing/mvc-test-framework/server-filters`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-filters.adoc)
 
 ### 概述
 
-当设置 MockMvc 实例时，你可以注册一个或多个 Servlet Filter 实例，如下例所示：
+当设置 MockMvc 实例时，你可以注册一个或多个 Filter 实例，如下例所示：
 
 ```java
 	mockMvc = standaloneSetup(new PersonController()).addFilters(new CharacterEncodingFilter()).build();
@@ -82,7 +82,7 @@ mockMvc.perform(get("/accounts/1")).andExpect(status().isOk());
 
 ## 执行请求
 
-> 原文：[`testing/mvc-test-framework/server-performing-requests`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-performing-requests.adoc)
+> 原文：[`testing/mvc-test-framework/server-performing-requests`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-performing-requests.adoc)
 
 ### 概述
 
@@ -96,7 +96,7 @@ mockMvc.perform(post("/hotels/{id}", 42).accept(MediaType.APPLICATION_JSON));
 
 ## 更多示例
 
-> 原文：[`testing/mvc-test-framework/server-resources`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-resources.adoc)
+> 原文：[`testing/mvc-test-framework/server-resources`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-resources.adoc)
 
 ### 概述
 
@@ -104,7 +104,7 @@ mockMvc.perform(post("/hotels/{id}", 42).accept(MediaType.APPLICATION_JSON));
 
 ## 设置选择
 
-> 原文：[`testing/mvc-test-framework/server-setup-options`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-setup-options.adoc)
+> 原文：[`testing/mvc-test-framework/server-setup-options`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-setup-options.adoc)
 
 ### 概述
 
@@ -125,9 +125,44 @@ class MyWebTests {
 }
 ```
 
+#### 使用 MockMvcTester 编写 AssertJ 断言
+
+MockMvcTester 使用同一套 MockMvc 请求处理机制，提供 AssertJ 风格的断言。以下独立测试验证控制器的响应状态和文本：
+
+```java
+import org.junit.jupiter.api.Test;
+
+import infra.test.web.mock.assertj.MockMvcTester;
+import infra.web.annotation.GET;
+import infra.web.annotation.RestController;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+class GreetingTests {
+
+  private final MockMvcTester mvc = MockMvcTester.of(new GreetingController());
+
+  @Test
+  void greeting() {
+    assertThat(mvc.get().uri("/greet"))
+        .hasStatusOk()
+        .hasBodyTextEqualTo("Hello");
+  }
+
+  @RestController
+  static class GreetingController {
+
+    @GET("/greet")
+    public String greet() {
+      return "Hello";
+    }
+  }
+}
+```
+
 ## 设置特性
 
-> 原文：[`testing/mvc-test-framework/server-setup-steps`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-setup-steps.adoc)
+> 原文：[`testing/mvc-test-framework/server-setup-steps`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-setup-steps.adoc)
 
 ### 概述
 
@@ -145,7 +180,7 @@ MockMvc mockMvc = standaloneSetup(new MusicController())
 
 ## 静态导入
 
-> 原文：[`testing/mvc-test-framework/server-static-imports`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-static-imports.adoc)
+> 原文：[`testing/mvc-test-framework/server-static-imports`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server-static-imports.adoc)
 
 ### 概述
 
@@ -153,7 +188,7 @@ MockMvc mockMvc = standaloneSetup(new MusicController())
 
 ## 概述
 
-> 原文：[`testing/mvc-test-framework/server`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server.adoc)
+> 原文：[`testing/mvc-test-framework/server`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/server.adoc)
 
 ### 概述
 
@@ -161,7 +196,7 @@ MockMvc mockMvc = standaloneSetup(new MusicController())
 
 ## MockMvc 与端到端测试
 
-> 原文：[`testing/mvc-test-framework/vs-end-to-end-integration-tests`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/vs-end-to-end-integration-tests.adoc)
+> 原文：[`testing/mvc-test-framework/vs-end-to-end-integration-tests`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/vs-end-to-end-integration-tests.adoc)
 
 ### 概述
 
@@ -169,7 +204,7 @@ MockMvc 建立在来自 infra-test 模块的 Mock API mock 实现之上，不依
 
 ## 流式响应
 
-> 原文：[`testing/mvc-test-framework/vs-streaming-response`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/vs-streaming-response.adoc)
+> 原文：[`testing/mvc-test-framework/vs-streaming-response`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/mvc-test-framework/vs-streaming-response.adoc)
 
 ### 概述
 
@@ -197,7 +232,7 @@ StepVerifier.create(exchangeResult.getResponseBody())
 
 ## WebTestClient
 
-> 原文：[`testing/webtestclient`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/webtestclient.adoc)
+> 原文：[`testing/webtestclient`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/webtestclient.adoc)
 
 ### 概述
 

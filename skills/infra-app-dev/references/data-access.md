@@ -25,7 +25,7 @@ JdbcTemplate、行映射、参数处理、嵌入式数据库、DAO 支持。
 
 ## 使用 JDBC 进行数据访问
 
-> 原文：[`data-access/jdbc`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc.adoc)
+> 原文：[`data-access/jdbc`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc.adoc)
 
 ### 概述
 
@@ -33,7 +33,7 @@ TODAY Framework JDBC 抽象提供的价值或许最好通过下表列出的操�
 
 ## JDBC 批量操作
 
-> 原文：[`data-access/jdbc/advanced`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/advanced.adoc)
+> 原文：[`data-access/jdbc/advanced`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/advanced.adoc)
 
 ### 概述
 
@@ -101,7 +101,7 @@ public class JdbcActorDao implements ActorDao {
 
 ## 选择 JDBC 数据库访问方式
 
-> 原文：[`data-access/jdbc/choose-style`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/choose-style.adoc)
+> 原文：[`data-access/jdbc/choose-style`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/choose-style.adoc)
 
 ### 概述
 
@@ -109,7 +109,7 @@ public class JdbcActorDao implements ActorDao {
 
 ## 控制数据库连接
 
-> 原文：[`data-access/jdbc/connections`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/connections.adoc)
+> 原文：[`data-access/jdbc/connections`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/connections.adoc)
 
 ### 概述
 
@@ -138,7 +138,7 @@ class DriverManagerDataSourceConfiguration {
 
 ## 使用 JDBC 核心类控制基本 JDBC 处理和错误处理
 
-> 原文：[`data-access/jdbc/core`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/core.adoc)
+> 原文：[`data-access/jdbc/core`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/core.adoc)
 
 ### 概述
 
@@ -199,7 +199,7 @@ update() 便捷方法支持检索由数据库生成的主键。此支持是 JDBC
 
 ## 嵌入式数据库支持
 
-> 原文：[`data-access/jdbc/embedded-database-support`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/embedded-database-support.adoc)
+> 原文：[`data-access/jdbc/embedded-database-support`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/embedded-database-support.adoc)
 
 ### 概述
 
@@ -260,7 +260,7 @@ public class DataSourceConfig {
 
 ## 初始化 DataSource
 
-> 原文：[`data-access/jdbc/initializing-datasource`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/initializing-datasource.adoc)
+> 原文：[`data-access/jdbc/initializing-datasource`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/initializing-datasource.adoc)
 
 ### 概述
 
@@ -279,7 +279,7 @@ infra.jdbc.datasource.init 包提供了对初始化现有 DataSource 的支持�
 
 ## 将 JDBC 操作建模为 Java 对象
 
-> 原文：[`data-access/jdbc/object`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/object.adoc)
+> 原文：[`data-access/jdbc/object`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/object.adoc)
 
 ### 概述
 
@@ -346,7 +346,7 @@ StoredProcedure 类是 RDBMS 存储过程的对象抽象的 abstract 超类。 �
 
 ## 包层次结构
 
-> 原文：[`data-access/jdbc/packages`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/packages.adoc)
+> 原文：[`data-access/jdbc/packages`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/packages.adoc)
 
 ### 概述
 
@@ -354,7 +354,7 @@ TODAY Framework 的 JDBC 抽象框架由四个不同的包组成：
 
 ## 参数和数据值处理的常见问题
 
-> 原文：[`data-access/jdbc/parameter-handling`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/parameter-handling.adoc)
+> 原文：[`data-access/jdbc/parameter-handling`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/parameter-handling.adoc)
 
 ### 概述
 
@@ -411,7 +411,7 @@ public class TestItemStoredProcedure extends StoredProcedure {
 
 ## 使用 SimpleJdbc 类简化 JDBC 操作
 
-> 原文：[`data-access/jdbc/simple`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/simple.adoc)
+> 原文：[`data-access/jdbc/simple`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/jdbc/simple.adoc)
 
 ### 概述
 
@@ -499,7 +499,7 @@ SimpleJdbcCall 类利用数据库中的元数据来查找 in 和 out 参数的�
 
 ## DAO 支持
 
-> 原文：[`data-access/dao`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/dao.adoc)
+> 原文：[`data-access/dao`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/dao.adoc)
 
 ### 概述
 
@@ -518,7 +518,7 @@ public class SomeMovieFinder implements MovieFinder {
 
 ## 使用 Object-XML 映射器编组 XML
 
-> 原文：[`data-access/oxm`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/oxm.adoc)
+> 原文：[`data-access/oxm`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/oxm.adoc)
 
 ### 概述
 
@@ -580,7 +580,7 @@ XStreamMarshaller 不需要任何配置，可以直接在应用程序上下文�
 
 ## 附录
 
-> 原文：[`data-access/appendix`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/appendix.adoc)
+> 原文：[`data-access/appendix`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/appendix.adoc)
 
 ### 概述
 

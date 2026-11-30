@@ -37,7 +37,7 @@ REST 客户端、缓存、调度、邮件、JMX、动态语言。
 
 ## 集成
 
-> 原文：[`integration`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration.adoc)
+> 原文：[`integration`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration.adoc)
 
 ### 概述
 
@@ -45,7 +45,7 @@ REST 客户端、缓存、调度、邮件、JMX、动态语言。
 
 ## 附录
 
-> 原文：[`integration/appendix`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/appendix.adoc)
+> 原文：[`integration/appendix`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/appendix.adoc)
 
 ### 概述
 
@@ -97,7 +97,7 @@ jee 元素处理与 Jakarta EE (Enterprise Edition) 配置相关的问题， 例
 
 ## 缓存抽象
 
-> 原文：[`integration/cache`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/cache.adoc)
+> 原文：[`integration/cache`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/cache.adoc)
 
 ### 概述
 
@@ -105,7 +105,7 @@ jee 元素处理与 Jakarta EE (Enterprise Edition) 配置相关的问题， 例
 
 ## 基于注解的声明式缓存
 
-> 原文：[`integration/cache/annotations`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/cache/annotations.adoc)
+> 原文：[`integration/cache/annotations`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/cache/annotations.adoc)
 
 ### 概述
 
@@ -171,7 +171,7 @@ public Book findBook(ISBN isbn, boolean checkWarehouse, boolean includeUsed);
 
 ## 基于 XML 的声明式缓存
 
-> 原文：[`integration/cache/declarative-xml`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/cache/declarative-xml.adoc)
+> 原文：[`integration/cache/declarative-xml`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/cache/declarative-xml.adoc)
 
 ### 概述
 
@@ -179,7 +179,7 @@ public Book findBook(ISBN isbn, boolean checkWarehouse, boolean includeUsed);
 
 ## JCache (JSR-107) 注解
 
-> 原文：[`integration/cache/jsr-107`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/cache/jsr-107.adoc)
+> 原文：[`integration/cache/jsr-107`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/cache/jsr-107.adoc)
 
 ### 概述
 
@@ -196,7 +196,7 @@ public Book findBook(ISBN isbn, boolean checkWarehouse, boolean includeUsed);
 
 ## 插入不同的后端缓存
 
-> 原文：[`integration/cache/plug`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/cache/plug.adoc)
+> 原文：[`integration/cache/plug`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/cache/plug.adoc)
 
 ### 概述
 
@@ -204,7 +204,7 @@ public Book findBook(ISBN isbn, boolean checkWarehouse, boolean includeUsed);
 
 ## 如何设置 TTL/TTI/驱逐策略/XXX 功能？
 
-> 原文：[`integration/cache/specific-config`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/cache/specific-config.adoc)
+> 原文：[`integration/cache/specific-config`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/cache/specific-config.adoc)
 
 ### 概述
 
@@ -212,7 +212,7 @@ public Book findBook(ISBN isbn, boolean checkWarehouse, boolean includeUsed);
 
 ## 配置缓存存储
 
-> 原文：[`integration/cache/store-configuration`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/cache/store-configuration.adoc)
+> 原文：[`integration/cache/store-configuration`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/cache/store-configuration.adoc)
 
 ### 概述
 
@@ -253,7 +253,7 @@ Infra 缓存抽象也可以使用符合 JSR-107 标准的缓存。JCache 实现�
 
 ## 理解缓存抽象
 
-> 原文：[`integration/cache/strategies`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/cache/strategies.adoc)
+> 原文：[`integration/cache/strategies`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/cache/strategies.adoc)
 
 ### 概述
 
@@ -261,7 +261,7 @@ Infra 缓存抽象也可以使用符合 JSR-107 标准的缓存。JCache 实现�
 
 ## CDS
 
-> 原文：[`integration/cds`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/cds.adoc)
+> 原文：[`integration/cds`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/cds.adoc)
 
 ### 概述
 
@@ -288,7 +288,7 @@ Infra 缓存抽象也可以使用符合 JSR-107 标准的缓存。JCache 实现�
 
 ## JVM 检查点恢复
 
-> 原文：[`integration/checkpoint-restore`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/checkpoint-restore.adoc)
+> 原文：[`integration/checkpoint-restore`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/checkpoint-restore.adoc)
 
 ### 概述
 
@@ -296,7 +296,7 @@ TODAY Framework 与 Project CRaC 实现的检查点/恢复集成，以允许实�
 
 ## 电子邮件
 
-> 原文：[`integration/email`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/email.adoc)
+> 原文：[`integration/email`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/email.adoc)
 
 ### 概述
 
@@ -380,7 +380,7 @@ public class SimpleOrderManager implements OrderManager {
 
 ## JMX
 
-> 原文：[`integration/jmx`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/jmx.adoc)
+> 原文：[`integration/jmx`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/jmx.adoc)
 
 ### 概述
 
@@ -388,7 +388,7 @@ Infra 中的 JMX (Java Management Extensions) 支持提供的功能使您可以�
 
 ## 将您的 Bean 导出到 JMX
 
-> 原文：[`integration/jmx/exporting`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/jmx/exporting.adoc)
+> 原文：[`integration/jmx/exporting`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/jmx/exporting.adoc)
 
 ### 概述
 
@@ -473,7 +473,7 @@ public class JmxTestBean implements IJmxTestBean {
 
 ## 控制 Bean 的管理接口
 
-> 原文：[`integration/jmx/interface`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/jmx/interface.adoc)
+> 原文：[`integration/jmx/interface`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/jmx/interface.adoc)
 
 ### 概述
 
@@ -579,7 +579,7 @@ MethodNameBasedMBeanInfoAssembler 允许您指定作为属性和操作公开给 
 
 ## 使用 JSR-160 连接器
 
-> 原文：[`integration/jmx/jsr160`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/jmx/jsr160.adoc)
+> 原文：[`integration/jmx/jsr160`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/jmx/jsr160.adoc)
 
 ### 概述
 
@@ -609,7 +609,7 @@ JSR-160 允许扩展客户端和服务器之间的通信方式。前面部分中
 
 ## 控制 Bean 的 ObjectName 实例
 
-> 原文：[`integration/jmx/naming`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/jmx/naming.adoc)
+> 原文：[`integration/jmx/naming`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/jmx/naming.adoc)
 
 ### 概述
 
@@ -687,7 +687,7 @@ MetadataNamingStrategy 使用每个 bean 上 ManagedResource 属性的 objectNam
 
 ## 通知
 
-> 原文：[`integration/jmx/notifications`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/jmx/notifications.adoc)
+> 原文：[`integration/jmx/notifications`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/jmx/notifications.adoc)
 
 ### 概述
 
@@ -759,7 +759,7 @@ public class JmxTestBean implements IJmxTestBean, NotificationPublisherAware {
 
 ## 通过代理访问 MBean
 
-> 原文：[`integration/jmx/proxy`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/jmx/proxy.adoc)
+> 原文：[`integration/jmx/proxy`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/jmx/proxy.adoc)
 
 ### 概述
 
@@ -774,7 +774,7 @@ Infra JMX 允许您创建代理，将调用重新路由到在本地或远程 MBe
 
 ## 更多资源
 
-> 原文：[`integration/jmx/resources`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/jmx/resources.adoc)
+> 原文：[`integration/jmx/resources`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/jmx/resources.adoc)
 
 ### 概述
 
@@ -782,7 +782,7 @@ Infra JMX 允许您创建代理，将调用重新路由到在本地或远程 MBe
 
 ## REST 客户端
 
-> 原文：[`integration/rest-clients`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/rest-clients.adoc)
+> 原文：[`integration/rest-clients`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/rest-clients.adoc)
 
 ### 概述
 
@@ -848,7 +848,7 @@ TODAY Framework 允许您将 HTTP 服务定义为具有 @HttpExchange 方法的 
 
 ## 任务执行与调度
 
-> 原文：[`integration/scheduling`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/scheduling.adoc)
+> 原文：[`integration/scheduling`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/integration/scheduling.adoc)
 
 ### 概述
 
@@ -968,13 +968,13 @@ Quartz JobDetail 对象包含运行作业所需的所有信息。 Infra 提供�
 
 ## 语言支持
 
-> 原文：[`languages`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/languages.adoc)
+> 原文：[`languages`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/languages.adoc)
 
 ### 概述
 
 ## 动态语言支持
 
-> 原文：[`languages/dynamic`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/languages/dynamic.adoc)
+> 原文：[`languages/dynamic`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/languages/dynamic.adoc)
 
 ### 概述
 
@@ -1052,7 +1052,7 @@ Infra XML 配置中的 lang 元素用于将以动态语言（如 Groovy 或 Bean
 
 ## Apache Groovy
 
-> 原文：[`languages/groovy`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/languages/groovy.adoc)
+> 原文：[`languages/groovy`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/languages/groovy.adoc)
 
 ### 概述
 

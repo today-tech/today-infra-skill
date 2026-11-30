@@ -69,7 +69,7 @@
 
 ## 注解
 
-> 原文：[`testing/annotations`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations.adoc)
+> 原文：[`testing/annotations`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations.adoc)
 
 ### 概述
 
@@ -77,7 +77,7 @@
 
 ## Infra 测试注解
 
-> 原文：[`testing/annotations/integration-infra`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra.adoc)
+> 原文：[`testing/annotations/integration-infra`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra.adoc)
 
 ### 概述
 
@@ -85,7 +85,7 @@ TODAY Framework 提供了以下特定于 Infra 的注解集，您可以将它们
 
 ## @ActiveProfiles
 
-> 原文：[`testing/annotations/integration-infra/annotation-activeprofiles`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-activeprofiles.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-activeprofiles`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-activeprofiles.adoc)
 
 ### 概述
 
@@ -101,7 +101,7 @@ class DeveloperTests {
 
 ## @AfterTransaction
 
-> 原文：[`testing/annotations/integration-infra/annotation-aftertransaction`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-aftertransaction.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-aftertransaction`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-aftertransaction.adoc)
 
 ### 概述
 
@@ -116,7 +116,7 @@ void afterTransaction() {
 
 ## 测试中的 Bean 覆盖
 
-> 原文：[`testing/annotations/integration-infra/annotation-beanoverriding`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-beanoverriding.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-beanoverriding`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-beanoverriding.adoc)
 
 ### 概述
 
@@ -165,7 +165,7 @@ class OverrideBeanTests {
 
 ## @BeforeTransaction
 
-> 原文：[`testing/annotations/integration-infra/annotation-beforetransaction`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-beforetransaction.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-beforetransaction`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-beforetransaction.adoc)
 
 ### 概述
 
@@ -180,7 +180,7 @@ void beforeTransaction() {
 
 ## @BootstrapWith
 
-> 原文：[`testing/annotations/integration-infra/annotation-bootstrapwith`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-bootstrapwith.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-bootstrapwith`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-bootstrapwith.adoc)
 
 ### 概述
 
@@ -188,7 +188,7 @@ void beforeTransaction() {
 
 ## @Commit
 
-> 原文：[`testing/annotations/integration-infra/annotation-commit`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-commit.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-commit`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-commit.adoc)
 
 ### 概述
 
@@ -204,7 +204,7 @@ void testProcessWithoutRollback() {
 
 ## @ContextConfiguration
 
-> 原文：[`testing/annotations/integration-infra/annotation-contextconfiguration`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-contextconfiguration.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-contextconfiguration`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-contextconfiguration.adoc)
 
 ### 概述
 
@@ -219,7 +219,7 @@ class XmlApplicationContextTests {
 
 ## @ContextCustomizerFactories
 
-> 原文：[`testing/annotations/integration-infra/annotation-contextcustomizerfactories`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-contextcustomizerfactories.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-contextcustomizerfactories`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-contextcustomizerfactories.adoc)
 
 ### 概述
 
@@ -235,7 +235,7 @@ class CustomContextCustomizerFactoryTests {
 
 ## @ContextHierarchy
 
-> 原文：[`testing/annotations/integration-infra/annotation-contexthierarchy`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-contexthierarchy.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-contexthierarchy`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-contexthierarchy.adoc)
 
 ### 概述
 
@@ -253,7 +253,7 @@ class ContextHierarchyTests {
 
 ## @DirtiesContext
 
-> 原文：[`testing/annotations/integration-infra/annotation-dirtiescontext`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-dirtiescontext.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-dirtiescontext`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-dirtiescontext.adoc)
 
 ### 概述
 
@@ -268,7 +268,7 @@ class FreshContextTests {
 
 ## @DisabledInAotMode
 
-> 原文：[`testing/annotations/integration-infra/annotation-disabledinaotmode`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-disabledinaotmode.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-disabledinaotmode`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-disabledinaotmode.adoc)
 
 ### 概述
 
@@ -276,7 +276,7 @@ class FreshContextTests {
 
 ## @DynamicPropertySource
 
-> 原文：[`testing/annotations/integration-infra/annotation-dynamicpropertysource`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-dynamicpropertysource.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-dynamicpropertysource`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-dynamicpropertysource.adoc)
 
 ### 概述
 
@@ -299,7 +299,7 @@ class MyIntegrationTests {
 
 ## @RecordApplicationEvents
 
-> 原文：[`testing/annotations/integration-infra/annotation-recordapplicationevents`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-recordapplicationevents.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-recordapplicationevents`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-recordapplicationevents.adoc)
 
 ### 概述
 
@@ -307,7 +307,7 @@ class MyIntegrationTests {
 
 ## @Rollback
 
-> 原文：[`testing/annotations/integration-infra/annotation-rollback`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-rollback.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-rollback`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-rollback.adoc)
 
 ### 概述
 
@@ -323,7 +323,7 @@ void testProcessWithoutRollback() {
 
 ## @Sql
 
-> 原文：[`testing/annotations/integration-infra/annotation-sql`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-sql.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-sql`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-sql.adoc)
 
 ### 概述
 
@@ -339,7 +339,7 @@ void userTest() {
 
 ## @SqlConfig
 
-> 原文：[`testing/annotations/integration-infra/annotation-sqlconfig`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-sqlconfig.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-sqlconfig`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-sqlconfig.adoc)
 
 ### 概述
 
@@ -358,7 +358,7 @@ void userTest() {
 
 ## @SqlGroup
 
-> 原文：[`testing/annotations/integration-infra/annotation-sqlgroup`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-sqlgroup.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-sqlgroup`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-sqlgroup.adoc)
 
 ### 概述
 
@@ -377,7 +377,7 @@ void userTest() {
 
 ## @SqlMergeMode
 
-> 原文：[`testing/annotations/integration-infra/annotation-sqlmergemode`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-sqlmergemode.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-sqlmergemode`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-sqlmergemode.adoc)
 
 ### 概述
 
@@ -399,7 +399,7 @@ class UserTests {
 
 ## @TestExecutionListeners
 
-> 原文：[`testing/annotations/integration-infra/annotation-testexecutionlisteners`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-testexecutionlisteners.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-testexecutionlisteners`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-testexecutionlisteners.adoc)
 
 ### 概述
 
@@ -415,7 +415,7 @@ class CustomTestExecutionListenerTests {
 
 ## @TestPropertySource
 
-> 原文：[`testing/annotations/integration-infra/annotation-testpropertysource`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-testpropertysource.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-testpropertysource`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-testpropertysource.adoc)
 
 ### 概述
 
@@ -431,7 +431,7 @@ class MyIntegrationTests {
 
 ## @WebAppConfiguration
 
-> 原文：[`testing/annotations/integration-infra/annotation-webappconfiguration`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-webappconfiguration.adoc)
+> 原文：[`testing/annotations/integration-infra/annotation-webappconfiguration`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-infra/annotation-webappconfiguration.adoc)
 
 ### 概述
 
@@ -447,7 +447,7 @@ class WebAppTests {
 
 ## Infra JUnit Jupiter 测试注解
 
-> 原文：[`testing/annotations/integration-junit-jupiter`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-junit-jupiter.adoc)
+> 原文：[`testing/annotations/integration-junit-jupiter`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-junit-jupiter.adoc)
 
 ### 概述
 
@@ -477,7 +477,7 @@ class ConfigurationClassJUnitJupiterInfraWebTests {
 
 ## Infra JUnit 4 测试注解
 
-> 原文：[`testing/annotations/integration-junit4`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-junit4.adoc)
+> 原文：[`testing/annotations/integration-junit4`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-junit4.adoc)
 
 ### 概述
 
@@ -516,7 +516,7 @@ public class CustomProfileValueSourceTests {
 
 ## 测试的元注解支持
 
-> 原文：[`testing/annotations/integration-meta`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-meta.adoc)
+> 原文：[`testing/annotations/integration-meta`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-meta.adoc)
 
 ### 概述
 
@@ -538,7 +538,7 @@ public class CustomProfileValueSourceTests {
 
 ## 标准注解支持
 
-> 原文：[`testing/annotations/integration-standard`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-standard.adoc)
+> 原文：[`testing/annotations/integration-standard`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/annotations/integration-standard.adoc)
 
 ### 概述
 
@@ -546,7 +546,7 @@ public class CustomProfileValueSourceTests {
 
 ## Infra TestContext Framework
 
-> 原文：[`testing/testcontext-framework`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework.adoc)
+> 原文：[`testing/testcontext-framework`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework.adoc)
 
 ### 概述
 
@@ -554,7 +554,7 @@ Infra TestContext Framework（位于 infra.test.context 包中）提供了通用
 
 ## 测试的提前编译（AOT）支持
 
-> 原文：[`testing/testcontext-framework/aot`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/aot.adoc)
+> 原文：[`testing/testcontext-framework/aot`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/aot.adoc)
 
 ### 概述
 
@@ -562,7 +562,7 @@ Infra TestContext Framework（位于 infra.test.context 包中）提供了通用
 
 ## 应用程序事件
 
-> 原文：[`testing/testcontext-framework/application-events`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/application-events.adoc)
+> 原文：[`testing/testcontext-framework/application-events`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/application-events.adoc)
 
 ### 概述
 
@@ -592,7 +592,7 @@ class OrderServiceTests {
 
 ## 引导 TestContext 框架
 
-> 原文：[`testing/testcontext-framework/bootstrapping`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/bootstrapping.adoc)
+> 原文：[`testing/testcontext-framework/bootstrapping`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/bootstrapping.adoc)
 
 ### 概述
 
@@ -600,7 +600,7 @@ Infra TestContext 框架内部的默认配置足以满足所有常见用例。 �
 
 ## 上下文管理
 
-> 原文：[`testing/testcontext-framework/ctx-management`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management.adoc)
+> 原文：[`testing/testcontext-framework/ctx-management`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management.adoc)
 
 ### 概述
 
@@ -618,7 +618,7 @@ class MyTest {
 
 ## 上下文缓存
 
-> 原文：[`testing/testcontext-framework/ctx-management/caching`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/caching.adoc)
+> 原文：[`testing/testcontext-framework/ctx-management/caching`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/caching.adoc)
 
 ### 概述
 
@@ -626,7 +626,7 @@ class MyTest {
 
 ## 使用上下文自定义器进行上下文配置
 
-> 原文：[`testing/testcontext-framework/ctx-management/context-customizers`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/context-customizers.adoc)
+> 原文：[`testing/testcontext-framework/ctx-management/context-customizers`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/context-customizers.adoc)
 
 ### 概述
 
@@ -634,7 +634,7 @@ ContextCustomizer 负责在 bean 定义加载到上下文中之后但在上下�
 
 ## 默认上下文配置
 
-> 原文：[`testing/testcontext-framework/ctx-management/default-config`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/default-config.adoc)
+> 原文：[`testing/testcontext-framework/ctx-management/default-config`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/default-config.adoc)
 
 ### 概述
 
@@ -642,7 +642,7 @@ ContextCustomizer 负责在 bean 定义加载到上下文中之后但在上下�
 
 ## 使用动态属性源进行上下文配置
 
-> 原文：[`testing/testcontext-framework/ctx-management/dynamic-property-sources`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/dynamic-property-sources.adoc)
+> 原文：[`testing/testcontext-framework/ctx-management/dynamic-property-sources`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/dynamic-property-sources.adoc)
 
 ### 概述
 
@@ -670,7 +670,7 @@ class ExampleIntegrationTests {
 
 ## 使用环境配置文件进行上下文配置
 
-> 原文：[`testing/testcontext-framework/ctx-management/env-profiles`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/env-profiles.adoc)
+> 原文：[`testing/testcontext-framework/ctx-management/env-profiles`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/env-profiles.adoc)
 
 ### 概述
 
@@ -723,7 +723,7 @@ TODAY Framework 对环境和配置文件（又名 "bean 定义配置文件"）�
 
 ## 上下文失败阈值
 
-> 原文：[`testing/testcontext-framework/ctx-management/failure-threshold`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/failure-threshold.adoc)
+> 原文：[`testing/testcontext-framework/ctx-management/failure-threshold`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/failure-threshold.adoc)
 
 ### 概述
 
@@ -731,7 +731,7 @@ TODAY Framework 对环境和配置文件（又名 "bean 定义配置文件"）�
 
 ## 使用 Groovy 脚本进行上下文配置
 
-> 原文：[`testing/testcontext-framework/ctx-management/groovy`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/groovy.adoc)
+> 原文：[`testing/testcontext-framework/ctx-management/groovy`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/groovy.adoc)
 
 ### 概述
 
@@ -749,7 +749,7 @@ class MyTest {
 
 ## 上下文层级结构
 
-> 原文：[`testing/testcontext-framework/ctx-management/hierarchies`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/hierarchies.adoc)
+> 原文：[`testing/testcontext-framework/ctx-management/hierarchies`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/hierarchies.adoc)
 
 ### 概述
 
@@ -773,7 +773,7 @@ class ControllerIntegrationTests {
 
 ## 上下文配置继承
 
-> 原文：[`testing/testcontext-framework/ctx-management/inheritance`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/inheritance.adoc)
+> 原文：[`testing/testcontext-framework/ctx-management/inheritance`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/inheritance.adoc)
 
 ### 概述
 
@@ -797,7 +797,7 @@ class ExtendedTest extends BaseTest {
 
 ## 使用上下文初始化器进行上下文配置
 
-> 原文：[`testing/testcontext-framework/ctx-management/initializers`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/initializers.adoc)
+> 原文：[`testing/testcontext-framework/ctx-management/initializers`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/initializers.adoc)
 
 ### 概述
 
@@ -817,7 +817,7 @@ class MyTest {
 
 ## 使用组件类进行上下文配置
 
-> 原文：[`testing/testcontext-framework/ctx-management/javaconfig`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/javaconfig.adoc)
+> 原文：[`testing/testcontext-framework/ctx-management/javaconfig`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/javaconfig.adoc)
 
 ### 概述
 
@@ -834,7 +834,7 @@ class MyTest {
 
 ## 混合使用组件类、XML 和 Groovy 脚本
 
-> 原文：[`testing/testcontext-framework/ctx-management/mixed-config`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/mixed-config.adoc)
+> 原文：[`testing/testcontext-framework/ctx-management/mixed-config`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/mixed-config.adoc)
 
 ### 概述
 
@@ -842,7 +842,7 @@ class MyTest {
 
 ## 使用测试属性源进行上下文配置
 
-> 原文：[`testing/testcontext-framework/ctx-management/property-sources`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/property-sources.adoc)
+> 原文：[`testing/testcontext-framework/ctx-management/property-sources`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/property-sources.adoc)
 
 ### 概述
 
@@ -881,11 +881,11 @@ class MyIntegrationTests {
 
 ## 使用 Web Mocks
 
-> 原文：[`testing/testcontext-framework/ctx-management/web-mocks`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/web-mocks.adoc)
+> 原文：[`testing/testcontext-framework/ctx-management/web-mocks`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/web-mocks.adoc)
 
 ### 概述
 
-为了提供全面的 Web 测试支持，TestContext 框架具有默认启用的 WebMockTestExecutionListener。 当针对 GenericMockWebApplicationContext 进行测试时，此 TestExecutionListener 在每个测试方法之前使用 Infra Web 的 HttpContextHolder 设置默认的线程本地状态 创建 MockRequest、MockResponse 和 MockHttpContext。 WebMockTestExecutionListener 还确保可以将 MockResponse 和 MockHttpContext 注入到测试实例中，并且一旦测试完成，它就会清理线程本地状态。 一旦为测试加载了 GenericMockWebApplicationContext，你可能会发现你需要与 Web mock 进行交
+为了提供全面的 Web 测试支持，TestContext 框架具有默认启用的 WebMockTestExecutionListener。 当针对 GenericMockWebApplicationContext 进行测试时，此 TestExecutionListener 在每个测试方法之前使用 Infra Web 的 HttpExchangeHolder 设置默认的线程本地状态 创建 MockRequest、MockResponse 和 MockServerHttpExchange。 WebMockTestExecutionListener 还确保可以将 MockResponse 和 MockServerHttpExchange 注入到测试实例中，并且一旦测试完成，它就会清理线程本地状态。 一旦为测试加载了 GenericMockWebApplicationContext，你可能会发现你需
 
 ```java
 @JUnitWebConfig
@@ -898,7 +898,7 @@ class WacTests {
   Session session;
 
   @Autowired
-  HttpContext request;
+  ServerHttpExchange exchange;
 
   //...
 }
@@ -906,7 +906,7 @@ class WacTests {
 
 ## 加载 GenericWebApplicationContext
 
-> 原文：[`testing/testcontext-framework/ctx-management/web`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/web.adoc)
+> 原文：[`testing/testcontext-framework/ctx-management/web`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/web.adoc)
 
 ### 概述
 
@@ -927,7 +927,7 @@ class WacTests {
 
 ## 使用 XML 资源进行上下文配置
 
-> 原文：[`testing/testcontext-framework/ctx-management/xml`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/xml.adoc)
+> 原文：[`testing/testcontext-framework/ctx-management/xml`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/xml.adoc)
 
 ### 概述
 
@@ -945,7 +945,7 @@ class MyTest {
 
 ## 执行 SQL 脚本
 
-> 原文：[`testing/testcontext-framework/executing-sql`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/executing-sql.adoc)
+> 原文：[`testing/testcontext-framework/executing-sql`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/executing-sql.adoc)
 
 ### 概述
 
@@ -1004,7 +1004,7 @@ class DatabaseTests {
 
 ## 测试夹具的依赖注入
 
-> 原文：[`testing/testcontext-framework/fixture-di`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/fixture-di.adoc)
+> 原文：[`testing/testcontext-framework/fixture-di`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/fixture-di.adoc)
 
 ### 概述
 
@@ -1030,7 +1030,7 @@ class HibernateTitleRepositoryTests {
 
 ## 关键抽象
 
-> 原文：[`testing/testcontext-framework/key-abstractions`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/key-abstractions.adoc)
+> 原文：[`testing/testcontext-framework/key-abstractions`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/key-abstractions.adoc)
 
 ### 概述
 
@@ -1038,7 +1038,7 @@ class HibernateTitleRepositoryTests {
 
 ## 并行测试执行
 
-> 原文：[`testing/testcontext-framework/parallel-test-execution`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/parallel-test-execution.adoc)
+> 原文：[`testing/testcontext-framework/parallel-test-execution`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/parallel-test-execution.adoc)
 
 ### 概述
 
@@ -1046,7 +1046,7 @@ TODAY Framework 5.0 引入了在使用 Infra TestContext 框架时在单个 JVM 
 
 ## TestContext 框架支持类
 
-> 原文：[`testing/testcontext-framework/support-classes`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/support-classes.adoc)
+> 原文：[`testing/testcontext-framework/support-classes`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/support-classes.adoc)
 
 ### 概述
 
@@ -1099,7 +1099,7 @@ Infra TestContext 框架 支持在 JUnit Jupiter 中的 @Nested 测试类上使�
 
 ## TestExecutionListener 配置
 
-> 原文：[`testing/testcontext-framework/tel-config`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/tel-config.adoc)
+> 原文：[`testing/testcontext-framework/tel-config`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/tel-config.adoc)
 
 ### 概述
 
@@ -1128,7 +1128,7 @@ class MyTest extends BaseTest {
 @ContextConfiguration
 @TestExecutionListeners({
   MyCustomTestExecutionListener.class,
-  ServletTestExecutionListener.class,
+  WebMockTestExecutionListener.class,
   DirtiesContextBeforeModesTestExecutionListener.class,
   DependencyInjectionTestExecutionListener.class,
   DirtiesContextTestExecutionListener.class,
@@ -1142,7 +1142,7 @@ class MyTest {
 
 ## 测试执行事件
 
-> 原文：[`testing/testcontext-framework/test-execution-events`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/test-execution-events.adoc)
+> 原文：[`testing/testcontext-framework/test-execution-events`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/test-execution-events.adoc)
 
 ### 概述
 
@@ -1150,7 +1150,7 @@ TODAY Framework 5.2 中引入的 EventPublishingTestExecutionListener 提供了�
 
 ## 事务管理
 
-> 原文：[`testing/testcontext-framework/tx`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/tx.adoc)
+> 原文：[`testing/testcontext-framework/tx`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/tx.adoc)
 
 ### 概述
 
@@ -1243,7 +1243,7 @@ public class ProgrammaticTransactionManagementTests extends
 
 ## 测试请求和会话作用域的 Bean
 
-> 原文：[`testing/testcontext-framework/web-scoped-beans`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/web-scoped-beans.adoc)
+> 原文：[`testing/testcontext-framework/web-scoped-beans`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/web-scoped-beans.adoc)
 
 ### 概述
 
@@ -1267,7 +1267,7 @@ Infra 自早期以来一直支持 请求和会话作用域的 Bean，您可以�
 
 ## 测试
 
-> 原文：[`testing`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing.adoc)
+> 原文：[`testing`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing.adoc)
 
 ### 概述
 

@@ -34,7 +34,7 @@ SpEL 表达式解析、求值上下文、运算符与集合投影。
 
 ## SpEL 表达式
 
-> 原文：[`core/expressions`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions.adoc)
+> 原文：[`core/expressions`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions.adoc)
 
 ### 概述
 
@@ -42,7 +42,7 @@ SpEL 表达式解析、求值上下文、运算符与集合投影。
 
 ## Bean 定义中的表达式
 
-> 原文：[`core/expressions/beandef`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/beandef.adoc)
+> 原文：[`core/expressions/beandef`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/beandef.adoc)
 
 ### 概述
 
@@ -66,7 +66,7 @@ public class FieldValueTestBean {
 
 ## 评估
 
-> 原文：[`core/expressions/evaluation`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/evaluation.adoc)
+> 原文：[`core/expressions/evaluation`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/evaluation.adoc)
 
 ### 概述
 
@@ -80,7 +80,7 @@ String message = (String) exp.getValue();
 
 ##### 类型转换
 
-默认情况下，SpEL 使用 Infra core 中可用的转换服务 (infra.core.conversion.ConversionService)。此转换服务附带了许多用于常见转换的内置转换器， 但也完全可扩展，以便你可以在类型之间添加自定义转换。此外，它还具有泛型感知能力。 这意味着，当你在表达式中使用泛型类型时，SpEL 会尝试转换以保持其遇到的任何对象的类型正确性。 这在实践中意味着什么？假设使用 setValue() 进行赋值来设置 List 属性。 该属性的类型实际上是 List<Boolean>。SpEL 认识到列表的元素在放入之前需要转换为 Boolean。 下例展示了如何做到这一点。
+默认情况下，SpEL 使用 Infra core 中可用的转换服务 (infra.core.conversion.ConversionService)。此转换服务附带了许多用于常见转换的内置转换器， 但也完全可扩展，以便你可以在类型之间添加自定义转换。此外，它还具有泛型感知能力。 这意味着，当你在表达式中使用泛型类型时，SpEL 会尝试转换以保持其遇到的任何对象的类型正确性。 NOTE: SimpleEvaluationContext 默认不支持反射类型转换，可以通过构建器的 withConverter(...) 增加转换器。 参见 <<expressions-evaluation-context-security,安全注意事项>>。 这在实践中意味着什么？假设使用 setValue() 进行赋值来设置 List 属性。 该属性的类型实际上是 List<Boolean>。SpEL 认识到列
 
 ```java
 class Simple {
@@ -114,7 +114,7 @@ Infra 提供了一个基本的 SpEL 表达式编译器。表达式通常是被�
 
 ## 示例中使用的类
 
-> 原文：[`core/expressions/example-classes`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/example-classes.adoc)
+> 原文：[`core/expressions/example-classes`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/example-classes.adoc)
 
 ### 概述
 
@@ -222,7 +222,7 @@ public class PlaceOfBirth {
 
 ## 语言参考
 
-> 原文：[`core/expressions/language-ref`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref.adoc)
+> 原文：[`core/expressions/language-ref`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref.adoc)
 
 ### 概述
 
@@ -230,7 +230,7 @@ public class PlaceOfBirth {
 
 ## 数组构造
 
-> 原文：[`core/expressions/language-ref/array-construction`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/array-construction.adoc)
+> 原文：[`core/expressions/language-ref/array-construction`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/array-construction.adoc)
 
 ### 概述
 
@@ -248,7 +248,7 @@ public class PlaceOfBirth {
 
 ## Bean 引用
 
-> 原文：[`core/expressions/language-ref/bean-references`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/bean-references.adoc)
+> 原文：[`core/expressions/language-ref/bean-references`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/bean-references.adoc)
 
 ### 概述
 
@@ -265,7 +265,7 @@ Object bean = parser.parseExpression("@something").getValue(context);
 
 ## 集合投影
 
-> 原文：[`core/expressions/language-ref/collection-projection`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/collection-projection.adoc)
+> 原文：[`core/expressions/language-ref/collection-projection`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/collection-projection.adoc)
 
 ### 概述
 
@@ -279,7 +279,7 @@ List placesOfBirth = parser.parseExpression("members.![placeOfBirth.city]")
 
 ## 集合选择
 
-> 原文：[`core/expressions/language-ref/collection-selection`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/collection-selection.adoc)
+> 原文：[`core/expressions/language-ref/collection-selection`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/collection-selection.adoc)
 
 ### 概述
 
@@ -292,7 +292,7 @@ List<Inventor> list = (List<Inventor>) parser.parseExpression(
 
 ## 构造函数
 
-> 原文：[`core/expressions/language-ref/constructors`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/constructors.adoc)
+> 原文：[`core/expressions/language-ref/constructors`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/constructors.adoc)
 
 ### 概述
 
@@ -309,7 +309,7 @@ p.parseExpression(
 
 ## 函数
 
-> 原文：[`core/expressions/language-ref/functions`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/functions.adoc)
+> 原文：[`core/expressions/language-ref/functions`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/functions.adoc)
 
 ### 概述
 
@@ -324,7 +324,7 @@ p.parseExpression(
 
 ## 内联列表
 
-> 原文：[`core/expressions/language-ref/inline-lists`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/inline-lists.adoc)
+> 原文：[`core/expressions/language-ref/inline-lists`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/inline-lists.adoc)
 
 ### 概述
 
@@ -339,7 +339,7 @@ p.parseExpression(
 
 ## 内联 Map
 
-> 原文：[`core/expressions/language-ref/inline-maps`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/inline-maps.adoc)
+> 原文：[`core/expressions/language-ref/inline-maps`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/inline-maps.adoc)
 
 ### 概述
 
@@ -354,7 +354,7 @@ p.parseExpression(
 
 ## 字面量表达式
 
-> 原文：[`core/expressions/language-ref/literal`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/literal.adoc)
+> 原文：[`core/expressions/language-ref/literal`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/literal.adoc)
 
 ### 概述
 
@@ -381,7 +381,7 @@ SpEL 支持以下类型的字面量表达式。 字符串 :: 数字 :: 布尔值
 
 ## 方法
 
-> 原文：[`core/expressions/language-ref/methods`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/methods.adoc)
+> 原文：[`core/expressions/language-ref/methods`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/methods.adoc)
 
 ### 概述
 
@@ -398,7 +398,7 @@ boolean isMember = parser.parseExpression("isMember('Mihajlo Pupin')").getValue(
 
 ## Elvis 运算符
 
-> 原文：[`core/expressions/language-ref/operator-elvis`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/operator-elvis.adoc)
+> 原文：[`core/expressions/language-ref/operator-elvis`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/operator-elvis.adoc)
 
 ### 概述
 
@@ -411,7 +411,7 @@ Elvis 运算符是三元运算符语法的缩写，用于 Groovy 语言中。 �
 
 ## 安全导航运算符
 
-> 原文：[`core/expressions/language-ref/operator-safe-navigation`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/operator-safe-navigation.adoc)
+> 原文：[`core/expressions/language-ref/operator-safe-navigation`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/operator-safe-navigation.adoc)
 
 ### 概述
 
@@ -469,7 +469,7 @@ Infra 表达式语言通过以下运算符支持 集合选择 和 集合投影 �
 
 ## 三元运算符 (If-Then-Else)
 
-> 原文：[`core/expressions/language-ref/operator-ternary`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/operator-ternary.adoc)
+> 原文：[`core/expressions/language-ref/operator-ternary`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/operator-ternary.adoc)
 
 ### 概述
 
@@ -482,7 +482,7 @@ String falseString = parser.parseExpression(
 
 ## 运算符
 
-> 原文：[`core/expressions/language-ref/operators`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/operators.adoc)
+> 原文：[`core/expressions/language-ref/operators`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/operators.adoc)
 
 ### 概述
 
@@ -558,7 +558,7 @@ boolean falseValue = parser.parseExpression(expression).getValue(societyContext,
 
 ## 属性、数组、列表、Map 和索引器
 
-> 原文：[`core/expressions/language-ref/properties-arrays`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/properties-arrays.adoc)
+> 原文：[`core/expressions/language-ref/properties-arrays`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/properties-arrays.adoc)
 
 ### 概述
 
@@ -621,7 +621,7 @@ Infra 表达式语言支持通过允许开发人员实现 IndexAccessor 并将�
 
 ## 表达式模板化
 
-> 原文：[`core/expressions/language-ref/templating`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/templating.adoc)
+> 原文：[`core/expressions/language-ref/templating`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/templating.adoc)
 
 ### 概述
 
@@ -637,7 +637,7 @@ String randomPhrase = parser.parseExpression(
 
 ## 类型
 
-> 原文：[`core/expressions/language-ref/types`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/types.adoc)
+> 原文：[`core/expressions/language-ref/types`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/types.adoc)
 
 ### 概述
 
@@ -655,7 +655,7 @@ boolean trueValue = parser.parseExpression(
 
 ## 变量
 
-> 原文：[`core/expressions/language-ref/variables`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/variables.adoc)
+> 原文：[`core/expressions/language-ref/variables`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/expressions/language-ref/variables.adoc)
 
 ### 概述
 

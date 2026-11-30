@@ -22,7 +22,7 @@
 
 ## 资源抽象（Resources）
 
-> 原文：[`core/resources`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/resources.adoc)
+> 原文：[`core/resources`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/resources.adoc)
 
 ### 概述
 
@@ -109,7 +109,7 @@ ClassPathXmlApplicationContext 提供了几个好用的构造器，基本思想�
 
 ## 日志记录
 
-> 原文：[`core/logger`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/logger.adoc)
+> 原文：[`core/logger`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/logger.adoc)
 
 ### 概述
 
@@ -125,7 +125,7 @@ public class MyBean {
 
 ## 空安全
 
-> 原文：[`core/null-safety`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/null-safety.adoc)
+> 原文：[`core/null-safety`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/null-safety.adoc)
 
 ### 概述
 
@@ -133,7 +133,7 @@ public class MyBean {
 
 ## 数据缓冲区和编解码器
 
-> 原文：[`core/databuffer-codec`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/databuffer-codec.adoc)
+> 原文：[`core/databuffer-codec`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/databuffer-codec.adoc)
 
 ### 概述
 
@@ -160,7 +160,7 @@ return buffer;
 
 ## 提前编译（AOT）优化
 
-> 原文：[`core/aot`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aot.adoc)
+> 原文：[`core/aot`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aot.adoc)
 
 ### 概述
 
@@ -234,13 +234,13 @@ Infra Core 还提供了 RuntimeHintsPredicates，这是一个用于检查现有�
 
 ## 附录
 
-> 原文：[`core/appendix`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/appendix.adoc)
+> 原文：[`core/appendix`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/appendix.adoc)
 
 ### 概述
 
 ## 应用启动步骤
 
-> 原文：[`core/appendix/application-startup-steps`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/appendix/application-startup-steps.adoc)
+> 原文：[`core/appendix/application-startup-steps`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/appendix/application-startup-steps.adoc)
 
 ### 概述
 
@@ -248,7 +248,7 @@ WARNING: 每个启动步骤的名称和详细信息不属于公共契约，可�
 
 ## XML Schema 编写
 
-> 原文：[`core/appendix/xml-custom`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/appendix/xml-custom.adoc)
+> 原文：[`core/appendix/xml-custom`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/appendix/xml-custom.adoc)
 
 ### 概述
 
@@ -309,7 +309,7 @@ WARNING: 每个启动步骤的名称和详细信息不属于公共契约，可�
 
 ## XML Schemas
 
-> 原文：[`core/appendix/xsd-schemas`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/appendix/xsd-schemas.adoc)
+> 原文：[`core/appendix/xsd-schemas`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/appendix/xsd-schemas.adoc)
 
 ### 概述
 
@@ -388,7 +388,7 @@ context 标签处理与管道相关的 ApplicationContext 配置——即通常�
 
 ## 系统架构
 
-> 原文：[`architecture`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/architecture.adoc)
+> 原文：[`architecture`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/architecture.adoc)
 
 ### 概述
 
@@ -396,7 +396,7 @@ context 标签处理与管道相关的 ApplicationContext 配置——即通常�
 
 ## 概述
 
-> 原文：[`overview`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/overview.adoc)
+> 原文：[`overview`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/overview.adoc)
 
 ### 概述
 

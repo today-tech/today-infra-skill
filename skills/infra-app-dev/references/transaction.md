@@ -31,7 +31,7 @@
 
 ## 事务管理
 
-> 原文：[`data-access/transaction`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction.adoc)
+> 原文：[`data-access/transaction`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction.adoc)
 
 ### 概述
 
@@ -39,7 +39,7 @@
 
 ## 应用服务器特定集成
 
-> 原文：[`data-access/transaction/application-server-integration`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/application-server-integration.adoc)
+> 原文：[`data-access/transaction/application-server-integration`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/application-server-integration.adoc)
 
 ### 概述
 
@@ -47,7 +47,7 @@ Infra 事务抽象通常与应用服务器无关。此外，Infra JtaTransaction
 
 ## 声明式事务管理
 
-> 原文：[`data-access/transaction/declarative`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative.adoc)
+> 原文：[`data-access/transaction/declarative`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative.adoc)
 
 ### 概述
 
@@ -55,7 +55,7 @@ NOTE: 大多数 TODAY Framework 用户选择声明式事务管理。此选项对
 
 ## 使用 @Transactional
 
-> 原文：[`data-access/transaction/declarative/annotations`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative/annotations.adoc)
+> 原文：[`data-access/transaction/declarative/annotations`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative/annotations.adoc)
 
 ### 概述
 
@@ -112,7 +112,7 @@ public class TransactionalService {
 
 ## 通知的事务操作
 
-> 原文：[`data-access/transaction/declarative/applying-more-than-just-tx-advice`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative/applying-more-than-just-tx-advice.adoc)
+> 原文：[`data-access/transaction/declarative/applying-more-than-just-tx-advice`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative/applying-more-than-just-tx-advice.adoc)
 
 ### 概述
 
@@ -156,7 +156,7 @@ public class SimpleProfiler implements Ordered {
 
 ## 使用 @Transactional 与 AspectJ
 
-> 原文：[`data-access/transaction/declarative/aspectj`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative/aspectj.adoc)
+> 原文：[`data-access/transaction/declarative/aspectj`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative/aspectj.adoc)
 
 ### 概述
 
@@ -172,7 +172,7 @@ public class SimpleProfiler implements Ordered {
 
 ## 为不同的 Bean 配置不同的事务语义
 
-> 原文：[`data-access/transaction/declarative/diff-tx`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative/diff-tx.adoc)
+> 原文：[`data-access/transaction/declarative/diff-tx`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative/diff-tx.adoc)
 
 ### 概述
 
@@ -223,7 +223,7 @@ public class SimpleProfiler implements Ordered {
 
 ## 声明式事务实现示例
 
-> 原文：[`data-access/transaction/declarative/first-example`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative/first-example.adoc)
+> 原文：[`data-access/transaction/declarative/first-example`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative/first-example.adoc)
 
 ### 概述
 
@@ -249,7 +249,7 @@ public interface FooService {
 
 ## 回滚声明式事务
 
-> 原文：[`data-access/transaction/declarative/rolling-back`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative/rolling-back.adoc)
+> 原文：[`data-access/transaction/declarative/rolling-back`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative/rolling-back.adoc)
 
 ### 概述
 
@@ -266,7 +266,7 @@ public interface FooService {
 
 ## 理解 TODAY Framework 的声明式事务实现
 
-> 原文：[`data-access/transaction/declarative/tx-decl-explained`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative/tx-decl-explained.adoc)
+> 原文：[`data-access/transaction/declarative/tx-decl-explained`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative/tx-decl-explained.adoc)
 
 ### 概述
 
@@ -274,7 +274,7 @@ public interface FooService {
 
 ## 事务传播
 
-> 原文：[`data-access/transaction/declarative/tx-propagation`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative/tx-propagation.adoc)
+> 原文：[`data-access/transaction/declarative/tx-propagation`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative/tx-propagation.adoc)
 
 ### 概述
 
@@ -282,7 +282,7 @@ public interface FooService {
 
 ## <tx:advice/> 设置
 
-> 原文：[`data-access/transaction/declarative/txadvice-settings`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative/txadvice-settings.adoc)
+> 原文：[`data-access/transaction/declarative/txadvice-settings`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/declarative/txadvice-settings.adoc)
 
 ### 概述
 
@@ -290,7 +290,7 @@ public interface FooService {
 
 ## 事务绑定事件
 
-> 原文：[`data-access/transaction/event`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/event.adoc)
+> 原文：[`data-access/transaction/event`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/event.adoc)
 
 ### 概述
 
@@ -309,7 +309,7 @@ public interface FooService {
 
 ## TODAY Framework 事务支持模型的优势
 
-> 原文：[`data-access/transaction/motivation`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/motivation.adoc)
+> 原文：[`data-access/transaction/motivation`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/motivation.adoc)
 
 ### 概述
 
@@ -317,7 +317,7 @@ public interface FooService {
 
 ## 编程式事务管理
 
-> 原文：[`data-access/transaction/programmatic`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/programmatic.adoc)
+> 原文：[`data-access/transaction/programmatic`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/programmatic.adoc)
 
 ### 概述
 
@@ -388,7 +388,7 @@ TransactionalOperator 遵循类似于其他响应式操作符的操作符设计�
 
 ## 更多资源
 
-> 原文：[`data-access/transaction/resources`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/resources.adoc)
+> 原文：[`data-access/transaction/resources`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/resources.adoc)
 
 ### 概述
 
@@ -396,7 +396,7 @@ TransactionalOperator 遵循类似于其他响应式操作符的操作符设计�
 
 ## 常见问题解决方案
 
-> 原文：[`data-access/transaction/solutions-to-common-problems`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/solutions-to-common-problems.adoc)
+> 原文：[`data-access/transaction/solutions-to-common-problems`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/solutions-to-common-problems.adoc)
 
 ### 概述
 
@@ -404,7 +404,7 @@ TransactionalOperator 遵循类似于其他响应式操作符的操作符设计�
 
 ## 理解 TODAY Framework 事务抽象
 
-> 原文：[`data-access/transaction/strategies`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/strategies.adoc)
+> 原文：[`data-access/transaction/strategies`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/strategies.adoc)
 
 ### 概述
 
@@ -423,7 +423,7 @@ public interface PlatformTransactionManager extends TransactionManager {
 
 ## 在编程式和声明式事务管理之间进行选择
 
-> 原文：[`data-access/transaction/tx-decl-vs-prog`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/tx-decl-vs-prog.adoc)
+> 原文：[`data-access/transaction/tx-decl-vs-prog`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/tx-decl-vs-prog.adoc)
 
 ### 概述
 
@@ -431,7 +431,7 @@ public interface PlatformTransactionManager extends TransactionManager {
 
 ## 将资源与事务同步
 
-> 原文：[`data-access/transaction/tx-resource-synchronization`](https://github.com/TAKETODAY/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/tx-resource-synchronization.adoc)
+> 原文：[`data-access/transaction/tx-resource-synchronization`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/transaction/tx-resource-synchronization.adoc)
 
 ### 概述
 
