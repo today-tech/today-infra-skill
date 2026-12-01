@@ -201,7 +201,7 @@ com.mycorp.libx.autoconfigure.LibXAutoConfiguration=com.mycorp.libx.autoconfigur
 
 ### 概述
 
-MVC 应用可以通过 cn.infra-tech:infra-starter-webmvc 和 cn.infra-tech:infra-starter-netty-server 使用 Netty；响应式 Web 应用可以通过 cn.infra-tech:infra-starter-reactor-server 使用 Reactor Netty。服务器随应用上下文启动和关闭。两种服务器共享部分 server.* 配置，也各有专用配置。
+MVC 应用可以通过 cn.infra-tech:infra-starter-webmvc 和 cn.infra-tech:infra-starter-netty-server 使用 Netty；响应式 Web 应用可以通过 cn.infra-tech:infra-starter-reactor-server 使用 Reactor Netty。服务器随应用上下文启动和关闭。两种服务器共享部分 server.* 配置，也各有专用配置。 引入 infra-starter-reactor-server 且类路径中没有 MVC 时，应用默认以响应式 Web 模式启动。如果同时引入了 MVC，默认仍使用 MVC；可以显式设置 app.main.application-type=reactive_web 选择响应式 Web 模式。单独引入 WebClient 不会启用响应式 Web 服务端。
 
 #### 定制服务器
 
@@ -479,7 +479,7 @@ TODAY INFRA 使用 infra.mail.javamail.JavaMailSender 抽象发送邮件，并�
 
 ### 概述
 
-TODAY INFRA 提供命令式 infra.restclient.RestClient 和响应式 infra.web.reactive.client.WebClient。 普通阻塞应用通常选择 RestClient；使用 Reactor 的非阻塞应用可以选择 WebClient。 底层 API 的详细说明见 REST 客户端。
+TODAY INFRA 提供命令式 infra.restclient.RestClient 和响应式 infra.webclient.WebClient。 普通阻塞应用通常选择 RestClient；使用 Reactor 的非阻塞应用可以选择 WebClient。 底层 API 的详细说明见 REST 客户端。
 
 #### 限制 HTTP 客户端可访问的 IP 地址
 

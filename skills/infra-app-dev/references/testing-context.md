@@ -54,7 +54,7 @@
 - 混合使用组件类、XML 和 Groovy 脚本 —— `testing/testcontext-framework/ctx-management/mixed-config`
 - **使用测试属性源进行上下文配置** —— `testing/testcontext-framework/ctx-management/property-sources`
 - **使用 Web Mocks** —— `testing/testcontext-framework/ctx-management/web-mocks`
-- **加载 GenericWebApplicationContext** —— `testing/testcontext-framework/ctx-management/web`
+- **加载 GenericMockWebApplicationContext** —— `testing/testcontext-framework/ctx-management/web`
 - **使用 XML 资源进行上下文配置** —— `testing/testcontext-framework/ctx-management/xml`
 - **执行 SQL 脚本** —— `testing/testcontext-framework/executing-sql`
 - **测试夹具的依赖注入** —— `testing/testcontext-framework/fixture-di`
@@ -753,7 +753,7 @@ class MyTest {
 
 ### 概述
 
-在编写依赖于已加载的 Infra ApplicationContext 的集成测试时，针对单个上下文进行测试通常就足够了。 你可以通过在单个测试类上或测试类层次结构中声明带有 @ContextHierarchy 注解的上下文配置来编写使用上下文层级结构的集成测试。 如果在测试类层次结构中的多个类上声明了上下文层级结构，你还可以合并或覆盖上下文层级结构中特定命名级别的上下文配置。 当合并层级结构中给定级别的配置时，配置资源类型（即 XML 配置文件或组件类）必须一致。否则，完全可以接受在上下文层级结构中使用不同的资源类型配置不同的级别。 本节中其余基于 JUnit Jupiter 的示例展示了需要使用上下文层级结构的集成测试的常见配置场景。 -- ControllerIntegrationTests 代表了 Web MVC web 应用程序的典型集成测试场景，它通过声明一个包含两个级别的上下
+普通 Web MVC 应用使用一个 ApplicationContext，测试通常也只需加载一个上下文。只有测试需要显式配置父子关系时，才使用上下文层级。 你可以通过在单个测试类上或测试类层次结构中声明带有 @ContextHierarchy 注解的上下文配置来编写使用上下文层级结构的集成测试。 如果在测试类层次结构中的多个类上声明了上下文层级结构，你还可以合并或覆盖上下文层级结构中特定命名级别的上下文配置。 当合并层级结构中给定级别的配置时，配置资源类型（即 XML 配置文件或组件类）必须一致。否则，完全可以接受在上下文层级结构中使用不同的资源类型配置不同的级别。 本节中其余基于 JUnit Jupiter 的示例展示了需要使用上下文层级结构的集成测试的常见配置场景。 -- ControllerIntegrationTests 显式配置了两个层级：父上下文加载 TestAppConfig
 
 ```java
 @ExtendWith(InfraExtension.class)
@@ -765,7 +765,7 @@ class MyTest {
 class ControllerIntegrationTests {
 
   @Autowired
-  GenericWebApplicationContext wac;
+  GenericMockWebApplicationContext wac;
 
   // ...
 }
@@ -904,7 +904,7 @@ class WacTests {
 }
 ```
 
-## 加载 GenericWebApplicationContext
+## 加载 GenericMockWebApplicationContext
 
 > 原文：[`testing/testcontext-framework/ctx-management/web`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/testing/testcontext-framework/ctx-management/web.adoc)
 

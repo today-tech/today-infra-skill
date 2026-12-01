@@ -14,7 +14,7 @@
 | `references/integration.md` | 26 页 | 28 个示例 | 1064 行 |
 | `references/persistence.md` | 15 页 | 22 个示例 | 576 行 |
 | `references/testing-context.md` | 58 页 | 48 个示例 | 1279 行 |
-| `references/testing-mvc.md` | 13 页 | 10 个示例 | 310 行 |
+| `references/testing-mvc.md` | 13 页 | 10 个示例 | 305 行 |
 | `references/transaction.md` | 20 页 | 12 个示例 | 451 行 |
 | `references/web-mvc-advanced.md` | 14 页 | 13 个示例 | 489 行 |
 | `references/web-mvc.md` | 61 页 | 54 个示例 | 1450 行 |
