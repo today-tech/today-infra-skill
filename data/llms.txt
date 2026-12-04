@@ -864,23 +864,17 @@ dependencies {
 
 --------------------------------
 
-### IntroductionAdvisor and IntroductionInfo interfaces
+### 在 manifest 中配置 Start-Class 属性
 
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/advice.adoc
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/packaging.adoc
 
-Introduction advice can only be used with IntroductionAdvisor, which has no MethodMatcher and therefore no Pointcut; only class filtering is logical. getInterfaces() returns the introduced interfaces, and validateInterfaces() checks whether the configured IntroductionInterceptor can implement them.
+通过任务清单中的 Start-Class 属性指定主类。注意：如果入口代码使用 Kotlin，应使用编译后的 Java 类名，例如 ExampleApplicationKt。
 
-```java
-public interface IntroductionAdvisor extends Advisor, IntroductionInfo {
-
-  ClassFilter getClassFilter();
-
-  void validateInterfaces() throws IllegalArgumentException;
-}
-
-public interface IntroductionInfo {
-
-  Class<?>[] getInterfaces();
+```groovy
+tasks.named("infraJar") {
+  manifest {
+    attributes 'Start-Class': 'com.example.ExampleApplication'
+  }
 }
 ```
 
@@ -914,17 +908,23 @@ MockMvcWebTestClient.resultActionsFor(result)
 
 --------------------------------
 
-### 在 manifest 中配置 Start-Class 属性
+### IntroductionAdvisor and IntroductionInfo interfaces
 
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/gradle-plugin/pages/packaging.adoc
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/aop-api/advice.adoc
 
-通过任务清单中的 Start-Class 属性指定主类。注意：如果入口代码使用 Kotlin，应使用编译后的 Java 类名，例如 ExampleApplicationKt。
+Introduction advice can only be used with IntroductionAdvisor, which has no MethodMatcher and therefore no Pointcut; only class filtering is logical. getInterfaces() returns the introduced interfaces, and validateInterfaces() checks whether the configured IntroductionInterceptor can implement them.
 
-```groovy
-tasks.named("infraJar") {
-  manifest {
-    attributes 'Start-Class': 'com.example.ExampleApplication'
-  }
+```java
+public interface IntroductionAdvisor extends Advisor, IntroductionInfo {
+
+  ClassFilter getClassFilter();
+
+  void validateInterfaces() throws IllegalArgumentException;
+}
+
+public interface IntroductionInfo {
+
+  Class<?>[] getInterfaces();
 }
 ```
 
@@ -1260,6 +1260,31 @@ Connects to a running server for full end-to-end HTTP testing.
 
 --------------------------------
 
+### 打包并运行 JAR（infraJar）
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-samples/hello-cli/README.md
+
+版本继承自 infra-samples/gradle.properties；修改版本后请使用实际生成的 JAR 文件名。
+
+```bash
+./gradlew :hello-cli:infraJar
+java -jar hello-cli/build/libs/hello-cli-1.0.jar --cli.greeting=你好 Alice
+```
+
+--------------------------------
+
+### Scope interface get method
+
+Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/factory-scopes.adoc
+
+Returns an object from the underlying scope, creating and binding a new instance if not present.
+
+```java
+Object get(String name, ObjectFactory<?> objectFactory)
+```
+
+--------------------------------
+
 ### Gradle 构建配置 build.gradle
 
 Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/tutorial/pages/first-application/index.adoc
@@ -1304,31 +1329,6 @@ dependencies {
   implementation 'cn.infra-tech:infra-starter-webmvc'
   implementation 'cn.infra-tech:infra-starter-netty-server'
 }
-```
-
---------------------------------
-
-### Scope interface get method
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/core/beans/factory-scopes.adoc
-
-Returns an object from the underlying scope, creating and binding a new instance if not present.
-
-```java
-Object get(String name, ObjectFactory<?> objectFactory)
-```
-
---------------------------------
-
-### 打包并运行 JAR（infraJar）
-
-Source: https://github.com/today-tech/today-infrastructure/blob/master/infra-samples/hello-cli/README.md
-
-版本继承自 infra-samples/gradle.properties；修改版本后请使用实际生成的 JAR 文件名。
-
-```bash
-./gradlew :hello-cli:infraJar
-java -jar hello-cli/build/libs/hello-cli-1.0.jar --cli.greeting=你好 Alice
 ```
 
 --------------------------------
