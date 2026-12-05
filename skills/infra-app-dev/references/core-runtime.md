@@ -392,7 +392,7 @@ context 标签处理与管道相关的 ApplicationContext 配置——即通常�
 
 ### 概述
 
-本文档展示 TODAY Infrastructure 的整体模块架构与分层设计。
+本文档展示 TODAY INFRA 的整体模块架构与分层设计。
 
 ## 概述
 

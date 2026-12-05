@@ -838,6 +838,10 @@ System.out.println(result); <5>
 
 要发送多部分数据，您需要提供一个 MultiValueMap<String, Object>，其值可以是部分内容的对象、文件部分的 Resource 或具有头的部分内容的 HttpEntity。 例如：
 
+##### 响应式服务端资源写入
+
+infra-http-reactive-server 提供 HttpHandler 和响应式请求、响应类型，infra-web-reactor-server 提供 ReactorHttpHandlerAdapter。 使用 BodyInserter 等服务端正文编解码功能时，需要显式添加 infra-http-codec；只收发 DataBuffer 时不需要添加它。 类路径上存在 ServerResourceHttpMessageWriter 时，ServerCodecConfigurer.create() 会将它用作默认资源写入器，无需手动注册。 缺少该实现时，服务端配置器会回退到普通的 ResourceHttpMessageWriter。客户端配置器始终使用普通实现作为默认资源写入器。 在初始化时构建写入器列表，并在每次请求时通过 ServerBodyInserterContext 
+
 #### HTTP 接口
 
 TODAY Framework 允许您将 HTTP 服务定义为具有 @HttpExchange 方法的 Java 接口。 您可以将此类接口传递给 HttpServiceProxyFactory 以创建代理，该代理通过 HTTP 客户端（如 RestClient 或 WebClient）执行请求。 您还可以从 @Controller 实现该接口以进行服务器请求处理。 首先创建带有 @HttpExchange 方法的接口：

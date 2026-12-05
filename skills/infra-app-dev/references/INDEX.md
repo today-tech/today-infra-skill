@@ -11,7 +11,7 @@
 | `references/core-runtime.md` | 11 页 | 10 个示例 | 408 行 |
 | `references/core-validation.md` | 8 页 | 10 个示例 | 330 行 |
 | `references/data-access.md` | 14 页 | 19 个示例 | 633 行 |
-| `references/integration.md` | 26 页 | 28 个示例 | 1064 行 |
+| `references/integration.md` | 26 页 | 28 个示例 | 1068 行 |
 | `references/persistence.md` | 15 页 | 22 个示例 | 576 行 |
 | `references/testing-context.md` | 58 页 | 48 个示例 | 1279 行 |
 | `references/testing-mvc.md` | 13 页 | 10 个示例 | 305 行 |

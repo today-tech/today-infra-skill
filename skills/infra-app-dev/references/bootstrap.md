@@ -55,7 +55,7 @@
 
 ### 概述
 
-本教程使用 TODAY Infrastructure 和 Netty 构建一个 Web 应用。启动后，访问 GET / 即可收到 Hello World!。 选择 Gradle 或 Maven 中的一种构建方式，两种方式使用同一份 Java 代码。
+本教程使用 TODAY INFRA 和 Netty 构建一个 Web 应用。启动后，访问 GET / 即可收到 Hello World!。 选择 Gradle 或 Maven 中的一种构建方式，两种方式使用同一份 Java 代码。
 
 #### 准备环境
 
@@ -577,7 +577,7 @@ Testcontainers 可以为集成测试管理 Docker 容器，让测试连接真实
 ```java
 import org.junit.jupiter.api.Test;
 
-import infra.app.webmvc.test.config.AutoConfigureMockMvc;
+import infra.webmvc.test.config.AutoConfigureMockMvc;
 import infra.beans.factory.annotation.Autowired;
 import infra.test.app.context.InfraTest;
 import infra.test.web.mock.assertj.MockMvcTester;
@@ -602,7 +602,7 @@ WebEnvironment.RANDOM_PORT 将 server.port 设为 0，让操作系统分配监�
 ```java
 import org.junit.jupiter.api.Test;
 
-import infra.app.resttestclient.config.AutoConfigureRestTestClient;
+import infra.resttestclient.config.AutoConfigureRestTestClient;
 import infra.beans.factory.annotation.Autowired;
 import infra.test.app.context.InfraTest;
 import infra.test.web.mock.client.RestTestClient;
@@ -624,7 +624,7 @@ class LiveHttpTests {
 
 ##### MVC 控制器
 
-使用 cn.infra-tech:infra-starter-webmvc-test 提供的 infra.app.webmvc.test.config.WebMvcTest 指定待测控制器。它已包含 MockMvc 配置，可以沿用上面的 MockMvcTester 断言：
+使用 cn.infra-tech:infra-starter-webmvc-test 提供的 infra.webmvc.test.config.WebMvcTest 指定待测控制器。它已包含 MockMvc 配置，可以沿用上面的 MockMvcTester 断言：
 
 ##### JDBC
 
@@ -632,7 +632,7 @@ class LiveHttpTests {
 
 ##### 出站 REST 客户端
 
-RestTestClient 向自己的应用发请求。测试自己的组件如何向远程服务发请求时，使用 cn.infra-tech:infra-starter-restclient-test 提供的 infra.app.restclient.test.config.RestClientTest。 以下示例假设 GreetingClient 通过注入的 RestClient.Builder 构建客户端，greeting() 向指定地址发送 GET 请求并读取文本。MockRestServiceServer 拦截这个出站请求，无须启动远程服务。
+RestTestClient 向自己的应用发请求。测试自己的组件如何向远程服务发请求时，使用 cn.infra-tech:infra-starter-restclient-test 提供的 infra.restclient.test.config.RestClientTest。 以下示例假设 GreetingClient 通过注入的 RestClient.Builder 构建客户端，greeting() 向指定地址发送 GET 请求并读取文本。MockRestServiceServer 拦截这个出站请求，无须启动远程服务。
 
 ## 自动配置
 
@@ -914,7 +914,7 @@ Infra AOT 在构建时分析代码，并生成经过优化的代码。 它最常
 
 ### 概述
 
-TODAY Infrastructure Gradle 插件用于构建、运行和发布应用，并提供依赖管理和 AOT 处理支持。 本手册由 Andy Wilkinson、Scott Frederick 和 Harry Yang 编写，现统一纳入框架参考文档。
+TODAY INFRA Gradle 插件用于构建、运行和发布应用，并提供依赖管理和 AOT 处理支持。 本手册由 Andy Wilkinson、Scott Frederick 和 Harry Yang 编写，现统一纳入框架参考文档。
 
 ## 简介
 
