@@ -4,7 +4,7 @@
 
 实体管理、映射、分页、审计、批量与原生 SQL。
 
-覆盖文档：15 页（含示例 13 页）。原文位于仓库 `infra-docs/`，下方每个页面标注了路径。
+覆盖文档：16 页（含示例 14 页）。原文位于仓库 `infra-docs/`，下方每个页面标注了路径。
 
 ## 页面索引
 
@@ -16,6 +16,7 @@
 - **生命周期事件** —— `data-access/persistence/events`
 - **实体映射** —— `data-access/persistence/mapping`
 - **分页** —— `data-access/persistence/paging`
+- **悲观锁** —— `data-access/persistence/pessimistic-locking`
 - **查询条件与示例查询 (QueryCondition)** —— `data-access/persistence/query-by-example`
 - **滚动查询** —— `data-access/persistence/scrolling`
 - **SQL 构建与数据库平台** —— `data-access/persistence/sql`
@@ -30,7 +31,7 @@
 
 ### 概述
 
-infra-persistence 在 JDBC 抽象之上提供了一个轻量级的实体持久化层。 它不依赖 JPA/Hibernate，也不提供 JPA 的实体上下文、一级缓存或脏检查；框架通过注解与运行时元数据 把 Java 对象映射到关系表，并由 EntityManager 负责 SQL 写入、条件查询、分页、主键生成、乐观锁与生命周期事件。 它更适合希望直接控制 SQL 形状、事务边界和实体映射，同时又不想重复编写基础 JDBC CRUD 代码的应用。 复杂查询可以直接实现 QueryStatement / QueryCondition，而不是被限制在示例查询的表达能力内。 本部分按层次拆分介绍持久化框架的各个方面：
+infra-persistence 在 JDBC 抽象之上提供了一个轻量级的实体持久化层。 它不依赖 JPA/Hibernate，也不提供 JPA 的实体上下文、一级缓存或脏检查；框架通过注解与运行时元数据 把 Java 对象映射到关系表，并由 EntityManager 负责 SQL 写入、条件查询、分页、主键生成、乐观锁、悲观锁与生命周期事件。 它更适合希望直接控制 SQL 形状、事务边界和实体映射，同时又不想重复编写基础 JDBC CRUD 代码的应用。 复杂查询可以直接实现 QueryStatement / QueryCondition，而不是被限制在示例查询的表达能力内。 本部分按层次拆分介绍持久化框架的各个方面：
 
 ## 实体审计
 
@@ -184,7 +185,7 @@ entityManager.saveOrUpdate(user, PropertyUpdateStrategy.noneNull());
 
 #### 查询
 
-find、findFirst、findUnique 和 iterate 可直接接收 QueryStatement；count、page、slice 和 scroll 可直接接收 QueryCondition。两组方法也可通过各自的 Object example 重载转换示例对象，详见 查询条件与示例查询。
+find、findFirst、findUnique 和 iterate 可直接接收 QueryStatement；count、page、slice 和 scroll 可直接接收 QueryCondition。两组方法也可通过各自的 Object example 重载转换示例对象，详见 查询条件与示例查询。 在读写事务中，可通过 LockOptionsSource 为 find、findFirst、findUnique 和 iterate 请求 悲观锁。
 
 ## 生命周期事件
 
@@ -324,6 +325,32 @@ for (User user : slice.rows()) {
 }
 if (slice.hasNext()) {
   Pageable next = Pageable.of(slice.pageNumber() + 1, slice.pageSize());
+}
+```
+
+## 悲观锁
+
+> 原文：[`data-access/persistence/pessimistic-locking`](https://github.com/today-tech/today-infrastructure/blob/master/infra-docs/modules/ROOT/pages/data-access/persistence/pessimistic-locking.adoc)
+
+### 概述
+
+悲观锁在读取时请求数据库加锁，适合先读后改、并发领取任务等场景。锁在持锁事务提交或回滚时释放； 关闭结果集或 EntityIterator 不会释放事务锁。乐观锁则在更新时校验版本。
+
+#### 在事务中读取并更新
+
+find、findFirst、findUnique 和 iterate 从实现了 LockOptionsSource 的示例对象或 QueryStatement 取得选项。示例对象返回的非空选项优先，否则使用生成的查询提供的选项。如果选项存放在示例对象的映射属性中， 用 @Transient 将其排除在筛选条件之外。count、page、slice、scroll 和写操作不使用这些选项。 锁定读必须在同一数据源的活跃读写 JDBC 事务中执行，连接须关闭自动提交。事务不满足要求时，框架抛出 InvalidDataAccessApiUsageException。读取和依赖该结果的写入应放在同一个事务内，使用 iterate 时也应在事务内消费并关闭迭代器。 事务配置见 事务管理。 findById(Class, id) 不接收锁选项。需要按主键加锁时，可以继承 FindByIdQuery，并
+
+```java
+final class FindJobForUpdate extends FindByIdQuery implements LockOptionsSource {
+
+  FindJobForUpdate(long id) {
+    super(id);
+  }
+
+  @Override
+  public LockOptions lockOptions() {
+    return LockOptions.FOR_UPDATE_NOWAIT;
+  }
 }
 ```
 
@@ -467,36 +494,33 @@ StringBuilder buf = new StringBuilder();
 Restrictions.append(platform, List.of(where), buf);   // " WHERE ..."
 ```
 
+#### 查询渲染与参数绑定
+
+QueryStatement.render 接收 QueryStatement.RenderContext 并返回 StatementSequence。 上下文包含目标实体元数据、已解析的锁选项和首行请求；setParameter 使用同一份元数据绑定 PreparedStatement 参数。 SimpleSelectQueryStatement 在 renderInternal 之后应用锁选项；对于加锁的首行查询，将 SQL 行数上限收紧至一行， 保留已有的更小上限和偏移量。自定义查询可返回任意 StatementSequence 实现，由该实现按传入的 Platform 生成 SQL， 例如用 Platform.getLockingReadClause 渲染锁定子句。生成的 SQL 必须应用请求的锁选项，并遵守加锁首行查询的上限。 如果无法满足要求，在 render 或 toStat
+
+```java
+QueryCondition minimumAge = new QueryCondition() {
+  @Override
+  public void collectRestrictions(EntityMetadata metadata, List<Restriction> restrictions) {
+    restrictions.add(Restrictions.greaterEqual("age"));
+  }
+
+  @Override
+  public int setParameter(EntityMetadata metadata, PreparedStatement statement, int index) throws SQLException {
+    statement.setInt(index, 18);
+    return index + 1;
+  }
+};
+Page<User> adults = entityManager.page(User.class, minimumAge, Pageable.of(1, 20));
+```
+
 #### OrderSpec
 
 OrderSpec 是不可变的排序规格：一组有序的排序键与/或原始 SQL 片段，按顺序渲染。结构化键的列名 以 Identifier 表示，渲染时交给 Platform 决定引号；原始片段原样输出。两者可自由混排。
 
-```java
-OrderSpec asc = OrderSpec.asc("name");                        // name ASC
-OrderSpec desc = OrderSpec.desc("age");                       // age DESC
-OrderSpec of = OrderSpec.of(Pair.of("name", Order.ASC),       // name ASC, age DESC
-        Pair.of("age", Order.DESC));
-OrderSpec raw = OrderSpec.plain("LENGTH(name) DESC");         // 原始片段，原样渲染
-
-// 增量构建，并可混排结构化键与原始片段
-OrderSpec spec = OrderSpec.builder()
-        .raw("LENGTH(name) DESC")
-        .asc("created_at")
-        .build();                                             // LENGTH(name) DESC, created_at ASC
-
-// 从已有规格转出 Builder，继续追加（排序键与原始片段都保留）
-OrderSpec extended = spec.mutate().desc("age").build();
-
-// 空规格：不产生 ORDER BY，避免返回 null
-OrderSpec empty = OrderSpec.empty();
-
-CharSequence clause = spec.toClause(platform);                // 交由 Platform 方言渲染
-boolean noOrdering = spec.isEmpty();
-```
-
 #### 数据库平台
 
-infra.persistence.platform.Platform 抽象了数据库方言差异，默认实现为 GenericPlatform （ANSI SQL），MySQL / MariaDB 使用 MySQLPlatform。可按需覆盖：
+infra.persistence.platform.Platform 抽象了数据库方言差异。通用实现为 GenericPlatform（ANSI SQL）， MySQL / MariaDB 使用 MySQLPlatform，PostgreSQL 使用 PostgreSQLPlatform。可按需覆盖：
 
 ## 属性更新策略
 

@@ -187,9 +187,45 @@ application.run(args);
 
 共享库可以把自动配置放在独立 JAR 中，让使用者添加依赖后自动获得默认 Bean。 还可以提供 Starter，集中声明自动配置模块和该技术通常需要的依赖。
 
+#### 关闭自动配置 Bean 的实例化后注入
+
+如果自动配置通过工厂方法参数和构造器显式传递依赖，且不需要容器对创建后的 Bean 进行字段或方法注入，可以用 @DisableDIAutoConfiguration 声明该配置。 它将 @DisableDependencyInjection 与 @DisableAllDependencyInjection 组合起来，覆盖自动配置 Bean 自身、嵌套配置 Bean，以及这些配置类的工厂方法创建的 Bean。 单个工厂方法返回的 Bean 仍需要字段或方法注入时，可以在该方法上添加 @EnableDependencyInjection。
+
+```java
+package com.mycorp.libx.autoconfigure;
+
+import java.time.Clock;
+
+import com.mycorp.libx.LibXClient;
+import com.mycorp.libx.LibXMonitor;
+
+import infra.beans.factory.annotation.EnableDependencyInjection;
+import infra.context.annotation.config.DisableDIAutoConfiguration;
+import infra.context.condition.ConditionalOnMissingBean;
+import infra.stereotype.Component;
+
+@DisableDIAutoConfiguration
+public class LibXAutoConfiguration {
+
+  @Component
+  @ConditionalOnMissingBean
+  LibXClient libXClient(Clock clock) {
+    return new LibXClient(clock);
+  }
+
+  @Component
+  @ConditionalOnMissingBean
+  @EnableDependencyInjection
+  LibXMonitor libXMonitor(LibXClient client) {
+    return new LibXMonitor(client);
+  }
+
+}
+```
+
 #### 配置顺序与替换
 
-通过 @AutoConfiguration 的 before、beforeName、after 和 afterName 控制自动配置相对顺序，也可以使用 AutoConfigureBefore、AutoConfigureAfter。 互不直接依赖的配置可以用 AutoConfigureOrder 给出排序值。 这些设置只决定 Bean 定义的注册顺序；Bean 实例创建顺序由依赖关系和 @DependsOn 等约束决定。 移动或替换自动配置类时，还需兼容旧名称在排序和排除列表中的引用。 创建 META-INF/config/infra.context.annotation.config.AutoConfiguration.replacements：
+通过 @AutoConfiguration 或 @DisableDIAutoConfiguration 的 before、beforeName、after 和 afterName 控制自动配置相对顺序，也可以使用 AutoConfigureBefore、AutoConfigureAfter。 互不直接依赖的配置可以用 AutoConfigureOrder 给出排序值。 这些设置只决定 Bean 定义的注册顺序；Bean 实例创建顺序由依赖关系和 @DependsOn 等约束决定。 移动或替换自动配置类时，还需兼容旧名称在排序和排除列表中的引用。 创建 META-INF/config/infra.context.annotation.config.AutoConfiguration.replacements：
 
 ```properties
 com.mycorp.libx.autoconfigure.LibXAutoConfiguration=com.mycorp.libx.autoconfigure.core.LibXAutoConfiguration

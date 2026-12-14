@@ -9,78 +9,78 @@
 
 | Starter | 说明 |
 |---|---|
-| `infra-starter-application` | Infra application starter |
-| `infra-starter-logback` | Starter for logging using Logback |
-| `infra-starter-logging` | Starter for logging default logging |
+| `infra-starter-application` | Starter for bootstrapping TODAY Infrastructure applications. |
+| `infra-starter-logback` | Starter for Logback logging with a bridge from Java Util Logging to SLF4J. |
+| `infra-starter-logging` | Starter for the default application logging stack, based on SLF4J and Logback. |
 
 ## Web MVC 与服务器
 
 | Starter | 说明 |
 |---|---|
-| `infra-starter-netty-server` | Starter for using Netty as the embedded container. |
-| `infra-starter-webmvc` | Starter for building web, including RESTful, applications using Web MVC. |
-| `infra-starter-webmvc-test` | Starter Web MVC Test. |
-| `infra-starter-websocket` | Starter for building WebSocket applications using Infra MVC WebSocket support |
+| `infra-starter-netty-server` | Starter for the embedded Netty web server used by Web MVC applications. |
+| `infra-starter-webmvc` | Starter for Web MVC applications and REST APIs with Jackson message conversion. |
+| `infra-starter-webmvc-test` | Starter for Web MVC test slices, MockMvc, and RestTestClient. |
+| `infra-starter-websocket` | Starter for WebSocket endpoints and handlers in Web MVC applications. |
 
 ## Web API 与响应式
 
 | Starter | 说明 |
 |---|---|
 | `infra-starter-reactor-netty` | — |
-| `infra-starter-reactor-server` | Starter for using Reactor Netty as the embedded reactive HTTP server. |
-| `infra-starter-web` | Starter for building web, including RESTful, applications using Web API. |
-| `infra-starter-webclient` | Starter using reactive HTTP clients (WebClient and HTTP Service Clients) |
+| `infra-starter-reactor-server` | Starter for the embedded Reactor Netty server used by reactive HTTP applications. |
+| `infra-starter-web` | — |
+| `infra-starter-webclient` | Starter for reactive HTTP clients with WebClient and Jackson support. |
 
 ## HTTP 客户端
 
 | Starter | 说明 |
 |---|---|
-| `infra-starter-http-service` | Starter for HTTP Service Interface Clients. |
-| `infra-starter-restclient` | Starter using blocking HTTP clients (RestClient, RestTemplate and HTTP Service Clients) |
-| `infra-starter-restclient-test` | Starter for testing Infra blocking HTTP clients (RestClient, RestTemplate and HTTP Service Clients) |
+| `infra-starter-http-service` | Starter for declarative HTTP service clients backed by RestClient. |
+| `infra-starter-restclient` | Starter for blocking HTTP clients with RestClient, RestTemplate, and Jackson support. |
+| `infra-starter-restclient-test` | Starter for testing RestClient and RestTemplate with a mock HTTP server. |
 
 ## 数据访问
 
 | Starter | 说明 |
 |---|---|
-| `infra-starter-jdbc` | Starter for using JDBC with the HikariCP connection pool |
-| `infra-starter-jdbc-test` | Starter for testing JDBC with the HikariCP connection pool |
-| `infra-starter-persistence` | Starter for using JDBC and simple persistence lib |
-| `infra-starter-sql` | Starter Infra SQL |
-| `infra-starter-transaction` | Starter for Transaction |
+| `infra-starter-jdbc` | Starter for JDBC data access and transaction management with HikariCP connection pooling. |
+| `infra-starter-jdbc-test` | Starter for JDBC test slices and test database configuration. |
+| `infra-starter-persistence` | Starter for lightweight JDBC persistence with entity mapping. |
+| `infra-starter-sql` | Starter for initializing JDBC databases from SQL scripts. |
+| `infra-starter-transaction` | Starter for declarative and programmatic transaction management. |
 
 ## 序列化
 
 | Starter | 说明 |
 |---|---|
-| `infra-starter-gson` | Starter for using GSON |
-| `infra-starter-jackson` | Starter for Jackson |
-| `infra-starter-json` | Starter for reading and writing JSON |
-| `infra-starter-jsonb` | Starter for using aspect-oriented programming with AspectJ |
+| `infra-starter-gson` | Starter for reading and writing JSON with Gson. |
+| `infra-starter-jackson` | Starter for Jackson mapper auto-configuration and customization. |
+| `infra-starter-json` | Starter for reading and writing JSON with Jackson. |
+| `infra-starter-jsonb` | Starter for reading and writing JSON with Jakarta JSON Binding (JSON-B) and Yasson. |
 
 ## 模板与邮件
 
 | Starter | 说明 |
 |---|---|
-| `infra-starter-freemarker` | Starter for building MVC web applications using FreeMarker views |
-| `infra-starter-groovy-templates` | Starter for using Groovy Templates |
-| `infra-starter-mail` | Starter for using Java Mail and Infra email sending support |
+| `infra-starter-freemarker` | Starter for rendering FreeMarker templates, including Web MVC views. |
+| `infra-starter-groovy-templates` | Starter for rendering Groovy Markup Templates, including Web MVC views. |
+| `infra-starter-mail` | Starter for sending email and MIME messages with Jakarta Mail. |
 
 ## 校验与 AOP
 
 | Starter | 说明 |
 |---|---|
-| `infra-starter-aspectj` | Starter for using aspect-oriented programming with AspectJ |
-| `infra-starter-validation` | Starter for using Java Bean Validation with Hibernate Validator |
+| `infra-starter-aspectj` | Starter for aspect-oriented programming with AspectJ. |
+| `infra-starter-validation` | Starter for Jakarta Bean Validation with Hibernate Validator. |
 
 ## 测试
 
 | Starter | 说明 |
 |---|---|
-| `infra-starter-test` | Starter for testing Infra applications with libraries including JUnit Jupiter, Hamcrest and Mockito |
+| `infra-starter-test` | Starter for application testing with the Infra TestContext framework, JUnit Jupiter, AssertJ, and Mockito. |
 
 ## 数据库迁移
 
 | Starter | 说明 |
 |---|---|
-| `infra-starter-flyway` | Starter for using Flyway database migrations |
+| `infra-starter-flyway` | Starter for database schema migrations with Flyway. |
