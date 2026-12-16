@@ -888,7 +888,7 @@ public String show() {
 
 ### 概述
 
-重定向时，先区分数据应该出现在目标 URL 中，还是只供目标请求临时使用： 声明 RedirectModel 参数不会阻止普通模型属性出现在 URL 中。 如果不希望把视图模型中的属性自动附加为查询参数，可以显式返回 RedirectView 并调用 setExposeModelAttributes(false)。这不会关闭 URI 模板展开，也不会移除目标 URL 中显式指定的查询参数。 不要将不应公开的数据用于构造重定向 URL。 以下示例使用当前请求的 +{id}+ 展开目标路径，并在目标 URL 中显式携带 tab 查询参数：
+重定向时，先区分数据应该出现在目标 URL 中，还是只供目标请求临时使用： 声明 RedirectModel 参数不会阻止普通模型属性出现在 URL 中。 如果不希望把视图模型中的属性自动附加为查询参数，可以显式返回 RedirectView 并调用 setExposeModelAttributes(false)。这不会关闭 URI 模板展开，也不会移除目标 URL 中显式指定的查询参数。 不要将不应公开的数据用于构造重定向 URL。 以下示例使用当前请求的 `{id}` 展开目标路径，并在目标 URL 中显式携带 tab 查询参数：
 
 ```java
 RedirectView view = new RedirectView("/orders/{id}?tab=summary");
@@ -1082,7 +1082,7 @@ class PersonController {
 
 #### URI 匹配
 
-Web MVC 使用预先解析的 PathPattern 匹配请求路径。请求路径表示为 PathContainer，可以逐段处理 URL 编码和路径参数。 有关匹配选项，请参阅 MVC 配置。 ++ 和 +{name}+ 都匹配零个或多个路径段，后者还会将匹配到的路径捕获为变量。 每个模式只能包含一个这样的多段匹配元素，且只能放在模式开头或末尾。 完整语法参见 PathPattern。 路径模式示例： 捕获的 URI 变量可以使用 @PathVariable 访问。例如：
+Web MVC 使用预先解析的 PathPattern 匹配请求路径。请求路径表示为 PathContainer，可以逐段处理 URL 编码和路径参数。 有关匹配选项，请参阅 MVC 配置。 `**` 和 `{*name}` 都匹配零个或多个路径段，后者还会将匹配到的路径捕获为变量。 每个模式只能包含一个这样的多段匹配元素，且只能放在模式开头或末尾。 完整语法参见 PathPattern。 路径模式示例： 捕获的 URI 变量可以使用 @PathVariable 访问。例如：
 
 ```java
 @GET("/owners/{ownerId}/pets/{petId}")

@@ -83,16 +83,26 @@ function walk(dir, acc = []) {
   return acc;
 }
 
-function stripInline(text) {
+function stripProseMarkup(text) {
   return text
     .replace(/\{([A-Za-z0-9_-]+)\}/g, (all, n) => ATTRS[n] ?? all)
     .replace(/xref:[^\[]*\[([^\]]*)\]/g, '$1')
     .replace(/https?:\/\/[^\s\[]+\[([^\]]*)\]/g, '$1')
     .replace(/`([^`]*)`/g, '$1')
     .replace(/\+\+([^+]*)\+\+/g, '$1')
-    .replace(/[*_]{1,2}([^*_]+)[*_]{1,2}/g, '$1')
-    .replace(/\s+/g, ' ')
-    .trim();
+    .replace(/[*_]{1,2}([^*_]+)[*_]{1,2}/g, '$1');
+}
+
+function stripInline(text) {
+  // AsciiDoc 的行内直通代码应保留字面值，例如 `+{*name}+`。
+  const parts = [];
+  let start = 0;
+  for (const literal of text.matchAll(/`(\+{3}|\+)([^`]+?)\1`/g)) {
+    parts.push(stripProseMarkup(text.slice(start, literal.index)), '`' + literal[2] + '`');
+    start = literal.index + literal[0].length;
+  }
+  parts.push(stripProseMarkup(text.slice(start)));
+  return parts.join('').replace(/\s+/g, ' ').trim();
 }
 
 /** 解析 [source,lang,...] / [source,lang] / [,lang] 标记。 */

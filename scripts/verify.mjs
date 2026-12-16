@@ -64,8 +64,8 @@ for (const file of refs) {
   const fences = (text.match(/^```/gm) || []).length;
   if (fences % 2 !== 0) errors.push(`${rel}: 代码围栏数量为奇数（${fences}），存在未闭合块`);
 
-  // asciidoc 属性占位符残留：只检查代码块之外的正文
-  const prose = text.replace(/```[\s\S]*?```/g, '');
+  // asciidoc 属性占位符残留：跳过围栏代码块和行内代码
+  const prose = text.replace(/```[\s\S]*?```/g, ' ').replace(/(?<!`)`[^`\n]*`(?!`)/g, ' ');
   for (const m of prose.matchAll(/(?<![$\\])\{[a-z][a-z0-9-]+\}/g)) {
     if (['{0}', '{1}', '{2}'].includes(m[0])) continue;
     warnings.push(`${rel}: 正文残留 asciidoc 占位符 ${m[0]}`);
