@@ -512,7 +512,7 @@ public void configureMessageConverters(HttpMessageConverters.ServerBuilder build
 
 ### 概述
 
-可以定制与路径匹配和URL处理相关的选项。 有关各个选项的详细信息，请参阅 PathMatchConfigurer javadoc。 以下示例展示了如何定制路径匹配：
+可以定制与路径匹配和URL处理相关的选项。 有关各个选项的详细信息，请参阅 PathMatchConfigurer javadoc。 路由匹配区分尾斜线。例如，/api/users 不会自动匹配 /api/users/。 升级后需要继续接受两种写法时，可以显式声明两个路径，或注册 UrlHandlerFilter。 以下示例展示了如何定制路径匹配：
 
 ```java
 @Configuration
@@ -1203,23 +1203,25 @@ public class FilterConfiguration {
 }
 ```
 
+#### 尾斜线处理
+
+UrlHandlerFilter 在路由匹配前移除指定路径上的一个尾斜线。 例如，下面的配置让 /api/users/ 按 /api/users 处理，客户端无需重新发送请求：
+
+```java
+import infra.context.annotation.Bean;
+import infra.web.filter.UrlHandlerFilter;
+
+@Bean
+UrlHandlerFilter trailingSlashFilter() {
+  return UrlHandlerFilter.trailingSlashHandler("/api/**")
+          .wrapRequest()
+          .build();
+}
+```
+
 #### 执行顺序与前后置处理
 
 过滤器通过 doFilter(ServerHttpExchange, FilterChain) 处理请求。通常只调用一次 chain.doFilter(http)；重复调用会再次执行下游链，而不是从上次结束的位置继续。 链的终点进入处理器查找、执行及返回值处理。 调用 ServerHttpExchange.forward(path) 则直接重新查找目标处理器，不会重新执行过滤器链。 参见 内部转发。 例如，两个过滤器的顺序值分别为 0 和 10，正常同步执行时顺序如下： 如果前面的过滤器短路，后续过滤器和处理器不会执行。 使用 try/finally 可以在下游调用返回或抛出异常时释放过滤器自己持有的资源：
-
-```java
-@Override
-public void doFilter(ServerHttpExchange exchange, FilterChain chain) throws Exception {
-  long start = System.nanoTime();
-  try {
-    chain.doFilter(exchange);
-  }
-  finally {
-    long elapsedNanos = System.nanoTime() - start;
-    // 将本次过滤链调用耗时写入指标或日志。
-  }
-}
-```
 
 #### 在过滤器中发送响应
 

@@ -4,11 +4,11 @@
 
 Validator、数据绑定、ConversionService、Formatter、Bean Validation。
 
-覆盖文档：8 页（含示例 6 页）。原文位于仓库 `infra-docs/`，下方每个页面标注了路径。
+覆盖文档：8 页（含示例 7 页）。原文位于仓库 `infra-docs/`，下方每个页面标注了路径。
 
 ## 页面索引
 
-- 验证、数据绑定和类型转换 —— `core/validation`
+- **验证、数据绑定和类型转换** —— `core/validation`
 - **数据绑定** —— `core/validation/beans-beans`
 - **Java Bean Validation** —— `core/validation/beanvalidation`
 - 将代码解析为错误消息 —— `core/validation/conversion`
@@ -23,7 +23,17 @@ Validator、数据绑定、ConversionService、Formatter、Bean Validation。
 
 ### 概述
 
-在考虑验证作为业务逻辑的利弊时，框架提供了一个不排除任何一方的验证和数据绑定设计。 具体来说，验证不应该仅限于 Web 层，并且应该容易本地化，同时应该能够接入任何可用的验证器。 鉴于这些考虑，框架提供了一个既基础又极具可用性的 Validator 合约，可在应用的每个层次中使用。 数据绑定对于让用户输入动态地绑定到应用的领域模型（或任何用于处理用户输入的对象）非常有用。 框架提供了恰当命名的 DataBinder 来做到这一点。Validator 和 DataBinder 构成了主要用于但不限于 Web 层的 validation 包。 DataBinder 的 maxNestedPathDepth 同时限制属性绑定和通过 construct 进行的构造器绑定。 构造器参数本身为对象时，绑定器会沿嵌套属性路径递归构造；路径超过配置的最大深度时， 抛出包含出错属性路径的 BeanInsta
+在考虑验证作为业务逻辑的利弊时，框架提供了一个不排除任何一方的验证和数据绑定设计。 具体来说，验证不应该仅限于 Web 层，并且应该容易本地化，同时应该能够接入任何可用的验证器。 鉴于这些考虑，框架提供了一个既基础又极具可用性的 Validator 合约，可在应用的每个层次中使用。 数据绑定对于让用户输入动态地绑定到应用的领域模型（或任何用于处理用户输入的对象）非常有用。 属性绑定默认调用 JavaBeans setter，也可以通过 <<data-binding-direct-field-access,直接字段访问>> 写入目标字段。 框架提供了恰当命名的 DataBinder 来做到这一点。Validator 和 DataBinder 构成了主要用于但不限于 Web 层的 validation 包。 DataBinder 的 maxNestedPathDepth 限制属性绑定，通过 c
+
+#### 直接字段访问
+
+DataBinder 默认通过 BeanWrapper 调用 JavaBeans setter。对于不提供 setter 的目标类，可以调用 initDirectFieldAccess()，让 DataBinder 通过 DirectFieldAccessor 直接绑定字段。
+
+```java
+DataBinder binder = new DataBinder(target);
+binder.initDirectFieldAccess();
+binder.bind(propertyValues);
+```
 
 ## 数据绑定
 

@@ -9,7 +9,7 @@
 
 | Starter | 说明 |
 |---|---|
-| `infra-starter-application` | Starter for bootstrapping TODAY Infrastructure applications. |
+| `infra-starter-application` | Starter for bootstrapping TODAY INFRA applications. |
 | `infra-starter-logback` | Starter for Logback logging with a bridge from Java Util Logging to SLF4J. |
 | `infra-starter-logging` | Starter for the default application logging stack, based on SLF4J and Logback. |
 
@@ -84,3 +84,9 @@
 | Starter | 说明 |
 |---|---|
 | `infra-starter-flyway` | Starter for database schema migrations with Flyway. |
+
+## 其他
+
+| Starter | 说明 |
+|---|---|
+| `infra-starter-log4j2` | Starter for Log4j2 logging with SLF4J and Java Util Logging bridges. |

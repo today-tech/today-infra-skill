@@ -407,7 +407,7 @@ gson.serialize-nulls=true
 
 ### 概述
 
-TODAY INFRA 内部使用 infra.logging 日志抽象，底层日志实现可替换。 应用日志初始化支持 Logback 和 Java Util Logging。 添加 cn.infra-tech:infra-starter-logback 可以获得 Logback 集成；具体桥接依赖应以所选 Starter 的依赖集合为准。 目标没有与上游同等的 Log4j2 应用日志初始化模块，因此不能直接采用上游 Log4j2 自动配置和扩展说明。
+TODAY INFRA 内部使用 infra.logging 日志抽象，底层日志实现可替换。 应用日志初始化支持 Logback、Log4j2 和 Java Util Logging（JUL）。 cn.infra-tech:infra-starter-logging 默认选用 Logback，也可以直接依赖 cn.infra-tech:infra-starter-logback。 使用 Log4j2 时，改用 cn.infra-tech:infra-starter-log4j2，并排除其他依赖传入的 Logback Starter 或 SLF4J 后端。 直接管理依赖的应用可选用 infra-app-logging-logback 或 infra-app-logging-log4j2；仅使用 infra-app 时，框架使用 JUL 初始化日志。
 
 #### Logback 扩展
 
@@ -420,6 +420,21 @@ TODAY INFRA 内部使用 infra.logging 日志抽象，底层日志实现可替�
 
 <infra-property scope="context" name="remoteHost"
     source="myapp.logging.host" defaultValue="localhost"/>
+```
+
+#### Log4j2 扩展
+
+在 log4j2-infra.xml 或 logging.config 指定的配置中，可以用 ${infra:属性名} 读取 Infra 环境属性，用 <InfraProfile> 按激活的 Profile 选择配置：
+
+```xml
+<Loggers>
+  <InfraProfile name="dev | staging">
+    <Logger name="infra.web" level="debug"/>
+  </InfraProfile>
+  <Root level="${infra:myapp.logging.level:-INFO}">
+    <AppenderRef ref="Console"/>
+  </Root>
+</Loggers>
 ```
 
 ## Profile
